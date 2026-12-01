@@ -1,6 +1,6 @@
 # Digital Supervisor PWA
 
-An encrypted, installable, pure client-side Progressive Web App (PWA) that organizes hard deadlines, daily non-negotiables, 32 Antigravity MCP tools, multi-AI supervision (**Claude** default + ChatGPT, Gemini, Grok, Perplexity, Mistral, Ollama), and Saturday goal-setting & progress reports.
+An encrypted, installable, pure client-side Progressive Web App (PWA) that organizes hard deadlines, daily non-negotiables, 32 Antigravity MCP tools, multi-AI supervision (**Claude & Gemini** dual defaults + ChatGPT, Grok, Perplexity, Mistral, Ollama), and Saturday goal-setting & progress reports.
 
 ## Key Capabilities
 
@@ -16,7 +16,7 @@ An encrypted, installable, pure client-side Progressive Web App (PWA) that organ
 - **32 Antigravity MCP Tools CRUD Hub**:
   - Covers Gmail, Notion, Google Drive/Docs/Sheets/Slides/Calendar, Obsidian, GitHub, Linear, Jira, Confluence, Vercel, Cloudflare, Sentry, Playwright, Supabase, Firebase, PostgreSQL, Datadog, Brave Search, Slack, Discord, Social Queue, Canva, Figma, YouTube, PayPal, Stripe, Todoist, Asana, and Airtable.
   - Per-tool permission consent, granular CRUD toggles, encrypted API key storage, local encrypted CRUD explorer, and downloadable `antigravity-mcp-bridge.json`.
-- **AI Supervisor Hub (Claude Default)**:
+- **AI Supervisor Hub (Claude & Gemini Dual Defaults)**:
   - Explicit per-provider consent, encrypted key storage, live browser-direct API calls (Claude, Gemini, OpenAI, Grok, Perplexity, Mistral, Ollama), plus an offline deterministic supervisor engine.
 - **Saturday Goal-Setting & Progress Reports**:
   - Weekly pillar adherence scoring, Saturday commitments ledger, and export to **Markdown (`.md`)**, **JSON (`.json`)**, and **Print / PDF**.

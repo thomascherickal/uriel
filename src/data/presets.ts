@@ -48,7 +48,7 @@ export function createDefaultAiProviders(): AiProviderConfig[] {
       endpointUrl: 'https://generativelanguage.googleapis.com/v1beta/models',
       apiKey: '',
       permissionGranted: true,
-      isDefault: false,
+      isDefault: true,
       browserDirectSupported: true,
       lastTestedAt: null,
       customSystemDirective:

@@ -66,9 +66,10 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
   const [mcpIds, setMcpIds] = useState<string[]>(
     state.mcpConnectors.filter((c) => c.connected).map((c) => c.id)
   );
-  const [defaultAi, setDefaultAi] = useState<AiProviderId>(
-    state.aiProviders.find((a) => a.isDefault)?.id ?? 'claude'
-  );
+  const [defaultAiIds, setDefaultAiIds] = useState<AiProviderId[]>(() => {
+    const defaults = state.aiProviders.filter((a) => a.isDefault).map((a) => a.id);
+    return defaults.length > 0 ? defaults : ['claude', 'gemini'];
+  });
   const [aiPermissions, setAiPermissions] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(state.aiProviders.map((a) => [a.id, a.permissionGranted]))
   );
@@ -141,8 +142,8 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
     }));
     const updatedAi = state.aiProviders.map((a) => ({
       ...a,
-      isDefault: a.id === defaultAi,
-      permissionGranted: Boolean(aiPermissions[a.id]),
+      isDefault: defaultAiIds.includes(a.id),
+      permissionGranted: Boolean(aiPermissions[a.id]) || defaultAiIds.includes(a.id),
     }));
 
     onApplyWizard({
@@ -725,18 +726,30 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div className="grid-2">
               <div className="field">
-                <label>Default AI Supervisor Engine</label>
-                <select
-                  className="select"
-                  value={defaultAi}
-                  onChange={(e) => setDefaultAi(e.target.value as AiProviderId)}
-                >
-                  {state.aiProviders.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name} ({p.vendor} — {p.defaultModel})
-                    </option>
-                  ))}
-                </select>
+                <label>Default AI Supervisor Engines (Claude &amp; Gemini Pre-Selected · Multi-Select)</label>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {state.aiProviders.map((p) => {
+                    const active = defaultAiIds.includes(p.id);
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        className={`btn btn-sm ${active ? 'btn-primary' : ''}`}
+                        onClick={() =>
+                          setDefaultAiIds((prev) => {
+                            if (prev.includes(p.id)) {
+                              return prev.length > 1 ? prev.filter((id) => id !== p.id) : prev;
+                            }
+                            return [...prev, p.id];
+                          })
+                        }
+                      >
+                        {active && <CheckCircle2 size={13} />}
+                        {p.name}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
               <div className="field">
                 <label>Coaching Persona</label>

@@ -16,26 +16,31 @@ const QUICK_PROMPTS = [
 ];
 
 export const AiHub: React.FC<AiHubProps> = ({ state, onChangeProviders }) => {
-  const defaultProvider =
-    state.aiProviders.find((p) => p.isDefault) ?? state.aiProviders[0];
-  const [activeId, setActiveId] = useState<AiProviderId>(defaultProvider.id);
+  const defaultProviders = state.aiProviders.filter((p) => p.isDefault);
+  const primaryDefault = defaultProviders[0] ?? state.aiProviders[0];
+  const [activeId, setActiveId] = useState<AiProviderId>(primaryDefault.id);
   const [prompt, setPrompt] = useState(QUICK_PROMPTS[0]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<SupervisorBriefingResult | null>(null);
 
   const selected =
-    state.aiProviders.find((p) => p.id === activeId) ?? defaultProvider;
+    state.aiProviders.find((p) => p.id === activeId) ?? primaryDefault;
 
   const updateProvider = (id: AiProviderId, patch: Partial<AiProviderConfig>) => {
     onChangeProviders(
-      state.aiProviders.map((p) => {
-        if (patch.isDefault) {
-          return { ...p, isDefault: p.id === id, ...(p.id === id ? patch : {}) };
-        }
-        return p.id === id ? { ...p, ...patch } : p;
-      })
+      state.aiProviders.map((p) => (p.id === id ? { ...p, ...patch } : p))
     );
+  };
+
+  const toggleDefault = (provider: AiProviderConfig) => {
+    const nextDefault = !provider.isDefault;
+    // Keep at least one default engine active
+    if (!nextDefault && defaultProviders.length <= 1) return;
+    updateProvider(provider.id, {
+      isDefault: nextDefault,
+      permissionGranted: nextDefault ? true : provider.permissionGranted,
+    });
   };
 
   const handleRun = async (customPrompt?: string) => {
@@ -59,13 +64,13 @@ export const AiHub: React.FC<AiHubProps> = ({ state, onChangeProviders }) => {
       <div className="card">
         <div className="card-header" style={{ flexWrap: 'wrap' }}>
           <div>
-            <div className="eyebrow">Multi-AI Customization · Claude Pre-Selected as Default</div>
+            <div className="eyebrow">Multi-AI Customization · Claude &amp; Gemini Pre-Selected as Dual Defaults</div>
             <h2 style={{ fontSize: '1.3rem', marginTop: 2 }}>
-              AI Supervisor Engine (Claude, ChatGPT, Gemini, Grok &amp; More)
+              AI Supervisor Engine (Claude, Gemini, ChatGPT, Grok &amp; More)
             </h2>
           </div>
           <span className="pill pill-brass">
-            Default: {defaultProvider.name} ({defaultProvider.defaultModel})
+            Defaults: {defaultProviders.map((p) => p.name).join(' + ') || 'Claude + Gemini'}
           </span>
         </div>
 
@@ -127,11 +132,11 @@ export const AiHub: React.FC<AiHubProps> = ({ state, onChangeProviders }) => {
               </h3>
               <button
                 type="button"
-                className="btn btn-sm btn-primary"
-                disabled={selected.isDefault}
-                onClick={() => updateProvider(selected.id, { isDefault: true, permissionGranted: true })}
+                className={`btn btn-sm ${selected.isDefault ? 'btn-primary' : ''}`}
+                disabled={selected.isDefault && defaultProviders.length <= 1}
+                onClick={() => toggleDefault(selected)}
               >
-                <CheckCircle2 size={14} /> {selected.isDefault ? 'Default Engine' : 'Set as Default'}
+                <CheckCircle2 size={14} /> {selected.isDefault ? 'Default Engine (On)' : 'Add as Default'}
               </button>
             </div>
 

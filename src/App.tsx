@@ -47,7 +47,7 @@ const NAV_ITEMS: Array<{ key: ScreenKey; label: string; icon: React.ReactNode }>
   { key: 'habits', label: 'Fitness & Violin', icon: <Activity size={16} /> },
   { key: 'inbox', label: 'Gmail Digest', icon: <Mail size={16} /> },
   { key: 'mcp', label: '32 MCP Tools', icon: <Wrench size={16} /> },
-  { key: 'ai', label: 'AI Hub (Claude)', icon: <Bot size={16} /> },
+  { key: 'ai', label: 'AI Hub (Claude + Gemini)', icon: <Bot size={16} /> },
   { key: 'saturday', label: 'Saturday Review', icon: <CalendarCheck size={16} /> },
   { key: 'wizard', label: '6-Phase Setup', icon: <Sliders size={16} /> },
   { key: 'settings', label: 'Settings & PayPal', icon: <Settings size={16} /> },
@@ -403,7 +403,7 @@ export const App: React.FC = () => {
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <span className="pill pill-brass font-mono">
-              AI: {state.aiProviders.find((p) => p.isDefault)?.name ?? 'Claude'}
+              AI: {state.aiProviders.filter((p) => p.isDefault).map((p) => p.name).join(' + ') || 'Claude + Gemini'}
             </span>
             <button
               type="button"
