@@ -1489,6 +1489,15 @@ export const ROLE_PRESETS: RolePresetTemplate[] = [
   },
 ];
 
+function dedupeById<T extends { id: string }>(items: T[]): T[] {
+  const seen = new Set<string>();
+  return items.filter((item) => {
+    if (seen.has(item.id)) return false;
+    seen.add(item.id);
+    return true;
+  });
+}
+
 export function mergeRolePresets(presetIds: PresetId[]): {
   roleTitle: string;
   projects: AnchorProject[];
@@ -1509,15 +1518,6 @@ export function mergeRolePresets(presetIds: PresetId[]): {
       timeBlocks: [],
     };
   }
-
-  const dedupeById = <T extends { id: string }>(items: T[]): T[] => {
-    const seen = new Set<string>();
-    return items.filter((item) => {
-      if (seen.has(item.id)) return false;
-      seen.add(item.id);
-      return true;
-    });
-  };
 
   const titles = Array.from(
     new Set(

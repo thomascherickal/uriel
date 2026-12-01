@@ -22,9 +22,22 @@ const DEFAULT_PILLARS = [
   'Gmail & Comms',
 ];
 
+function downloadFile(content: string, filename: string, mime: string) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
 export const SaturdayReport: React.FC<SaturdayReportProps> = ({ state, onAddReview }) => {
-  const todayIso = new Date().toISOString().slice(0, 10);
-  const isSaturday = new Date().getDay() === 6;
+  const [mountDate] = useState(() => new Date());
+  const todayIso = mountDate.toISOString().slice(0, 10);
+  const isSaturday = mountDate.getDay() === 6;
 
   const [scores, setScores] = useState<Record<string, number>>(() => {
     const latest = state.saturdayReviews[0];
@@ -52,18 +65,6 @@ export const SaturdayReport: React.FC<SaturdayReportProps> = ({ state, onAddRevi
     setWins('');
     setBlockers('');
     setNextWeekTargets('');
-  };
-
-  const downloadFile = (content: string, filename: string, mime: string) => {
-    const blob = new Blob([content], { type: mime });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
   };
 
   return (

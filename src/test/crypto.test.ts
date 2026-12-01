@@ -173,12 +173,12 @@ describe('crypto & persistence', () => {
     expect(await loadEncryptedVaultFromIndexedDB('a@b.com')).toBeNull();
 
     vi.stubGlobal('indexedDB', createMockIndexedDb('tx'));
-    await expect(saveEncryptedVaultToIndexedDB('a@b.com', env)).rejects.toThrow();
-    await expect(loadEncryptedVaultFromIndexedDB('a@b.com')).rejects.toThrow();
-    await expect(clearEncryptedVaultFromIndexedDB('a@b.com')).rejects.toThrow();
+    await expect(saveEncryptedVaultToIndexedDB('a@b.com', env)).rejects.toThrow(/put failed/i);
+    await expect(loadEncryptedVaultFromIndexedDB('a@b.com')).rejects.toThrow(/get failed/i);
+    await expect(clearEncryptedVaultFromIndexedDB('a@b.com')).rejects.toThrow(/delete failed/i);
 
     vi.stubGlobal('indexedDB', createMockIndexedDb('open'));
-    await expect(loadEncryptedVaultFromIndexedDB('a@b.com')).rejects.toThrow();
+    await expect(loadEncryptedVaultFromIndexedDB('a@b.com')).rejects.toThrow(/open failed/i);
   });
 
   it('saves and loads vault from disk via File System Access API and fallback', async () => {

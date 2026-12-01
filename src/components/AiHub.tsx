@@ -216,7 +216,7 @@ export const AiHub: React.FC<AiHubProps> = ({ state, onChangeProviders }) => {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {QUICK_PROMPTS.map((qp, idx) => (
                 <button
-                  key={idx}
+                  key={qp}
                   type="button"
                   className="btn btn-sm"
                   onClick={() => {

@@ -23,12 +23,13 @@ An encrypted, installable, pure client-side Progressive Web App (PWA) that organ
 - **Installable Offline PWA**:
   - Includes `manifest.webmanifest`, service worker (`sw.js`), and responsive mobile/tablet/desktop Swiss Horology UI with Light & Dark mode switcher.
 
-## Local Development & Testing
+## Local Development, Oxc Linting & Testing
 
 ```bash
 npm install
 npm run dev
-npm run test:coverage
+npm run lint          # Oxc (oxlint) Rust linter — 194 rules, --deny-warnings
+npm run test:coverage # Vitest + v8 100% coverage check
 ```
 
 Encrypted data persists by default to `store/vault.dsv` (via the Vite vault middleware + IndexedDB backup).
