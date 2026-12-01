@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { AuthRecord, ScreenKey, SupervisorState } from '../types';
 import { createThomasDefaultState } from '../data/presets';
 import { decryptVault, loadEncryptedVaultFromIndexedDB, loadVaultFromDisk } from '../lib/crypto';
-import { readDefaultStoreVault } from '../lib/vaultStore';
+import { ensureDefaultPersistentVault, readDefaultStoreVault } from '../lib/vaultStore';
 
 export function useVaultReload(
   setState: (s: SupervisorState) => void,
@@ -28,11 +28,21 @@ export function useVaultReload(
       setState(fresh);
       setScreen('wizard');
       setShowReloadModal(false);
+      const init = await ensureDefaultPersistentVault(fresh, rawPwd, auth.email).catch(() => null);
+      if (init?.created) { setLastSavedAt(init.savedAt); flashStatus('Created default persistent store/vault.dsv'); }
       return;
     }
     const storeRes = await readDefaultStoreVault().catch(() => null);
     const idbEnv = await loadEncryptedVaultFromIndexedDB(auth.email).catch(() => null);
     const hasFile = Boolean(storeRes && !storeRes.empty && storeRes.envelope);
+    if (!hasFile && !idbEnv) {
+      const fresh = createThomasDefaultState();
+      const init = await ensureDefaultPersistentVault(fresh, rawPwd, auth.email).catch(() => null);
+      setState(fresh);
+      if (init) { setLastSavedAt(init.savedAt); flashStatus('Created default persistent store/vault.dsv'); }
+      setShowReloadModal(false);
+      return;
+    }
     setHasStoreVault(hasFile);
     setHasIdbVault(Boolean(idbEnv));
     setStoredSavedAt(storeRes?.envelope?.savedAt ?? idbEnv?.savedAt ?? null);

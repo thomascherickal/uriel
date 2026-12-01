@@ -13,6 +13,7 @@ export type ScreenKey =
   | 'focus'
   | 'goals'
   | 'habits'
+  | 'sleep'
   | 'inbox'
   | 'mcp'
   | 'ai'

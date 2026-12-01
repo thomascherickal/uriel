@@ -1,4 +1,4 @@
-# Digital Supervisor
+# Zariel — My Digital Manager (`zariel-my-digital-manager`)
 
 Personal and universal goal-supervision domain that tracks hard deadlines, recurring commitments, daily execution blocks, encrypted vaults, and AI/MCP orchestration.
 

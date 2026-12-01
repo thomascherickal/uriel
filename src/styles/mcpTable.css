@@ -1,0 +1,29 @@
+.mcp-table-wrap { width: 100%; overflow-x: auto; border-radius: 10px; border: 1px solid var(--border-hairline); }
+.mcp-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.mcp-table th {
+  text-align: left; padding: 8px 10px; font-size: 0.68rem; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--ink-muted); background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-hairline);
+}
+.mcp-table td {
+  padding: 8px 10px; border-bottom: 1px solid var(--border-hairline); vertical-align: middle;
+}
+.mcp-table tr:last-child td { border-bottom: none; }
+.mcp-row-active { background: var(--accent-brass-soft); }
+.mcp-subrow td { background: var(--bg-surface); padding: 10px 12px 12px 26px; }
+.mcp-subtable {
+  width: 100%; border-collapse: collapse; font-size: 0.75rem;
+  border: 1px solid var(--border-hairline); border-radius: 8px; overflow: hidden;
+}
+.mcp-subtable th {
+  padding: 5px 8px; font-size: 0.65rem; background: var(--bg-canvas);
+  color: var(--ink-muted); text-align: left; border-bottom: 1px solid var(--border-hairline);
+}
+.mcp-subtable td { padding: 6px 8px; border-bottom: 1px solid var(--border-hairline); }
+.mcp-crud-pills { display: flex; gap: 3px; }
+.mcp-crud-dot {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 4px;
+  font-size: 0.65rem; font-weight: 700; border: 1px solid var(--border-hairline);
+  color: var(--ink-muted);
+}
+.mcp-crud-dot.on { background: var(--accent-emerald-soft); color: var(--accent-emerald); border-color: var(--accent-emerald); }

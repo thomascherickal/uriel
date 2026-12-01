@@ -1,6 +1,7 @@
 import React from 'react';
 import { CheckCircle2, Moon, ShieldCheck, Sun } from 'lucide-react';
 import type { PayPalConfig, ThemeMode } from '../../types';
+import { BrandCompassIcon } from '../common/BrandCompassIcon';
 
 interface PaywallHeroProps {
   theme: ThemeMode;
@@ -25,11 +26,14 @@ export const PaywallHero: React.FC<PaywallHeroProps> = ({ theme, paypalConfig, o
           {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />} {theme === 'dark' ? 'Light' : 'Dark'}
         </button>
       </div>
-      <div>
-        <h1 style={{ fontSize: '2rem', lineHeight: 1.12, marginBottom: 8 }}>Digital Supervisor</h1>
-        <p style={{ color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.5, fontSize: '0.9rem' }}>
-          Your personal horological command center for hard deadlines, daily non-negotiables, 32 MCP tools, AI supervision, and Saturday reports.
-        </p>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        <BrandCompassIcon theme={theme} size={56} />
+        <div>
+          <h1 style={{ fontSize: '1.85rem', lineHeight: 1.12, marginBottom: 6 }}>Zariel — My Digital Manager</h1>
+          <p style={{ color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.5, fontSize: '0.9rem' }}>
+            Your personal horological command center for hard deadlines, daily non-negotiables, 32 MCP tools, AI supervision, and Saturday reports.
+          </p>
+        </div>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {FEATURES.map((item) => (

@@ -1,10 +1,12 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import {
   DEFAULT_VAULT_PATH,
+  ensureDefaultPersistentVault,
   parseVaultEnvelope,
   readDefaultStoreVault,
   writeDefaultStoreVault,
 } from '../lib/vaultStore';
+import { createThomasDefaultState } from '../data/presets';
 import type { EncryptedVaultEnvelope } from '../types';
 
 const SAMPLE_ENVELOPE: EncryptedVaultEnvelope = {
@@ -81,5 +83,17 @@ describe('vaultStore', () => {
 
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
     expect(await writeDefaultStoreVault(SAMPLE_ENVELOPE)).toBe(false);
+  });
+
+  it('creates a default persistent vault file when none exists and preserves existing ones', async () => {
+    const state = createThomasDefaultState();
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce({ ok: true, json: async () => ({ exists: true, empty: false, path: 'store/vault.dsv', envelope: SAMPLE_ENVELOPE }) }));
+    expect(await ensureDefaultPersistentVault(state, 'Pass#2026!', state.profile.email)).toEqual({ created: false, savedAt: SAMPLE_ENVELOPE.savedAt });
+
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ exists: true, empty: true, path: 'store/vault.dsv', envelope: null }) })
+      .mockResolvedValueOnce({ ok: true }));
+    const created = await ensureDefaultPersistentVault(state, 'Pass#2026!', state.profile.email);
+    expect(created.created).toBe(true);
   });
 });

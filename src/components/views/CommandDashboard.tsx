@@ -1,6 +1,9 @@
 import React from 'react';
-import { Mail } from 'lucide-react';
+import { AlarmClock, BedDouble, Mail, Repeat, Target } from 'lucide-react';
 import type { ScreenKey, SupervisorState } from '../../types';
+import { createDefaultSleepTimer, isWithinSleepWindow } from '../../services/sleepTimer';
+import { TreeNodeCard } from '../common/TreeNodeCard';
+import { ProjectTreeCard } from './ProjectTreeCard';
 
 interface CommandDashboardProps {
   state: SupervisorState;
@@ -11,51 +14,51 @@ interface CommandDashboardProps {
 
 export const CommandDashboard: React.FC<CommandDashboardProps> = ({
   state, onToggleMilestone, onIncrementQuota, onNavigate,
-}) => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-    <div className="grid-3">
-      {state.projects.map((proj) => (
-        <div key={proj.id} className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div className="card-header" style={{ marginBottom: 0 }}>
-            <div><div className="eyebrow">Due {proj.deadline}</div><h3 style={{ fontSize: '1rem', marginTop: 2 }}>{proj.name}</h3></div>
-            <span className="pill pill-brass font-mono">{proj.progressPct}%</span>
-          </div>
-          <div className="progress-track"><div className="progress-fill" style={{ width: `${proj.progressPct}%` }} /></div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)' }}>{proj.currentMetricLabel}</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            {proj.milestones.slice(0, 3).map((m) => (
-              <label key={m.id} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: '0.8rem', cursor: 'pointer', textDecoration: m.done ? 'line-through' : 'none', opacity: m.done ? 0.6 : 1 }}>
-                <input type="checkbox" checked={m.done} onChange={() => onToggleMilestone(proj.id, m.id)} />
-                <span>{m.title}</span>
-              </label>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-    <div className="grid-2">
+}) => {
+  const sleepCfg = state.sleepTimer ?? createDefaultSleepTimer();
+  const inSleep = isWithinSleepWindow(sleepCfg);
+  const unhandledMail = state.gmailDigest.filter((m) => !m.handled).length;
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <TreeNodeCard level={1} defaultOpen={true} icon={<Target size={16} />} title="Anchor Projects & Deadlines" subtitle={`${state.projects.length} active pillars — expand any project for milestones & telemetry`} badge={`${state.projects.length} Pillars`} badgeTone="brass" actions={<button type="button" className="btn btn-sm" onClick={() => onNavigate('goals')}>Open Goals</button>}>
+        {state.projects.map((proj, idx) => (
+          <ProjectTreeCard key={proj.id} proj={proj} defaultOpen={idx === 0} onToggleMilestone={(msId) => onToggleMilestone(proj.id, msId)} />
+        ))}
+      </TreeNodeCard>
+
       {state.profile.customWidgets.showWeeklyQuotas && (
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div className="card-header" style={{ marginBottom: 0 }}><h3 className="card-title">Weekly Publishing Quotas</h3><button type="button" className="btn btn-sm" onClick={() => onNavigate('goals')}>Manage</button></div>
+        <TreeNodeCard level={1} icon={<Repeat size={16} />} title="Weekly Publishing Quotas" subtitle="Track weekly output targets, caps, and cadence" badge={`${state.weeklyQuotas.reduce((s, q) => s + q.completedThisWeek, 0)} shipped`} badgeTone="emerald" actions={<button type="button" className="btn btn-sm" onClick={() => onNavigate('goals')}>Edit Quotas</button>}>
           {state.weeklyQuotas.map((q) => (
-            <div key={q.id} style={{ padding: 11, borderRadius: 10, background: 'var(--bg-canvas)', border: '1px solid var(--border-hairline)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div><strong>{q.label}</strong><div className="font-mono" style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>{q.completedThisWeek} / {q.targetPerWeek} {q.unit}</div></div>
-              <button type="button" className="btn btn-sm btn-primary" onClick={() => onIncrementQuota(q.id)}>+1 Shipped</button>
-            </div>
+            <TreeNodeCard key={q.id} level={2} title={q.label} subtitle={`${q.completedThisWeek} / ${q.targetPerWeek} ${q.unit} · ${q.frequency ?? 'weekly'}`} badge={`${q.completedThisWeek}/${q.targetPerWeek}`} badgeTone={q.completedThisWeek >= q.targetPerWeek ? 'emerald' : 'brass'} actions={<button type="button" className="btn btn-sm btn-primary" onClick={() => onIncrementQuota(q.id)}>+1 Shipped</button>}>
+              <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
+                <span>Scheduled: <strong className="font-mono">{q.scheduledTime ?? 'Flexible'}</strong></span>
+                <span>Weekly Cap: <strong className="font-mono">{q.maxCap ?? q.targetPerWeek}</strong></span>
+                <span>Unit: <strong>{q.unit}</strong></span>
+              </div>
+            </TreeNodeCard>
           ))}
-        </div>
+        </TreeNodeCard>
       )}
+
+      <TreeNodeCard level={1} icon={<AlarmClock size={16} />} title="Manual Daily Rhythm & Sleep Guard" subtitle={`Check-In ${state.dailySchedule.timeOfDay} · Daily Review ${state.dailySchedule.reviewTimeOfDay ?? '16:00'} · Sleep ${sleepCfg.bedtimeStart}–${sleepCfg.bedtimeEnd}`} badge={inSleep ? 'Wind-Down Active' : 'Active Day'} badgeTone={inSleep ? 'brass' : 'cobalt'}>
+        <TreeNodeCard level={2} icon={<AlarmClock size={14} />} title="Manual Check-In & Review Schedule" subtitle={`10:00 AM Check-In (${state.dailySchedule.timeOfDay}) · 4:00 PM Review (${state.dailySchedule.reviewTimeOfDay ?? '16:00'})`} actions={<button type="button" className="btn btn-sm" onClick={() => onNavigate('scheduler')}>Adjust Times</button>}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>Manual local schedule — no Google Calendar dependency. {state.timeBlocks.length} daily blocks configured.</div>
+        </TreeNodeCard>
+        <TreeNodeCard level={2} icon={<BedDouble size={14} />} title="Sleep Timer Window" subtitle={`${sleepCfg.bedtimeStart} → ${sleepCfg.bedtimeEnd} · Gentle reminder every ${sleepCfg.reminderIntervalMinutes}m`} badge={sleepCfg.enabled ? 'On' : 'Off'} badgeTone={sleepCfg.enabled ? 'emerald' : 'neutral'} actions={<button type="button" className="btn btn-sm" onClick={() => onNavigate('sleep')}>Customize Sleep</button>}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>{sleepCfg.customMessage}</div>
+        </TreeNodeCard>
+      </TreeNodeCard>
+
       {state.profile.customWidgets.showGmailDigest && (
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div className="card-header" style={{ marginBottom: 0 }}><h3 className="card-title"><Mail size={16} style={{ color: 'var(--accent-cobalt)' }} /> Important Gmail Digest</h3><button type="button" className="btn btn-sm" onClick={() => onNavigate('inbox')}>Open All ({state.gmailDigest.length})</button></div>
-          {state.gmailDigest.slice(0, 3).map((mail) => (
-            <div key={mail.id} style={{ padding: 10, borderRadius: 10, background: 'var(--bg-canvas)', border: '1px solid var(--border-hairline)', opacity: mail.handled ? 0.55 : 1 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}><strong style={{ fontSize: '0.84rem' }}>{mail.subject}</strong><span className={`pill ${mail.priority === 'urgent' ? 'pill-crimson' : 'pill-cobalt'}`}>{mail.pillarTag}</span></div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)', marginTop: 2 }}>{mail.actionRequired}</div>
-            </div>
+        <TreeNodeCard level={1} icon={<Mail size={16} />} title="Important Gmail Digest" subtitle={`${unhandledMail} unhandled priority messages`} badge={`${unhandledMail} Open`} badgeTone={unhandledMail > 0 ? 'crimson' : 'emerald'} actions={<button type="button" className="btn btn-sm" onClick={() => onNavigate('inbox')}>Open Inbox</button>}>
+          {state.gmailDigest.slice(0, 4).map((mail) => (
+            <TreeNodeCard key={mail.id} level={2} title={mail.subject} subtitle={`${mail.from} · ${mail.date}`} badge={mail.pillarTag} badgeTone={mail.priority === 'urgent' ? 'crimson' : 'cobalt'}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)' }}><strong>Action:</strong> {mail.actionRequired}</div>
+            </TreeNodeCard>
           ))}
-        </div>
+        </TreeNodeCard>
       )}
     </div>
-  </div>
-);
+  );
+};

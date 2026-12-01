@@ -12,7 +12,7 @@ describe('slices, reports, presets, and mcpCatalog', () => {
     const cur = createThomasDefaultState();
     const saved = createThomasDefaultState();
     saved.theme = 'light';
-    const keys: ScreenKey[] = ['command', 'focus', 'goals', 'habits', 'inbox', 'mcp', 'ai', 'saturday', 'scheduler', 'wizard', 'settings'];
+    const keys: ScreenKey[] = ['command', 'focus', 'goals', 'habits', 'sleep', 'inbox', 'mcp', 'ai', 'saturday', 'scheduler', 'wizard', 'settings'];
     for (const key of keys) {
       const loaded = applySliceFromSnapshot(cur, saved, key);
       expect(loaded).toBeTruthy();
@@ -49,7 +49,7 @@ describe('slices, reports, presets, and mcpCatalog', () => {
     expect(merged.projects.length).toBeGreaterThanOrEqual(3);
 
     const tools = createDefaultMcpConnectors();
-    expect(tools).toHaveLength(32);
+    expect(tools).toHaveLength(108);
     expect(JSON.parse(buildAntigravityMcpBridgeJson(tools)).antigravityCrudBridge).toBe(true);
   });
 });

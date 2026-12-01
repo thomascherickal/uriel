@@ -1,10 +1,12 @@
-import type { EncryptedVaultEnvelope } from '../types';
+import type { EncryptedVaultEnvelope, SupervisorState } from '../types';
+import { encryptVault, saveEncryptedVaultToIndexedDB } from './crypto';
 
 export const DEFAULT_VAULT_PATH = 'store/vault.dsv';
 
 export interface StoreVaultReadResult {
   exists: boolean;
   empty: boolean;
+  createdDefault?: boolean;
   path: string;
   envelope: EncryptedVaultEnvelope | null;
 }
@@ -62,4 +64,19 @@ export async function writeDefaultStoreVault(
   } catch {
     return false;
   }
+}
+
+export async function ensureDefaultPersistentVault(
+  initialState: SupervisorState,
+  rawPassword: string,
+  ownerEmail: string,
+): Promise<{ created: boolean; savedAt: string }> {
+  const existing = await readDefaultStoreVault();
+  if (existing && !existing.empty && existing.envelope) {
+    return { created: false, savedAt: existing.envelope.savedAt };
+  }
+  const envelope = await encryptVault(initialState, rawPassword, ownerEmail);
+  await writeDefaultStoreVault(envelope);
+  await saveEncryptedVaultToIndexedDB(ownerEmail, envelope).catch(() => undefined);
+  return { created: true, savedAt: envelope.savedAt };
 }

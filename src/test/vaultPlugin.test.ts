@@ -37,12 +37,14 @@ describe('vite-vault-plugin', () => {
 
     const r1 = mockRes();
     await mw(mockReq('GET', '/api/vault'), r1, next);
-    expect(JSON.parse(r1.getBody())).toMatchObject({ exists: false, empty: true });
+    expect(fs.existsSync(path.join(tmp, 'store', 'vault.dsv'))).toBe(true);
+    expect(JSON.parse(r1.getBody())).toMatchObject({ exists: true, empty: true });
 
-    fs.writeFileSync(path.join(tmp, 'store', 'vault.dsv'), '', 'utf8');
+    fs.rmSync(path.join(tmp, 'store', 'vault.dsv'));
     const r2 = mockRes();
     await mw(mockReq('GET', '/api/vault'), r2, next);
-    expect(JSON.parse(r2.getBody())).toMatchObject({ exists: true, empty: true });
+    expect(fs.existsSync(path.join(tmp, 'store', 'vault.dsv'))).toBe(true);
+    expect(JSON.parse(r2.getBody())).toMatchObject({ exists: true, empty: true, createdDefault: true });
 
     const env = { format: 'DSV-VAULT-V1', salt: 's', iv: 'i', iterations: 310000, ciphertext: 'c', savedAt: '2026-12-01', ownerEmail: 'a@b.com' };
     const r3 = mockRes();

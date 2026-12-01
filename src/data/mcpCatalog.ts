@@ -1,10 +1,19 @@
 import type { McpConnector } from '../types';
+import { AI_PRODUCT_MCP_SEEDS } from './mcp/aiProducts';
 import { WORKSPACE_MCP_SEEDS } from './mcp/workspace';
 import { ENGINEERING_MCP_SEEDS } from './mcp/engineering';
 import { CLOUD_BIZ_MCP_SEEDS } from './mcp/cloudAndBiz';
+import { DEVOPS_INFRA_MCP_SEEDS } from './mcp/devopsAndInfra';
+import { DATA_AI_MCP_SEEDS } from './mcp/dataAndAi';
+import { COMMS_DESIGN_MCP_SEEDS } from './mcp/commsAndDesign';
+import { BUSINESS_OPS_MCP_SEEDS } from './mcp/businessAndOps';
 
 const NOW = '2026-12-01T15:15:00+05:30';
-const ALL_SEEDS = [...WORKSPACE_MCP_SEEDS, ...ENGINEERING_MCP_SEEDS, ...CLOUD_BIZ_MCP_SEEDS];
+const ALL_SEEDS = [
+  ...AI_PRODUCT_MCP_SEEDS, ...WORKSPACE_MCP_SEEDS, ...ENGINEERING_MCP_SEEDS,
+  ...CLOUD_BIZ_MCP_SEEDS, ...DEVOPS_INFRA_MCP_SEEDS, ...DATA_AI_MCP_SEEDS,
+  ...COMMS_DESIGN_MCP_SEEDS, ...BUSINESS_OPS_MCP_SEEDS,
+];
 
 export function createDefaultMcpConnectors(): McpConnector[] {
   return ALL_SEEDS.map((seed) => ({
@@ -13,6 +22,8 @@ export function createDefaultMcpConnectors(): McpConnector[] {
     category: seed.category,
     description: seed.description,
     mcpServerId: seed.mcpServerId,
+    aiVendor: seed.aiVendor,
+    grantedAiServices: seed.connected ? ['claude', 'gemini'] : [],
     connected: Boolean(seed.connected),
     permissionGranted: Boolean(seed.connected),
     crudPermissions: { create: true, read: true, update: true, delete: false },

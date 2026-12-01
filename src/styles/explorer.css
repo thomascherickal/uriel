@@ -1,0 +1,39 @@
+.explorer-pane {
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 18px 16px;
+}
+
+.explorer-brand-text { min-width: 0; overflow: hidden; }
+.explorer-brand-text .brand-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.explorer-search { position: relative; }
+.explorer-search-icon {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--ink-muted);
+}
+.explorer-search-input { padding: 7px 10px 7px 30px; font-size: 0.8rem; width: 100%; }
+
+.explorer-tree { overflow-x: hidden; }
+.explorer-group-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.explorer-group-meta { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+.explorer-leaf { padding: 8px 10px; font-size: 0.83rem; min-width: 0; }
+.explorer-leaf-label {
+  min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.detail-single-card { display: flex; flex-direction: column; gap: 14px; }
+.detail-kpi {
+  padding: 12px; border-radius: 10px; background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline); display: flex; flex-direction: column; gap: 4px;
+}
+.detail-jump-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: 10px; background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline); color: var(--ink-primary); cursor: pointer; text-align: left;
+}
+.detail-jump-row:hover { border-color: var(--accent-brass); background: var(--accent-brass-soft); }

@@ -23,7 +23,7 @@ describe('standaloneBuilder', () => {
     };
     const lightCfg = createDefaultStandaloneConfig(lightState, 'https://supervisor.example');
     expect(lightCfg.appName).toBe("My's Digital Supervisor");
-    expect(lightCfg.themeColor).toBe('#F4F6F9');
+    expect(lightCfg.themeColor).toBe('#D9DDE3');
     expect(lightCfg.startUrl).toBe('https://supervisor.example');
   });
 
@@ -39,6 +39,7 @@ describe('standaloneBuilder', () => {
     const manifest = JSON.parse(buildStandaloneManifestJson(cfg));
     expect(manifest.display).toBe('standalone');
     expect(manifest.start_url).toBe('https://app.local');
+    expect(manifest.icons[0].src).toBe('/icons/icon-dark.svg');
 
     const emptyManifest = JSON.parse(
       buildStandaloneManifestJson({

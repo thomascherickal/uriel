@@ -40,6 +40,10 @@ export function addTimeBlockInState(
   return { ...state, timeBlocks: [...state.timeBlocks, nextBlock].sort((a, b) => a.start.localeCompare(b.start)) };
 }
 
+export function deleteTimeBlockInState(state: SupervisorState, blockId: string): SupervisorState {
+  return { ...state, timeBlocks: state.timeBlocks.filter((tb) => tb.id !== blockId) };
+}
+
 export function incrementQuotaInState(state: SupervisorState, quotaId: string): SupervisorState {
   return {
     ...state,

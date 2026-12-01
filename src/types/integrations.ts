@@ -29,6 +29,8 @@ export interface McpConnector {
     | 'Business & Ops';
   description: string;
   mcpServerId: string;
+  aiVendor?: AiProviderId;
+  grantedAiServices?: AiProviderId[];
   connected: boolean;
   permissionGranted: boolean;
   crudPermissions: {
@@ -45,11 +47,17 @@ export interface McpConnector {
 
 export type AiProviderId =
   | 'claude'
-  | 'chatgpt'
   | 'gemini'
+  | 'chatgpt'
+  | 'openrouter'
+  | 'opencode'
   | 'grok'
-  | 'perplexity'
+  | 'deepseek'
   | 'mistral'
+  | 'perplexity'
+  | 'groq'
+  | 'together'
+  | 'cohere'
   | 'ollama';
 
 export interface AiProviderConfig {
@@ -57,6 +65,8 @@ export interface AiProviderConfig {
   name: string;
   vendor: string;
   defaultModel: string;
+  availableModels?: string[];
+  modelsEndpointUrl?: string;
   endpointUrl: string;
   apiKey: string;
   permissionGranted: boolean;

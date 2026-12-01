@@ -1,4 +1,4 @@
-import type { McpConnector } from '../../types';
+import type { AiProviderId, McpConnector } from '../../types';
 
 export interface McpToolSeed {
   id: string;
@@ -6,6 +6,7 @@ export interface McpToolSeed {
   category: McpConnector['category'];
   description: string;
   mcpServerId: string;
+  aiVendor?: AiProviderId;
   connected?: boolean;
   sampleRecords?: { title: string; status: string; payload: string }[];
 }

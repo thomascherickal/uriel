@@ -1,9 +1,11 @@
 import type { SupervisorState } from '../../types';
 import { escapeHtml, slugifyAppName, type StandaloneAppConfig } from './config';
+import standaloneHeadHtml from '../../../html/standalone/head.html?raw';
+import standaloneBodyHtml from '../../../html/standalone/body.html?raw';
 
 const STANDALONE_CSS =
   ':root,[data-theme="dark"]{color-scheme:dark;--bg:#0b0f17;--card:#121826;--ink:#f1f5f9;--muted:#94a3b8;--accent:#e09f52;--border:rgba(148,163,184,.18)}' +
-  '[data-theme="light"]{color-scheme:light;--bg:#f4f6f9;--card:#fff;--ink:#0f172a;--muted:#475569;--accent:#b87333;--border:rgba(15,23,42,.12)}' +
+  '[data-theme="light"]{color-scheme:light;--bg:#d9dde3;--card:#cdd2da;--ink:#0f141d;--muted:#2a3342;--accent:#8f5114;--border:rgba(15,20,29,.18)}' +
   '*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;padding:20px}' +
   '.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:16px}' +
   '.hdr,.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}' +
@@ -53,27 +55,16 @@ export function buildStandaloneHtmlApp(
   const embeddedJson = JSON.stringify(sanitizedSnapshot).replace(/</g, '\\u003c');
   const storageKey = `ds_standalone_${slugifyAppName(sanitizedSnapshot.appName)}`;
 
-  return `<!doctype html>
-<html lang="en" data-theme="${state.theme}">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="${escapeHtml(config.themeColor)}" />
-  <title>${safeTitle}</title>
-  <style>${STANDALONE_CSS}</style>
-</head>
-<body>
-  <div class="wrap">
-    <header class="hdr">
-      <div><h1>${safeTitle}</h1><div class="muted">${safeRole} · Offline Standalone App</div></div>
-      <div style="display:flex;gap:8px">
-        <button id="theme-btn" class="sec" type="button">Toggle Theme</button>
-        <button id="reset-btn" class="sec" type="button">Reset Snapshot</button>
-      </div>
-    </header>
-    <main id="app" class="grid"></main>
-  </div>
-  <script>const INITIAL=${embeddedJson};const KEY=${JSON.stringify(storageKey)};${STANDALONE_JS}</script>
-</body>
-</html>`;
+  const head = standaloneHeadHtml
+    .replaceAll('{{THEME_COLOR}}', escapeHtml(config.themeColor))
+    .replaceAll('{{TITLE}}', safeTitle)
+    .replaceAll('{{CSS}}', STANDALONE_CSS);
+  const body = standaloneBodyHtml
+    .replaceAll('{{TITLE}}', safeTitle)
+    .replaceAll('{{ROLE}}', safeRole)
+    .replaceAll('{{JSON}}', embeddedJson)
+    .replaceAll('{{KEY}}', JSON.stringify(storageKey))
+    .replaceAll('{{JS}}', STANDALONE_JS);
+
+  return `<!doctype html>\n<html lang="en" data-theme="${state.theme}">\n<head>\n${head}</head>\n<body>\n${body}</body>\n</html>`;
 }

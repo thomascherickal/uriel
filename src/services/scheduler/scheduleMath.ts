@@ -3,12 +3,14 @@ import type { DailyCheckInLog, DailyScheduleConfig } from '../../types';
 export function createDefaultDailySchedule(): DailyScheduleConfig {
   return {
     enabled: true,
-    timeOfDay: '20:00',
+    timeOfDay: '10:00',
+    reviewTimeOfDay: '16:00',
     daysOfWeek: [0, 1, 2, 3, 4, 5, 6],
     autoOpenCheckIn: true,
     desktopNotifications: false,
     snoozeMinutes: 15,
     lastTriggeredDate: null,
+    lastReviewDate: null,
     snoozedUntilIso: null,
     history: [],
   };
@@ -16,7 +18,7 @@ export function createDefaultDailySchedule(): DailyScheduleConfig {
 
 export function parseTimeOfDay(timeOfDay: string): { hours: number; minutes: number } {
   const match = /^(\d{1,2}):(\d{2})$/.exec(timeOfDay.trim());
-  if (!match) return { hours: 20, minutes: 0 };
+  if (!match) return { hours: 10, minutes: 0 };
   return {
     hours: Math.min(23, Math.max(0, Number(match[1]))),
     minutes: Math.min(59, Math.max(0, Number(match[2]))),

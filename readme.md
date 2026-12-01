@@ -1,6 +1,6 @@
-# Digital Supervisor PWA
+# Zariel — My Digital Manager (`zariel-my-digital-manager`)
 
-An encrypted, installable, pure client-side Progressive Web App (PWA) that organizes hard deadlines, daily non-negotiables, 32 Antigravity MCP tools, multi-AI supervision (**Claude & Gemini** dual defaults + ChatGPT, Grok, Perplexity, Mistral, Ollama), and Saturday goal-setting & progress reports.
+An encrypted, installable, pure client-side Progressive Web App (PWA) featuring a wide 2-level **Project Explorer** with a **Single-Card Details Pane**, **108 MCP connectors** (auto-authorized for connected AI ecosystems), **13 AI providers** (**Claude & Gemini** dual defaults + OpenRouter, OpenCode, ChatGPT, Grok, DeepSeek, Mistral, Perplexity, Groq, Together AI, Cohere, Ollama) with auto-populated latest model dropdowns, manual 10:00 AM Check-In & 4:00 PM Daily Review scheduling, customizable **Sleep Timer**, and Saturday progress reports.
 
 ## Key Capabilities
 

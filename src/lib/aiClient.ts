@@ -9,6 +9,12 @@ import {
 } from './ai/providers';
 
 export type { SupervisorBriefingResult };
+export {
+  autoPopulateAllProviderModels,
+  fetchLatestModelsForProvider,
+  mergeModelOptions,
+  parseModelsResponse,
+} from './ai/modelCatalog';
 
 export async function runSupervisorBriefing(
   provider: AiProviderConfig,

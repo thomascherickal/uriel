@@ -1,11 +1,19 @@
 import type { SupervisorState } from '../../types';
 import { createDefaultMcpConnectors } from '../mcpCatalog';
 import { createDefaultDailySchedule } from '../../services/scheduler';
+import { createDefaultSleepTimer } from '../../services/sleepTimer';
+import { syncMcpPermissionsForConnectedAi } from '../../services/mcpPermissions';
 import { createDefaultAiProviders } from './aiDefaults';
 import { THOMAS_PROJECTS, THOMAS_WEEKLY_QUOTAS } from './thomasCore';
 import { THOMAS_DAILY_HABITS, THOMAS_LIVE_GMAIL_DIGEST, THOMAS_TIME_BLOCKS } from './thomasRhythm';
 
 export function createThomasDefaultState(): SupervisorState {
+  const aiProviders = createDefaultAiProviders();
+  const mcpConnectors = syncMcpPermissionsForConnectedAi(
+    aiProviders,
+    createDefaultMcpConnectors(),
+    '2026-12-01T15:15:00+05:30',
+  );
   return {
     version: 1,
     updatedAt: '2026-12-01T15:15:00+05:30',
@@ -37,8 +45,8 @@ export function createThomasDefaultState(): SupervisorState {
     habits: structuredClone(THOMAS_DAILY_HABITS),
     timeBlocks: structuredClone(THOMAS_TIME_BLOCKS),
     gmailDigest: structuredClone(THOMAS_LIVE_GMAIL_DIGEST),
-    mcpConnectors: createDefaultMcpConnectors(),
-    aiProviders: createDefaultAiProviders(),
+    mcpConnectors,
+    aiProviders,
     saturdayReviews: [
       {
         id: 'sat-2026-11-28',
@@ -59,6 +67,7 @@ export function createThomasDefaultState(): SupervisorState {
       },
     ],
     dailySchedule: createDefaultDailySchedule(),
+    sleepTimer: createDefaultSleepTimer(),
     focusSessions: [],
     gistSync: { gistId: '', githubToken: '', lastSyncedAt: null },
     paypalConfig: {

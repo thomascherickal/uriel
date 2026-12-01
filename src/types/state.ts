@@ -1,4 +1,5 @@
 import type { ThemeMode, UserProfile } from './core';
+import type { SleepTimerConfig } from './sleep';
 import type {
   AnchorProject,
   DailyHabit,
@@ -34,11 +35,13 @@ export interface DailyCheckInLog {
 export interface DailyScheduleConfig {
   enabled: boolean;
   timeOfDay: string;
+  reviewTimeOfDay?: string;
   daysOfWeek: number[];
   autoOpenCheckIn: boolean;
   desktopNotifications: boolean;
   snoozeMinutes: number;
   lastTriggeredDate: string | null;
+  lastReviewDate?: string | null;
   snoozedUntilIso: string | null;
   history: DailyCheckInLog[];
 }
@@ -64,6 +67,7 @@ export interface SupervisorState {
   aiProviders: AiProviderConfig[];
   saturdayReviews: SaturdayReview[];
   dailySchedule: DailyScheduleConfig;
+  sleepTimer?: SleepTimerConfig;
   focusSessions?: FocusSession[];
   gistSync?: GistSyncConfig;
   paypalConfig: PayPalConfig;

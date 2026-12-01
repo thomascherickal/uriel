@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   addGmailDigestItemInState, addMilestoneInState, addSaturdayReviewInState, addTimeBlockInState,
-  daysUntilDeadline, deleteMilestoneInState, formatTimerDuration, FREQUENCY_OPTIONS,
+  daysUntilDeadline, deleteMilestoneInState, deleteTimeBlockInState, formatTimerDuration, FREQUENCY_OPTIONS,
   incrementQuotaInState, toggleGmailHandledInState, toggleMilestoneInState, toggleTimeBlockInState,
   updateHabitInState, updateMilestoneInState, updateProjectInState, updateQuotaInState, updateTimeBlockInState,
 } from '../services/supervisorState';
@@ -36,6 +36,7 @@ describe('supervisorState core mutations', () => {
     expect(addTimeBlockInState(state, { start: '06:00', end: '06:30', title: '  ', pillar: 'T' })).toBe(state);
     expect(addTimeBlockInState(state, { start: '05:30', end: '06:00', title: 'Read', pillar: 'M' }).timeBlocks[0].title).toBe('Read');
     expect(addTimeBlockInState(state, { id: 'tb-c', start: '05:00', end: '05:30', title: 'Prep', pillar: 'M' }).timeBlocks[0].id).toBe('tb-c');
+    expect(deleteTimeBlockInState(state, state.timeBlocks[0].id).timeBlocks).toHaveLength(state.timeBlocks.length - 1);
     expect(incrementQuotaInState(state, state.weeklyQuotas[0].id).weeklyQuotas[0].completedThisWeek).toBe(1);
     expect(updateQuotaInState(state, state.weeklyQuotas[0].id, { targetPerWeek: 3, maxCap: 5 }).weeklyQuotas[0].maxCap).toBe(5);
     expect(updateHabitInState(state, state.habits[0].id, { targetValue: 750, blockedTime: '16:15' }).habits[0].targetValue).toBe(750);

@@ -9,9 +9,9 @@ describe('scheduler exports & notifications', () => {
 
   it('generates .ics alarm and OS cron/Windows Task Scheduler snippets', () => {
     const base = createDefaultDailySchedule();
-    expect(buildDailyCalendarIcs(base)).toContain('DTSTART:20261201T200000');
+    expect(buildDailyCalendarIcs(base)).toContain('DTSTART:20261201T100000');
     expect(buildDailyCalendarIcs({ ...base, daysOfWeek: [] }, 'https://app.test')).toContain('BYDAY=MO,TU,WE,TH,FR,SA,SU');
-    expect(buildOsAutoLaunchSnippet(base).cron).toBe('0 20 * * *');
+    expect(buildOsAutoLaunchSnippet(base).cron).toBe('0 10 * * *');
     expect(buildOsAutoLaunchSnippet({ ...base, timeOfDay: '08:15', daysOfWeek: [1, 2, 3, 4, 5] }, 'https://app.test').cron).toBe('15 8 * * 1,2,3,4,5');
   });
 

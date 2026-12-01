@@ -1,13 +1,427 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <rect width="512" height="512" rx="112" fill="#0B0F17"/>
-  <rect x="28" y="28" width="456" height="456" rx="88" stroke="#1E293B" stroke-width="6"/>
-  <circle cx="256" cy="256" r="158" stroke="#E09F52" stroke-width="10" stroke-dasharray="12 10"/>
-  <circle cx="256" cy="256" r="118" stroke="#60A5FA" stroke-width="6"/>
-  <line x1="256" y1="98" x2="256" y2="128" stroke="#F1F5F9" stroke-width="10" stroke-linecap="round"/>
-  <line x1="256" y1="384" x2="256" y2="414" stroke="#F1F5F9" stroke-width="10" stroke-linecap="round"/>
-  <line x1="98" y1="256" x2="128" y2="256" stroke="#F1F5F9" stroke-width="10" stroke-linecap="round"/>
-  <line x1="384" y1="256" x2="414" y2="256" stroke="#F1F5F9" stroke-width="10" stroke-linecap="round"/>
-  <line x1="256" y1="256" x2="256" y2="152" stroke="#E09F52" stroke-width="14" stroke-linecap="round"/>
-  <line x1="256" y1="256" x2="334" y2="212" stroke="#2DD4BF" stroke-width="10" stroke-linecap="round"/>
-  <circle cx="256" cy="256" r="18" fill="#F1F5F9"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <style>
+    .theme-light { display: none; }
+    @media (prefers-color-scheme: light) {
+      .theme-dark { display: none; }
+      .theme-light { display: inline; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="d_Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14171F"/>
+      <stop offset="55%" stop-color="#0A0C11"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </linearGradient>
+    <radialGradient id="d_AmbientGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D9A441" stop-opacity="0.16"/>
+      <stop offset="72%" stop-color="#D9A441" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#D9A441" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="d_BezelOuter" x1="12%" y1="10%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#FFF0B8"/>
+      <stop offset="28%" stop-color="#DFAD4C"/>
+      <stop offset="65%" stop-color="#9A6D1F"/>
+      <stop offset="100%" stop-color="#4A330D"/>
+    </linearGradient>
+    <linearGradient id="d_BezelInner" x1="88%" y1="90%" x2="12%" y2="10%">
+      <stop offset="0%" stop-color="#F2CF7E"/>
+      <stop offset="35%" stop-color="#8A611B"/>
+      <stop offset="75%" stop-color="#291E0B"/>
+      <stop offset="100%" stop-color="#151008"/>
+    </linearGradient>
+    <radialGradient id="d_Dial" cx="46%" cy="44%" r="56%">
+      <stop offset="0%" stop-color="#181C25"/>
+      <stop offset="68%" stop-color="#0C0E13"/>
+      <stop offset="100%" stop-color="#06070A"/>
+    </radialGradient>
+    <linearGradient id="d_RoseLit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE39D"/>
+      <stop offset="55%" stop-color="#D5A03E"/>
+      <stop offset="100%" stop-color="#8C621A"/>
+    </linearGradient>
+    <linearGradient id="d_NeedleNorthLit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4C7"/>
+      <stop offset="50%" stop-color="#F1C35E"/>
+      <stop offset="100%" stop-color="#C9922F"/>
+    </linearGradient>
+    <linearGradient id="d_NeedleNorthDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9A33E"/>
+      <stop offset="100%" stop-color="#7D5614"/>
+    </linearGradient>
+    <radialGradient id="d_Jewel" cx="38%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#FFF5CC"/>
+      <stop offset="60%" stop-color="#E0AC46"/>
+      <stop offset="100%" stop-color="#8A5E14"/>
+    </radialGradient>
+    <linearGradient id="l_Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF1F5"/>
+      <stop offset="55%" stop-color="#E0E5EC"/>
+      <stop offset="100%" stop-color="#CFD6E0"/>
+    </linearGradient>
+    <radialGradient id="l_AmbientGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C81E1E" stop-opacity="0.09"/>
+      <stop offset="72%" stop-color="#111318" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#111318" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="l_BezelOuter" x1="12%" y1="10%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#5B6472"/>
+      <stop offset="28%" stop-color="#282D37"/>
+      <stop offset="68%" stop-color="#14171E"/>
+      <stop offset="100%" stop-color="#080A0D"/>
+    </linearGradient>
+    <linearGradient id="l_BezelInner" x1="88%" y1="90%" x2="12%" y2="10%">
+      <stop offset="0%" stop-color="#D8DDE6"/>
+      <stop offset="38%" stop-color="#7B8494"/>
+      <stop offset="78%" stop-color="#272C36"/>
+      <stop offset="100%" stop-color="#12151B"/>
+    </linearGradient>
+    <radialGradient id="l_Dial" cx="46%" cy="44%" r="56%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="74%" stop-color="#FCFDFF"/>
+      <stop offset="100%" stop-color="#EEF1F6"/>
+    </radialGradient>
+    <linearGradient id="l_RoseLit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9CA3AF"/>
+      <stop offset="50%" stop-color="#525B6B"/>
+      <stop offset="100%" stop-color="#2A303C"/>
+    </linearGradient>
+    <linearGradient id="l_NeedleNorthLit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F87171"/>
+      <stop offset="45%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+    <linearGradient id="l_NeedleNorthDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B91C1C"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </linearGradient>
+    <radialGradient id="l_Jewel" cx="38%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#FCA5A5"/>
+      <stop offset="58%" stop-color="#C81E1E"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </radialGradient>
+  </defs>
+  <g class="theme-dark">
+  <!-- App Icon Frame -->
+  <rect width="512" height="512" rx="112" fill="#0A0C11"/>
+  <rect width="512" height="512" rx="112" fill="url(#d_Bg)"/>
+  <rect x="18" y="18" width="476" height="476" rx="96" stroke="#352A15" stroke-width="2" fill="none"/>
+  <circle cx="256" cy="256" r="224" fill="url(#d_AmbientGlow)"/>
+
+  <!-- Compass Case Shadow & Stepped Machined Bezel -->
+  <circle cx="256" cy="264" r="204" fill="#000000" fill-opacity="0.55"/>
+  <circle cx="256" cy="256" r="200" fill="#C99838"/>
+  <circle cx="256" cy="256" r="200" fill="url(#d_BezelOuter)"/>
+  <circle cx="256" cy="256" r="190" fill="#7E5918"/>
+  <circle cx="256" cy="256" r="190" fill="url(#d_BezelInner)"/>
+  <circle cx="256" cy="256" r="181" fill="#07080B"/>
+
+  <!-- Compass Dial Face (Obsidian Black in Dark / Crisp White in Light) -->
+  <circle cx="256" cy="256" r="175" fill="#0B0D12"/>
+  <circle cx="256" cy="256" r="175" fill="url(#d_Dial)"/>
+  <circle cx="256" cy="256" r="171" stroke="#7A5C24" stroke-width="1.2" opacity="0.72" fill="none"/>
+  <circle cx="256" cy="256" r="150" stroke="#5A441C" stroke-width="1.2" opacity="0.85" fill="none"/>
+
+  <!-- 72-Tick Precision Chapter Ring -->
+  <g>
+    <polygon points="256,105 247,85 265,85" fill="#FFE6A3"/>
+    <line x1="270.03" y1="95.61" x2="269.33" y2="103.58" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="283.96" y1="97.45" x2="282.57" y2="105.32" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="298.96" y1="95.66" x2="295.6" y2="108.21" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="311.07" y1="104.71" x2="308.33" y2="112.23" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="324.04" y1="110.08" x2="320.66" y2="117.33" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="339" y1="112.24" x2="332.5" y2="123.5" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="348.35" y1="124.12" x2="343.76" y2="130.67" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="359.49" y1="132.67" x2="354.35" y2="138.8" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <polygon points="374.44,135.44 376.56,137.56 365.25,148.87 363.13,146.75" fill="#D4A143"/>
+    <line x1="379.33" y1="152.51" x2="373.2" y2="157.65" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="387.88" y1="163.65" x2="381.33" y2="168.24" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="399.76" y1="173" x2="388.5" y2="179.5" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="401.92" y1="187.96" x2="394.67" y2="191.34" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="407.29" y1="200.93" x2="399.77" y2="203.67" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="416.34" y1="213.04" x2="403.79" y2="216.4" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="414.55" y1="228.04" x2="406.68" y2="229.43" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="416.39" y1="241.97" x2="408.42" y2="242.67" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <polygon points="427,253.75 427,258.25 408,258.25 408,253.75" fill="#F5D98E"/>
+    <line x1="416.39" y1="270.03" x2="408.42" y2="269.33" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="414.55" y1="283.96" x2="406.68" y2="282.57" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="416.34" y1="298.96" x2="403.79" y2="295.6" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="407.29" y1="311.07" x2="399.77" y2="308.33" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="401.92" y1="324.04" x2="394.67" y2="320.66" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="399.76" y1="339" x2="388.5" y2="332.5" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="387.88" y1="348.35" x2="381.33" y2="343.76" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="379.33" y1="359.49" x2="373.2" y2="354.35" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <polygon points="376.56,374.44 374.44,376.56 363.13,365.25 365.25,363.13" fill="#D4A143"/>
+    <line x1="359.49" y1="379.33" x2="354.35" y2="373.2" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="348.35" y1="387.88" x2="343.76" y2="381.33" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="339" y1="399.76" x2="332.5" y2="388.5" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="324.04" y1="401.92" x2="320.66" y2="394.67" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="311.07" y1="407.29" x2="308.33" y2="399.77" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="298.96" y1="416.34" x2="295.6" y2="403.79" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="283.96" y1="414.55" x2="282.57" y2="406.68" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="270.03" y1="416.39" x2="269.33" y2="408.42" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <polygon points="258.25,427 253.75,427 253.75,408 258.25,408" fill="#F5D98E"/>
+    <line x1="241.97" y1="416.39" x2="242.67" y2="408.42" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="228.04" y1="414.55" x2="229.43" y2="406.68" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="213.04" y1="416.34" x2="216.4" y2="403.79" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="200.93" y1="407.29" x2="203.67" y2="399.77" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="187.96" y1="401.92" x2="191.34" y2="394.67" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="173" y1="399.76" x2="179.5" y2="388.5" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="163.65" y1="387.88" x2="168.24" y2="381.33" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="152.51" y1="379.33" x2="157.65" y2="373.2" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <polygon points="137.56,376.56 135.44,374.44 146.75,363.13 148.87,365.25" fill="#D4A143"/>
+    <line x1="132.67" y1="359.49" x2="138.8" y2="354.35" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="124.12" y1="348.35" x2="130.67" y2="343.76" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="112.24" y1="339" x2="123.5" y2="332.5" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="110.08" y1="324.04" x2="117.33" y2="320.66" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="104.71" y1="311.07" x2="112.23" y2="308.33" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="95.66" y1="298.96" x2="108.21" y2="295.6" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="97.45" y1="283.96" x2="105.32" y2="282.57" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="95.61" y1="270.03" x2="103.58" y2="269.33" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <polygon points="85,258.25 85,253.75 104,253.75 104,258.25" fill="#F5D98E"/>
+    <line x1="95.61" y1="241.97" x2="103.58" y2="242.67" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="97.45" y1="228.04" x2="105.32" y2="229.43" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="95.66" y1="213.04" x2="108.21" y2="216.4" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="104.71" y1="200.93" x2="112.23" y2="203.67" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="110.08" y1="187.96" x2="117.33" y2="191.34" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="112.24" y1="173" x2="123.5" y2="179.5" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="124.12" y1="163.65" x2="130.67" y2="168.24" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="132.67" y1="152.51" x2="138.8" y2="157.65" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <polygon points="135.44,137.56 137.56,135.44 148.87,146.75 146.75,148.87" fill="#D4A143"/>
+    <line x1="152.51" y1="132.67" x2="157.65" y2="138.8" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="163.65" y1="124.12" x2="168.24" y2="130.67" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="173" y1="112.24" x2="179.5" y2="123.5" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="187.96" y1="110.08" x2="191.34" y2="117.33" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="200.93" y1="104.71" x2="203.67" y2="112.23" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="213.04" y1="95.66" x2="216.4" y2="108.21" stroke="#9A742E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="228.04" y1="97.45" x2="229.43" y2="105.32" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="241.97" y1="95.61" x2="242.67" y2="103.58" stroke="#544222" stroke-width="1.25" stroke-linecap="round"/>
+  </g>
+
+  <!-- Crisp Vector Cardinal Letters (N, E, S, W) -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M249 135 V117 L263 135 V117" stroke="#FFE49E" stroke-width="3.6"/>
+    <path d="M391.5 247.5 H380.5 V264.5 H391.5 M380.5 256 H389.5" stroke="#DFB45A" stroke-width="3.2"/>
+    <path d="M261.5 380 C261 377.8 259 376.8 256 376.8 C252.8 376.8 250.4 378.2 250.4 380.8 C250.4 383.4 252.5 384.6 256 385.5 C259.6 386.4 261.8 387.7 261.8 390.6 C261.8 393.5 259.2 395.2 255.8 395.2 C252.6 395.2 250.4 393.8 249.8 391.6" stroke="#DFB45A" stroke-width="3.2"/>
+    <path d="M117 247.5 L121 264.5 L126 252.5 L131 264.5 L135 247.5" stroke="#DFB45A" stroke-width="3.2"/>
+  </g>
+
+  <!-- Concentric Technical Reticle Rings -->
+  <circle cx="256" cy="256" r="108" stroke="#7A5C24" stroke-width="1" opacity="0.48" fill="none"/>
+  <circle cx="256" cy="256" r="84" stroke="#9E7730" stroke-width="1.3" stroke-dasharray="2.5 6.5" opacity="0.68" fill="none"/>
+  <circle cx="256" cy="256" r="48" stroke="#7A5C24" stroke-width="1.4" opacity="0.62" fill="none"/>
+
+  <!-- 8-Point Faceted Compass Rose -->
+  <g>
+    <!-- Intercardinal Points (NE, SE, SW, NW) -->
+    <g>
+      <polygon points="313.98,198.02 256,236.2 256,256" fill="#B98C36" stroke="#806024" stroke-width="0.6" stroke-linejoin="round"/>
+      <polygon points="313.98,198.02 275.8,256 256,256" fill="#19150E" stroke="#806024" stroke-width="0.6" stroke-linejoin="round"/>
+      <polygon points="313.98,313.98 275.8,256 256,256" fill="#B98C36" stroke="#806024" stroke-width="0.6" stroke-linejoin="round"/>
+      <polygon points="313.98,313.98 256,275.8 256,256" fill="#19150E" stroke="#806024" stroke-width="0.6" stroke-linejoin="round"/>
+      <polygon points="198.02,313.98 256,275.8 256,256" fill="#B98C36" stroke="#806024" stroke-width="0.6" stroke-linejoin="round"/>
+      <polygon points="198.02,313.98 236.2,256 256,256" fill="#19150E" stroke="#806024" stroke-width="0.6" stroke-linejoin="round"/>
+      <polygon points="198.02,198.02 236.2,256 256,256" fill="#B98C36" stroke="#806024" stroke-width="0.6" stroke-linejoin="round"/>
+      <polygon points="198.02,198.02 256,236.2 256,256" fill="#19150E" stroke="#806024" stroke-width="0.6" stroke-linejoin="round"/>
+    </g>
+    <!-- Cardinal Points (N, E, S, W) -->
+    <g stroke="#806024" stroke-width="0.75" stroke-linejoin="round">
+      <polygon points="256,148 238,238 256,256" fill="#D5A03E"/>
+      <polygon points="256,148 238,238 256,256" fill="url(#d_RoseLit)"/>
+      <polygon points="256,148 274,238 256,256" fill="#12151C"/>
+      <polygon points="364,256 274,238 256,256" fill="#D5A03E"/>
+      <polygon points="364,256 274,238 256,256" fill="url(#d_RoseLit)"/>
+      <polygon points="364,256 274,274 256,256" fill="#12151C"/>
+      <polygon points="256,364 274,274 256,256" fill="#D5A03E"/>
+      <polygon points="256,364 274,274 256,256" fill="url(#d_RoseLit)"/>
+      <polygon points="256,364 238,274 256,256" fill="#12151C"/>
+      <polygon points="148,256 238,274 256,256" fill="#D5A03E"/>
+      <polygon points="148,256 238,274 256,256" fill="url(#d_RoseLit)"/>
+      <polygon points="148,256 238,238 256,256" fill="#12151C"/>
+    </g>
+  </g>
+
+  <!-- Floating Compass Needle (32 deg NNE Bearing) -->
+  <g>
+    <polygon points="329.89,153.75 273.72,271.95 192.11,374.25 248.28,256.05" fill="#000000" fill-opacity="0.45"/>
+    <polygon points="325.95,144.06 243.28,248.05 256,256" fill="#F1C35E"/>
+    <polygon points="325.95,144.06 243.28,248.05 256,256" fill="url(#d_NeedleNorthLit)"/>
+    <polygon points="325.95,144.06 268.72,263.95 256,256" fill="#A67822"/>
+    <polygon points="325.95,144.06 268.72,263.95 256,256" fill="url(#d_NeedleNorthDark)"/>
+    <polygon points="186.05,367.94 243.28,248.05 256,256" fill="#2D3442"/>
+    <polygon points="186.05,367.94 268.72,263.95 256,256" fill="#0C0F15"/>
+    <polygon points="325.95,144.06 268.72,263.95 186.05,367.94 243.28,248.05" fill="none" stroke="#D4A242" stroke-width="1.2" stroke-linejoin="round" opacity="0.68"/>
+    <line x1="323.3" y1="148.3" x2="256" y2="256" stroke="#FFF7D6" stroke-width="1" opacity="0.75"/>
+  </g>
+
+  <!-- Watchmaker Center Pivot Jewel -->
+  <circle cx="256" cy="256" r="22" fill="#080A0E"/>
+  <circle cx="256" cy="256" r="18" fill="#D4A143"/>
+  <circle cx="256" cy="256" r="18" fill="url(#d_BezelOuter)"/>
+  <circle cx="256" cy="256" r="11" fill="#0D1016"/>
+  <circle cx="256" cy="256" r="6" fill="#E6B44C"/>
+  <circle cx="256" cy="256" r="6" fill="url(#d_Jewel)"/>
+  <circle cx="254" cy="254" r="1.8" fill="#FFFFFF" opacity="0.85"/>
+  </g>
+  <g class="theme-light">
+  <!-- App Icon Frame -->
+  <rect width="512" height="512" rx="112" fill="#E2E6ED"/>
+  <rect width="512" height="512" rx="112" fill="url(#l_Bg)"/>
+  <rect x="18" y="18" width="476" height="476" rx="96" stroke="#C0C7D2" stroke-width="2" fill="none"/>
+  <circle cx="256" cy="256" r="224" fill="url(#l_AmbientGlow)"/>
+
+  <!-- Compass Case Shadow & Stepped Machined Bezel -->
+  <circle cx="256" cy="264" r="204" fill="#000000" fill-opacity="0.14"/>
+  <circle cx="256" cy="256" r="200" fill="#262B35"/>
+  <circle cx="256" cy="256" r="200" fill="url(#l_BezelOuter)"/>
+  <circle cx="256" cy="256" r="190" fill="#4B5563"/>
+  <circle cx="256" cy="256" r="190" fill="url(#l_BezelInner)"/>
+  <circle cx="256" cy="256" r="181" fill="#14171D"/>
+
+  <!-- Compass Dial Face (Obsidian Black in Dark / Crisp White in Light) -->
+  <circle cx="256" cy="256" r="175" fill="#FFFFFF"/>
+  <circle cx="256" cy="256" r="175" fill="url(#l_Dial)"/>
+  <circle cx="256" cy="256" r="171" stroke="#9CA3AF" stroke-width="1.2" opacity="0.72" fill="none"/>
+  <circle cx="256" cy="256" r="150" stroke="#B4BCC8" stroke-width="1.2" opacity="0.85" fill="none"/>
+
+  <!-- 72-Tick Precision Chapter Ring -->
+  <g>
+    <polygon points="256,105 247,85 265,85" fill="#C81E1E"/>
+    <line x1="270.03" y1="95.61" x2="269.33" y2="103.58" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="283.96" y1="97.45" x2="282.57" y2="105.32" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="298.96" y1="95.66" x2="295.6" y2="108.21" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="311.07" y1="104.71" x2="308.33" y2="112.23" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="324.04" y1="110.08" x2="320.66" y2="117.33" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="339" y1="112.24" x2="332.5" y2="123.5" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="348.35" y1="124.12" x2="343.76" y2="130.67" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="359.49" y1="132.67" x2="354.35" y2="138.8" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <polygon points="374.44,135.44 376.56,137.56 365.25,148.87 363.13,146.75" fill="#2D333E"/>
+    <line x1="379.33" y1="152.51" x2="373.2" y2="157.65" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="387.88" y1="163.65" x2="381.33" y2="168.24" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="399.76" y1="173" x2="388.5" y2="179.5" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="401.92" y1="187.96" x2="394.67" y2="191.34" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="407.29" y1="200.93" x2="399.77" y2="203.67" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="416.34" y1="213.04" x2="403.79" y2="216.4" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="414.55" y1="228.04" x2="406.68" y2="229.43" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="416.39" y1="241.97" x2="408.42" y2="242.67" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <polygon points="427,253.75 427,258.25 408,258.25 408,253.75" fill="#14171D"/>
+    <line x1="416.39" y1="270.03" x2="408.42" y2="269.33" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="414.55" y1="283.96" x2="406.68" y2="282.57" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="416.34" y1="298.96" x2="403.79" y2="295.6" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="407.29" y1="311.07" x2="399.77" y2="308.33" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="401.92" y1="324.04" x2="394.67" y2="320.66" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="399.76" y1="339" x2="388.5" y2="332.5" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="387.88" y1="348.35" x2="381.33" y2="343.76" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="379.33" y1="359.49" x2="373.2" y2="354.35" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <polygon points="376.56,374.44 374.44,376.56 363.13,365.25 365.25,363.13" fill="#2D333E"/>
+    <line x1="359.49" y1="379.33" x2="354.35" y2="373.2" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="348.35" y1="387.88" x2="343.76" y2="381.33" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="339" y1="399.76" x2="332.5" y2="388.5" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="324.04" y1="401.92" x2="320.66" y2="394.67" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="311.07" y1="407.29" x2="308.33" y2="399.77" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="298.96" y1="416.34" x2="295.6" y2="403.79" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="283.96" y1="414.55" x2="282.57" y2="406.68" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="270.03" y1="416.39" x2="269.33" y2="408.42" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <polygon points="258.25,427 253.75,427 253.75,408 258.25,408" fill="#14171D"/>
+    <line x1="241.97" y1="416.39" x2="242.67" y2="408.42" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="228.04" y1="414.55" x2="229.43" y2="406.68" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="213.04" y1="416.34" x2="216.4" y2="403.79" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="200.93" y1="407.29" x2="203.67" y2="399.77" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="187.96" y1="401.92" x2="191.34" y2="394.67" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="173" y1="399.76" x2="179.5" y2="388.5" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="163.65" y1="387.88" x2="168.24" y2="381.33" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="152.51" y1="379.33" x2="157.65" y2="373.2" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <polygon points="137.56,376.56 135.44,374.44 146.75,363.13 148.87,365.25" fill="#2D333E"/>
+    <line x1="132.67" y1="359.49" x2="138.8" y2="354.35" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="124.12" y1="348.35" x2="130.67" y2="343.76" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="112.24" y1="339" x2="123.5" y2="332.5" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="110.08" y1="324.04" x2="117.33" y2="320.66" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="104.71" y1="311.07" x2="112.23" y2="308.33" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="95.66" y1="298.96" x2="108.21" y2="295.6" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="97.45" y1="283.96" x2="105.32" y2="282.57" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="95.61" y1="270.03" x2="103.58" y2="269.33" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <polygon points="85,258.25 85,253.75 104,253.75 104,258.25" fill="#14171D"/>
+    <line x1="95.61" y1="241.97" x2="103.58" y2="242.67" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="97.45" y1="228.04" x2="105.32" y2="229.43" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="95.66" y1="213.04" x2="108.21" y2="216.4" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="104.71" y1="200.93" x2="112.23" y2="203.67" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="110.08" y1="187.96" x2="117.33" y2="191.34" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="112.24" y1="173" x2="123.5" y2="179.5" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="124.12" y1="163.65" x2="130.67" y2="168.24" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="132.67" y1="152.51" x2="138.8" y2="157.65" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <polygon points="135.44,137.56 137.56,135.44 148.87,146.75 146.75,148.87" fill="#2D333E"/>
+    <line x1="152.51" y1="132.67" x2="157.65" y2="138.8" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="163.65" y1="124.12" x2="168.24" y2="130.67" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="173" y1="112.24" x2="179.5" y2="123.5" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="187.96" y1="110.08" x2="191.34" y2="117.33" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="200.93" y1="104.71" x2="203.67" y2="112.23" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="213.04" y1="95.66" x2="216.4" y2="108.21" stroke="#525B6B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="228.04" y1="97.45" x2="229.43" y2="105.32" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+    <line x1="241.97" y1="95.61" x2="242.67" y2="103.58" stroke="#9CA3AF" stroke-width="1.25" stroke-linecap="round"/>
+  </g>
+
+  <!-- Crisp Vector Cardinal Letters (N, E, S, W) -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M249 135 V117 L263 135 V117" stroke="#C81E1E" stroke-width="3.6"/>
+    <path d="M391.5 247.5 H380.5 V264.5 H391.5 M380.5 256 H389.5" stroke="#14171D" stroke-width="3.2"/>
+    <path d="M261.5 380 C261 377.8 259 376.8 256 376.8 C252.8 376.8 250.4 378.2 250.4 380.8 C250.4 383.4 252.5 384.6 256 385.5 C259.6 386.4 261.8 387.7 261.8 390.6 C261.8 393.5 259.2 395.2 255.8 395.2 C252.6 395.2 250.4 393.8 249.8 391.6" stroke="#14171D" stroke-width="3.2"/>
+    <path d="M117 247.5 L121 264.5 L126 252.5 L131 264.5 L135 247.5" stroke="#14171D" stroke-width="3.2"/>
+  </g>
+
+  <!-- Concentric Technical Reticle Rings -->
+  <circle cx="256" cy="256" r="108" stroke="#9CA3AF" stroke-width="1" opacity="0.48" fill="none"/>
+  <circle cx="256" cy="256" r="84" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="2.5 6.5" opacity="0.68" fill="none"/>
+  <circle cx="256" cy="256" r="48" stroke="#9CA3AF" stroke-width="1.4" opacity="0.62" fill="none"/>
+
+  <!-- 8-Point Faceted Compass Rose -->
+  <g>
+    <!-- Intercardinal Points (NE, SE, SW, NW) -->
+    <g>
+      <polygon points="313.98,198.02 256,236.2 256,256" fill="#9CA3AF" stroke="#262B35" stroke-width="0.6" stroke-linejoin="round"/>
+      <polygon points="313.98,198.02 275.8,256 256,256" fill="#2D333E" stroke="#262B35" stroke-width="0.6" stroke-linejoin="round"/>
+      <polygon points="313.98,313.98 275.8,256 256,256" fill="#9CA3AF" stroke="#262B35" stroke-width="0.6" stroke-linejoin="round"/>
+      <polygon points="313.98,313.98 256,275.8 256,256" fill="#2D333E" stroke="#262B35" stroke-width="0.6" stroke-linejoin="round"/>
+      <polygon points="198.02,313.98 256,275.8 256,256" fill="#9CA3AF" stroke="#262B35" stroke-width="0.6" stroke-linejoin="round"/>
+      <polygon points="198.02,313.98 236.2,256 256,256" fill="#2D333E" stroke="#262B35" stroke-width="0.6" stroke-linejoin="round"/>
+      <polygon points="198.02,198.02 236.2,256 256,256" fill="#9CA3AF" stroke="#262B35" stroke-width="0.6" stroke-linejoin="round"/>
+      <polygon points="198.02,198.02 256,236.2 256,256" fill="#2D333E" stroke="#262B35" stroke-width="0.6" stroke-linejoin="round"/>
+    </g>
+    <!-- Cardinal Points (N, E, S, W) -->
+    <g stroke="#262B35" stroke-width="0.75" stroke-linejoin="round">
+      <polygon points="256,148 238,238 256,256" fill="#6B7280"/>
+      <polygon points="256,148 238,238 256,256" fill="url(#l_RoseLit)"/>
+      <polygon points="256,148 274,238 256,256" fill="#111318"/>
+      <polygon points="364,256 274,238 256,256" fill="#6B7280"/>
+      <polygon points="364,256 274,238 256,256" fill="url(#l_RoseLit)"/>
+      <polygon points="364,256 274,274 256,256" fill="#111318"/>
+      <polygon points="256,364 274,274 256,256" fill="#6B7280"/>
+      <polygon points="256,364 274,274 256,256" fill="url(#l_RoseLit)"/>
+      <polygon points="256,364 238,274 256,256" fill="#111318"/>
+      <polygon points="148,256 238,274 256,256" fill="#6B7280"/>
+      <polygon points="148,256 238,274 256,256" fill="url(#l_RoseLit)"/>
+      <polygon points="148,256 238,238 256,256" fill="#111318"/>
+    </g>
+  </g>
+
+  <!-- Floating Compass Needle (32 deg NNE Bearing) -->
+  <g>
+    <polygon points="329.89,153.75 273.72,271.95 192.11,374.25 248.28,256.05" fill="#000000" fill-opacity="0.14"/>
+    <polygon points="325.95,144.06 243.28,248.05 256,256" fill="#DC2626"/>
+    <polygon points="325.95,144.06 243.28,248.05 256,256" fill="url(#l_NeedleNorthLit)"/>
+    <polygon points="325.95,144.06 268.72,263.95 256,256" fill="#991B1B"/>
+    <polygon points="325.95,144.06 268.72,263.95 256,256" fill="url(#l_NeedleNorthDark)"/>
+    <polygon points="186.05,367.94 243.28,248.05 256,256" fill="#3A414F"/>
+    <polygon points="186.05,367.94 268.72,263.95 256,256" fill="#0F1218"/>
+    <polygon points="325.95,144.06 268.72,263.95 186.05,367.94 243.28,248.05" fill="none" stroke="#14171D" stroke-width="1.2" stroke-linejoin="round" opacity="0.88"/>
+    <line x1="323.3" y1="148.3" x2="256" y2="256" stroke="#FCA5A5" stroke-width="1" opacity="0.75"/>
+  </g>
+
+  <!-- Watchmaker Center Pivot Jewel -->
+  <circle cx="256" cy="256" r="22" fill="#FFFFFF"/>
+  <circle cx="256" cy="256" r="18" fill="#2D333E"/>
+  <circle cx="256" cy="256" r="18" fill="url(#l_BezelOuter)"/>
+  <circle cx="256" cy="256" r="11" fill="#14171D"/>
+  <circle cx="256" cy="256" r="6" fill="#C81E1E"/>
+  <circle cx="256" cy="256" r="6" fill="url(#l_Jewel)"/>
+  <circle cx="254" cy="254" r="1.8" fill="#FFFFFF" opacity="0.85"/>
+  </g>
 </svg>

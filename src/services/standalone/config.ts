@@ -17,8 +17,8 @@ export function createDefaultStandaloneConfig(
   return {
     appName: `${firstName}'s Digital Supervisor`,
     shortName: 'Supervisor',
-    themeColor: state.theme === 'dark' ? '#0B0F17' : '#F4F6F9',
-    backgroundColor: state.theme === 'dark' ? '#0B0F17' : '#F4F6F9',
+    themeColor: state.theme === 'dark' ? '#0B0F17' : '#D9DDE3',
+    backgroundColor: state.theme === 'dark' ? '#0B0F17' : '#D9DDE3',
     startUrl: originUrl,
     includeGmailDigest: true,
   };
@@ -49,7 +49,10 @@ export function buildStandaloneManifestJson(config: StandaloneAppConfig): string
       background_color: config.backgroundColor,
       theme_color: config.themeColor,
       categories: ['productivity', 'utilities'],
-      icons: [{ src: '/icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
+      icons: [
+        { src: '/icons/icon-dark.svg', sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' },
+        { src: '/icons/icon-light.svg', sizes: '512x512', type: 'image/svg+xml', purpose: 'any' },
+      ],
     },
     null,
     2

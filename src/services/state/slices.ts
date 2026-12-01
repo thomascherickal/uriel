@@ -12,6 +12,8 @@ export function applySliceFromSnapshot(
       return { ...current, projects: saved.projects, weeklyQuotas: saved.weeklyQuotas };
     case 'habits':
       return { ...current, habits: saved.habits, timeBlocks: saved.timeBlocks };
+    case 'sleep':
+      return { ...current, sleepTimer: saved.sleepTimer };
     case 'inbox':
       return { ...current, gmailDigest: saved.gmailDigest };
     case 'mcp':
@@ -48,6 +50,8 @@ export function resetSliceToDefaults(
       return { ...current, projects: defaults.projects, weeklyQuotas: defaults.weeklyQuotas };
     case 'habits':
       return { ...current, habits: defaults.habits, timeBlocks: defaults.timeBlocks };
+    case 'sleep':
+      return { ...current, sleepTimer: defaults.sleepTimer };
     case 'inbox':
       return { ...current, gmailDigest: defaults.gmailDigest };
     case 'mcp':

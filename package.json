@@ -1,19 +1,25 @@
 {
-  "name": "digital-supervisor",
+  "name": "zariel-my-digital-manager",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "engines": {
     "node": ">=20.19.0"
   },
-  "description": "Personal & Universal Digital Supervisor PWA — Encrypted disk vault, 6-phase setup wizard, 32 Antigravity MCP tools CRUD hub, Claude/Gemini AI supervisor, and Saturday review reports.",
+  "description": "Zariel — My Digital Manager PWA: encrypted vault, 2-level Project Explorer, 108 MCP connectors, 13 AI providers, manual scheduling, and Sleep Timer.",
   "scripts": {
     "dev": "vite",
     "check:lines": "node scripts/check-line-limits.mjs",
-    "lint": "node scripts/check-line-limits.mjs && oxlint --deny-warnings src vite.config.ts vitest.config.ts vite-vault-plugin.ts vite-vault-handlers.ts",
+    "lint": "node scripts/check-line-limits.mjs && oxlint --deny-warnings src vite.config.ts vitest.config.ts vite-vault-plugin.ts vite-vault-handlers.ts vite-html-partials.ts",
     "build": "npm run lint && tsc && vite build",
     "preview": "vite preview --port 4173 --host",
     "test": "vitest run",
+    "test:smoke": "vitest run src/test/suites/smoke.test.tsx",
+    "test:regression": "vitest run src/test/suites/regression.test.ts",
+    "test:edge": "vitest run src/test/suites/edgeCases.test.ts",
+    "test:integration": "vitest run src/test/suites/integration.test.ts",
+    "test:functional": "vitest run src/test/suites/functional.test.tsx",
+    "test:e2e": "vitest run src/test/suites/e2e.test.tsx",
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {

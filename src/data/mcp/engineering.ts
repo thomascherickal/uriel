@@ -21,7 +21,7 @@ export const ENGINEERING_MCP_SEEDS: McpToolSeed[] = [
   { id: 'sentry', name: 'Sentry', category: 'Engineering & DevOps', description: 'Track runtime errors and performance regressions across shipped weekly apps.', mcpServerId: 'mcp/sentry' },
   { id: 'playwright', name: 'Playwright / Browser', category: 'Engineering & DevOps', description: 'Automated browser checks, E2E verification, and live web research.', mcpServerId: 'mcp/playwright' },
   { id: 'supabase', name: 'Supabase', category: 'Data & Cloud', description: 'Postgres tables, pgvector indexes for Sentinel-RAG, Auth, and Edge Functions.', mcpServerId: 'mcp/supabase' },
-  { id: 'firebase', name: 'Firebase', category: 'Data & Cloud', description: 'Firestore collections, App Hosting, Auth, and Remote Config CRUD.', mcpServerId: 'antigravity/firebase' },
+  { id: 'firebase', name: 'Firebase', category: 'Data & Cloud', description: 'Firestore collections, App Hosting, Auth, and Remote Config CRUD.', mcpServerId: 'antigravity/firebase', aiVendor: 'gemini', connected: true },
   { id: 'postgres', name: 'PostgreSQL / pgvector', category: 'Data & Cloud', description: 'Direct SQL schema inspection, vector index checks, and query benchmarks.', mcpServerId: 'mcp/postgres' },
   { id: 'datadog', name: 'Datadog', category: 'Data & Cloud', description: 'Latency percentiles (p95/p99), OpenTelemetry traces, and system metrics.', mcpServerId: 'mcp/datadog' },
   { id: 'brave-search', name: 'Brave / Web Search', category: 'Data & Cloud', description: 'Pull live market research, book launch tactics, and Rust job openings.', mcpServerId: 'mcp/brave-search', connected: true },

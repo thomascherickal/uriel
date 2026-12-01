@@ -1,9 +1,11 @@
-const CACHE_NAME = 'digital-supervisor-v1';
+const CACHE_NAME = 'zariel-my-digital-manager-v1';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/icons/icon.svg',
+  '/icons/icon-dark.svg',
+  '/icons/icon-light.svg',
 ];
 
 self.addEventListener('install', (event) => {

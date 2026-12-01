@@ -13,22 +13,24 @@ function readBody(req: IncomingMessage): Promise<string> {
   });
 }
 
+export function ensureDefaultVaultFile(storeDir: string, vaultFile: string): boolean {
+  fs.mkdirSync(storeDir, { recursive: true });
+  if (fs.existsSync(vaultFile)) return false;
+  fs.writeFileSync(vaultFile, '', 'utf8');
+  return true;
+}
+
 export function handleVaultGet(storeDir: string, vaultFile: string, res: ServerResponse): void {
   try {
-    fs.mkdirSync(storeDir, { recursive: true });
-    if (!fs.existsSync(vaultFile)) {
-      res.statusCode = 200;
-      res.end(JSON.stringify({ exists: false, empty: true, path: DEFAULT_VAULT_RELATIVE_PATH, envelope: null }));
-      return;
-    }
+    const createdDefault = ensureDefaultVaultFile(storeDir, vaultFile);
     const raw = fs.readFileSync(vaultFile, 'utf8').trim();
     if (!raw) {
       res.statusCode = 200;
-      res.end(JSON.stringify({ exists: true, empty: true, path: DEFAULT_VAULT_RELATIVE_PATH, envelope: null }));
+      res.end(JSON.stringify({ exists: true, empty: true, createdDefault, path: DEFAULT_VAULT_RELATIVE_PATH, envelope: null }));
       return;
     }
     res.statusCode = 200;
-    res.end(JSON.stringify({ exists: true, empty: false, path: DEFAULT_VAULT_RELATIVE_PATH, envelope: JSON.parse(raw) }));
+    res.end(JSON.stringify({ exists: true, empty: false, createdDefault: false, path: DEFAULT_VAULT_RELATIVE_PATH, envelope: JSON.parse(raw) }));
   } catch {
     res.statusCode = 422;
     res.end(JSON.stringify({ error: 'store/vault.dsv contains invalid JSON. Save a fresh vault to repair it.' }));
@@ -62,6 +64,7 @@ export async function handleVaultPut(
 export function createVaultMiddleware(rootDir: string) {
   const storeDir = path.join(rootDir, 'store');
   const vaultFile = path.join(storeDir, 'vault.dsv');
+  ensureDefaultVaultFile(storeDir, vaultFile);
   return async (req: IncomingMessage, res: ServerResponse, next: () => void): Promise<void> => {
     if (!req.url || !req.url.startsWith('/api/vault')) {
       next();

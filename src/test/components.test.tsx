@@ -44,7 +44,7 @@ describe('Core UI Components', () => {
     render(<AiHub state={state} onChangeProviders={vi.fn()} />);
     expect(screen.getByText(/Defaults: Claude \+ Gemini/i)).toBeInTheDocument();
 
-    render(<McpHub connectors={state.mcpConnectors} onChange={vi.fn()} />);
-    expect(screen.getByText(/32 Tools Registered/i)).toBeInTheDocument();
+    render(<McpHub connectors={state.mcpConnectors} aiProviders={state.aiProviders} onChange={vi.fn()} />);
+    expect(screen.getByText(/108 Tools Registered/i)).toBeInTheDocument();
   });
 });
