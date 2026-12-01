@@ -11,8 +11,8 @@ An encrypted, installable, pure client-side Progressive Web App (PWA) that organ
   - Full state encrypted via **Web Crypto AES-256-GCM** (random 12-byte IV + 16-byte salt).
   - Explicit **Vault Reload Permission** modal on every load before decrypting IndexedDB or `.dsv` disk vault files.
   - Every screen includes a dedicated **Save Screen / Load Screen / Reset / Save .dsv to Disk / Load .dsv** persistence bar.
-- **6-Phase Universal Setup Wizard + Role Presets**:
-  - Combines structured 6-phase onboarding with role preset templates (*Polymath Creator, Book Author, Indie Hacker, Systems & AI Engineer, Musician, Executive, Custom*).
+- **6-Phase Universal Setup Wizard + 30 Role Presets**:
+  - Combines structured 6-phase onboarding with 30 searchable, category-filtered role preset templates (*Polymath Creator, Book Author, Indie Hacker, Systems & AI Engineer, Musician, Executive, Technical Content Creator, Social Media Manager, Cybersecurity Specialist, DevOps Engineer, CTO, CEO, CIO, CAIO, CFO, YouTuber, Social Media Influencer, Music Teacher, Forward Deployed Engineer, AI Consultant, Generative AI Consultant, Freelancer, Consultant, Research Scientist, PhD Scholar, School Student, UG Student, PG Student, Research Scholar, and Custom*).
 - **32 Antigravity MCP Tools CRUD Hub**:
   - Covers Gmail, Notion, Google Drive/Docs/Sheets/Slides/Calendar, Obsidian, GitHub, Linear, Jira, Confluence, Vercel, Cloudflare, Sentry, Playwright, Supabase, Firebase, PostgreSQL, Datadog, Brave Search, Slack, Discord, Social Queue, Canva, Figma, YouTube, PayPal, Stripe, Todoist, Asana, and Airtable.
   - Per-tool permission consent, granular CRUD toggles, encrypted API key storage, local encrypted CRUD explorer, and downloadable `antigravity-mcp-bridge.json`.

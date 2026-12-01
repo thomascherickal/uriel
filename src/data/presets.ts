@@ -465,8 +465,17 @@ export function createThomasDefaultState(): SupervisorState {
   };
 }
 
+export type PresetCategory =
+  | 'Creators & Media'
+  | 'Engineering & Security'
+  | 'C-Suite & Leadership'
+  | 'Consulting & Freelance'
+  | 'Academia & Students'
+  | 'General';
+
 export interface RolePresetTemplate {
   id: PresetId;
+  category: PresetCategory;
   label: string;
   tagline: string;
   roleTitle: string;
@@ -479,6 +488,7 @@ export interface RolePresetTemplate {
 export const ROLE_PRESETS: RolePresetTemplate[] = [
   {
     id: 'thomas-polymath',
+    category: 'General',
     label: 'Polymath Creator (Thomas)',
     tagline: 'Book launch + Sentinel-RAG + 2 apps/2 articles + Rust + 600 skips + 4 PM workout + 2h violin',
     roleTitle: 'Book Author · Indie App Maker · Rust Systems Engineer · Violinist',
@@ -489,6 +499,7 @@ export const ROLE_PRESETS: RolePresetTemplate[] = [
   },
   {
     id: 'author',
+    category: 'Creators & Media',
     label: 'Book Author & Publisher',
     tagline: 'Manuscript drafting, editing sprints, ARC team & launch marketing',
     roleTitle: 'Author & Independent Publisher',
@@ -523,6 +534,7 @@ export const ROLE_PRESETS: RolePresetTemplate[] = [
   },
   {
     id: 'indie-hacker',
+    category: 'Consulting & Freelance',
     label: 'Indie Hacker & Maker',
     tagline: 'Rapid product shipping, distribution, and MRR growth',
     roleTitle: 'Indie Hacker & Product Founder',
@@ -557,6 +569,7 @@ export const ROLE_PRESETS: RolePresetTemplate[] = [
   },
   {
     id: 'software-engineer',
+    category: 'Engineering & Security',
     label: 'Systems & AI Engineer',
     tagline: 'Deep technical builds, architecture, benchmarks & career upskilling',
     roleTitle: 'Senior Systems & AI Engineer',
@@ -589,6 +602,7 @@ export const ROLE_PRESETS: RolePresetTemplate[] = [
   },
   {
     id: 'musician',
+    category: 'Creators & Media',
     label: 'Performing Musician & Artist',
     tagline: 'Structured conservatory practice, repertoire mastery & recitals',
     roleTitle: 'Classical & Contemporary Musician',
@@ -621,6 +635,7 @@ export const ROLE_PRESETS: RolePresetTemplate[] = [
   },
   {
     id: 'executive',
+    category: 'C-Suite & Leadership',
     label: 'Executive & Strategist',
     tagline: 'OKR governance, inbox zero, high-leverage decisions & health',
     roleTitle: 'Founder & Executive Operator',
@@ -651,8 +666,818 @@ export const ROLE_PRESETS: RolePresetTemplate[] = [
       { id: 'tbe-2', start: '16:00', end: '17:00', title: 'Protected Training', pillar: 'Health', locked: true },
     ],
   },
+
+  // --- 23 NEW PRESET TEMPLATES ---
+  {
+    id: 'technical-content-creator',
+    category: 'Creators & Media',
+    label: 'Technical Content Creator',
+    tagline: 'Deep-dive tutorials, code repos, diagrams, newsletters & developer advocacy',
+    roleTitle: 'Technical Content Creator & Dev Educator',
+    projects: [
+      {
+        id: 'preset-tcc-1',
+        name: 'Flagship Technical Series & Starter Repo',
+        category: 'publishing',
+        deadline: '2027-01-15',
+        progressPct: 30,
+        currentMetricLabel: 'Series Outline + Demo Code',
+        statusNote: 'Every article ships with runnable GitHub code and architecture diagrams.',
+        milestones: [
+          { id: 'tcc-1', title: 'Build reproducible benchmark & reference repo', dueDate: '2026-12-18', done: false, priority: 'critical' },
+          { id: 'tcc-2', title: 'Publish 4-part deep-dive tutorial & cross-post', dueDate: '2027-01-15', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-tcc-1', label: 'Long-Form Technical Articles', targetPerWeek: 2, completedThisWeek: 0, unit: 'articles', items: [] },
+      { id: 'q-tcc-2', label: 'Code Walkthroughs / Diagrams', targetPerWeek: 3, completedThisWeek: 0, unit: 'assets', items: [] },
+    ],
+    habits: [
+      { id: 'h-tcc-1', label: 'Hands-On Lab & Code Verification', category: 'craft', targetValue: 90, currentValue: 0, unit: 'mins' },
+      { id: 'h-tcc-2', label: 'Community Q&A & Comment Replies', category: 'comms', targetValue: 20, currentValue: 0, unit: 'mins' },
+    ],
+    timeBlocks: [
+      { id: 'tbtcc-1', start: '08:00', end: '10:30', title: 'Build Code Demos & Benchmarks', pillar: 'Engineering', locked: true },
+      { id: 'tbtcc-2', start: '11:00', end: '13:00', title: 'Draft & Edit Technical Guide', pillar: 'Publishing' },
+      { id: 'tbtcc-3', start: '15:00', end: '16:30', title: 'Diagrams, Distribution & Newsletter', pillar: 'Growth' },
+    ],
+  },
+  {
+    id: 'social-media-manager',
+    category: 'Creators & Media',
+    label: 'Social Media Manager',
+    tagline: 'Multi-channel calendars, campaign analytics, community triage & brand voice',
+    roleTitle: 'Social Media & Community Manager',
+    projects: [
+      {
+        id: 'preset-smm-1',
+        name: 'Q1 Omnichannel Campaign & Content Calendar',
+        category: 'publishing',
+        deadline: '2027-01-10',
+        progressPct: 40,
+        currentMetricLabel: '4 Channels · 30-Day Queue',
+        statusNote: 'Batch-schedule evergreen assets and reserve slots for real-time trends.',
+        milestones: [
+          { id: 'smm-1', title: 'Lock 30-day editorial calendar & Canva asset kit', dueDate: '2026-12-15', done: false, priority: 'critical' },
+          { id: 'smm-2', title: 'Deliver monthly engagement & conversion audit', dueDate: '2027-01-05', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-smm-1', label: 'Scheduled Multi-Platform Posts', targetPerWeek: 15, completedThisWeek: 0, unit: 'posts', items: [] },
+      { id: 'q-smm-2', label: 'Analytics & Campaign Reports', targetPerWeek: 1, completedThisWeek: 0, unit: 'report', items: [] },
+    ],
+    habits: [
+      { id: 'h-smm-1', label: 'DM & Comment Community Triage', category: 'comms', targetValue: 2, currentValue: 0, unit: 'sweeps' },
+      { id: 'h-smm-2', label: 'Trend & Competitor Listening', category: 'mind', targetValue: 30, currentValue: 0, unit: 'mins' },
+    ],
+    timeBlocks: [
+      { id: 'tbsmm-1', start: '09:00', end: '10:00', title: 'Community Triage & Trend Scan', pillar: 'Community', locked: true },
+      { id: 'tbsmm-2', start: '10:30', end: '13:00', title: 'Batch Copywriting & Visual Assets', pillar: 'Content' },
+      { id: 'tbsmm-3', start: '15:00', end: '16:30', title: 'Scheduling & KPI Dashboards', pillar: 'Analytics' },
+    ],
+  },
+  {
+    id: 'cybersecurity-specialist',
+    category: 'Engineering & Security',
+    label: 'Cybersecurity Specialist',
+    tagline: 'Threat hunting, vulnerability triage, red/blue team drills & compliance audits',
+    roleTitle: 'Cybersecurity & AppSec Specialist',
+    projects: [
+      {
+        id: 'preset-sec-1',
+        name: 'Zero-Trust Hardening & CVE Remediation Sprint',
+        category: 'engineering',
+        deadline: '2026-12-30',
+        progressPct: 45,
+        currentMetricLabel: 'Critical/High CVEs & SIEM Rules',
+        statusNote: 'Prioritize exploitable perimeter exposures and supply-chain scanners (OSV/SBOM).',
+        milestones: [
+          { id: 'sec-1', title: 'Triage all Critical/High SAST, DAST & OSV-Scanner findings', dueDate: '2026-12-12', done: false, priority: 'critical' },
+          { id: 'sec-2', title: 'Run tabletop incident-response & red-team drill', dueDate: '2026-12-22', done: false, priority: 'high' },
+          { id: 'sec-3', title: 'Sign off SOC2/ISO-27001 control evidence pack', dueDate: '2026-12-30', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-sec-1', label: 'Security Reviews / Threat Models', targetPerWeek: 3, completedThisWeek: 0, unit: 'reviews', items: [] },
+      { id: 'q-sec-2', label: 'Detection Rules / Patch Verifications', targetPerWeek: 5, completedThisWeek: 0, unit: 'fixes', items: [] },
+    ],
+    habits: [
+      { id: 'h-sec-1', label: 'CVE / Threat Intel Briefing', category: 'mind', targetValue: 30, currentValue: 0, unit: 'mins' },
+      { id: 'h-sec-2', label: 'SIEM & Alert Hygiene Sweep', category: 'comms', targetValue: 1, currentValue: 0, unit: 'sweep' },
+    ],
+    timeBlocks: [
+      { id: 'tbsec-1', start: '08:30', end: '09:30', title: 'Threat Intel & Alert Triage', pillar: 'SecOps', locked: true },
+      { id: 'tbsec-2', start: '10:00', end: '12:30', title: 'Pen-Testing / Threat Modeling', pillar: 'AppSec' },
+      { id: 'tbsec-3', start: '14:00', end: '16:30', title: 'Remediation Verification & Runbooks', pillar: 'Compliance' },
+    ],
+  },
+  {
+    id: 'devops-engineer',
+    category: 'Engineering & Security',
+    label: 'DevOps Engineer',
+    tagline: 'CI/CD pipelines, Kubernetes/IaC reliability, SLOs & zero-downtime releases',
+    roleTitle: 'Senior DevOps & SRE Engineer',
+    projects: [
+      {
+        id: 'preset-ops-1',
+        name: 'Zero-Downtime CI/CD & Observability Migration',
+        category: 'engineering',
+        deadline: '2027-01-15',
+        progressPct: 38,
+        currentMetricLabel: '99.95% SLO · Terraform & OpenTelemetry',
+        statusNote: 'Automate rollbacks, trim build times, and eliminate manual toil.',
+        milestones: [
+          { id: 'ops-1', title: 'Codify production infra in Terraform with drift checks', dueDate: '2026-12-18', done: false, priority: 'critical' },
+          { id: 'ops-2', title: 'Deploy OpenTelemetry + p95/p99 SLO burn-rate alerts', dueDate: '2027-01-05', done: false, priority: 'high' },
+          { id: 'ops-3', title: 'Execute chaos failover & disaster recovery drill', dueDate: '2027-01-15', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-ops-1', label: 'Toil-Eliminating Automations', targetPerWeek: 2, completedThisWeek: 0, unit: 'PRs', items: [] },
+      { id: 'q-ops-2', label: 'Postmortem / Runbook Updates', targetPerWeek: 2, completedThisWeek: 0, unit: 'docs', items: [] },
+    ],
+    habits: [
+      { id: 'h-ops-1', label: 'SLO, Error Budget & Cost Dashboard Check', category: 'comms', targetValue: 1, currentValue: 0, unit: 'audit' },
+      { id: 'h-ops-2', label: 'Physical Reset & Mobility', category: 'fitness', targetValue: 40, currentValue: 0, unit: 'mins', blockedTime: '17:00' },
+    ],
+    timeBlocks: [
+      { id: 'tbops-1', start: '09:00', end: '09:45', title: 'SLO, Alerts & Pipeline Health', pillar: 'Reliability', locked: true },
+      { id: 'tbops-2', start: '10:00', end: '13:00', title: 'IaC, CI/CD & Cluster Engineering', pillar: 'Platform' },
+      { id: 'tbops-3', start: '14:30', end: '16:30', title: 'Release Reviews & On-Call Handoff', pillar: 'Operations' },
+    ],
+  },
+  {
+    id: 'cto',
+    category: 'C-Suite & Leadership',
+    label: 'CTO',
+    tagline: 'Technical vision, architecture governance, engineering velocity & hiring',
+    roleTitle: 'Chief Technology Officer (CTO)',
+    projects: [
+      {
+        id: 'preset-cto-1',
+        name: '2027 Platform Architecture & Engineering Roadmap',
+        category: 'engineering',
+        deadline: '2027-01-31',
+        progressPct: 45,
+        currentMetricLabel: 'Scalability · Security · Hiring Plan',
+        statusNote: 'Align technical bets directly to revenue, reliability, and developer velocity.',
+        milestones: [
+          { id: 'cto-1', title: 'Sign off Q1 RFCs and core reliability budget', dueDate: '2026-12-19', done: false, priority: 'critical' },
+          { id: 'cto-2', title: 'Deliver board technology & risk briefing', dueDate: '2027-01-20', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-cto-1', label: 'Architecture RFC / Design Reviews', targetPerWeek: 3, completedThisWeek: 0, unit: 'reviews', items: [] },
+      { id: 'q-cto-2', label: 'VP/Staff 1:1s & Hiring Loops', targetPerWeek: 5, completedThisWeek: 0, unit: 'sessions', items: [] },
+    ],
+    habits: [
+      { id: 'h-cto-1', label: 'Engineering Metrics & Incident Pulse', category: 'comms', targetValue: 1, currentValue: 0, unit: 'review' },
+      { id: 'h-cto-2', label: 'Hands-On Technical Exploration', category: 'craft', targetValue: 45, currentValue: 0, unit: 'mins' },
+    ],
+    timeBlocks: [
+      { id: 'tbcto-1', start: '08:00', end: '10:00', title: 'Architecture Strategy & RFCs', pillar: 'Tech Vision', locked: true },
+      { id: 'tbcto-2', start: '10:30', end: '13:00', title: 'Leadership 1:1s & Hiring', pillar: 'Org' },
+      { id: 'tbcto-3', start: '15:00', end: '16:30', title: 'Customer/Board Tech Alignment', pillar: 'Executive' },
+    ],
+  },
+  {
+    id: 'ceo',
+    category: 'C-Suite & Leadership',
+    label: 'CEO',
+    tagline: 'Company vision, capital allocation, key hires, board & revenue growth',
+    roleTitle: 'Chief Executive Officer (CEO)',
+    projects: [
+      {
+        id: 'preset-ceo-1',
+        name: 'Annual Operating Plan, Fundraising & Key Accounts',
+        category: 'custom',
+        deadline: '2027-01-31',
+        progressPct: 50,
+        currentMetricLabel: 'ARR · Runway · Executive Team',
+        statusNote: 'Focus relentlessly on vision, cash, culture, and top-3 company bets.',
+        milestones: [
+          { id: 'ceo-1', title: 'Lock 2027 operating plan with CFO & leadership', dueDate: '2026-12-20', done: false, priority: 'critical' },
+          { id: 'ceo-2', title: 'Send Q4 investor update & board deck', dueDate: '2027-01-12', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-ceo-1', label: 'Key Customer / Investor Calls', targetPerWeek: 5, completedThisWeek: 0, unit: 'calls', items: [] },
+      { id: 'q-ceo-2', label: 'Executive Alignment 1:1s', targetPerWeek: 6, completedThisWeek: 0, unit: '1:1s', items: [] },
+    ],
+    habits: [
+      { id: 'h-ceo-1', label: 'Priority Decision & Inbox Sweep', category: 'comms', targetValue: 1, currentValue: 0, unit: 'sweep' },
+      { id: 'h-ceo-2', label: 'Protected Exercise & Recovery', category: 'fitness', targetValue: 1, currentValue: 0, unit: 'session', blockedTime: '07:00' },
+    ],
+    timeBlocks: [
+      { id: 'tbceo-1', start: '08:30', end: '10:30', title: 'Uninterrupted Strategy & Capital Allocation', pillar: 'Vision', locked: true },
+      { id: 'tbceo-2', start: '11:00', end: '15:00', title: 'Customers, Investors & Exec 1:1s', pillar: 'Growth' },
+      { id: 'tbceo-3', start: '16:00', end: '17:00', title: 'Decision Unblocking & All-Hands Comms', pillar: 'Leadership' },
+    ],
+  },
+  {
+    id: 'cio',
+    category: 'C-Suite & Leadership',
+    label: 'CIO',
+    tagline: 'Enterprise IT modernization, ERP/SaaS governance, vendor SLAs & cyber resilience',
+    roleTitle: 'Chief Information Officer (CIO)',
+    projects: [
+      {
+        id: 'preset-cio-1',
+        name: 'Enterprise IT Modernization & SaaS Consolidation',
+        category: 'engineering',
+        deadline: '2027-02-15',
+        progressPct: 42,
+        currentMetricLabel: 'IT Spend Efficiency · Zero-Trust Rollout',
+        statusNote: 'Eliminate shadow IT, enforce SSO/MFA, and optimize cloud & SaaS contracts.',
+        milestones: [
+          { id: 'cio-1', title: 'Audit SaaS portfolio & identify 20% license savings', dueDate: '2026-12-22', done: false, priority: 'critical' },
+          { id: 'cio-2', title: 'Complete ERP & Identity Provider migration milestone', dueDate: '2027-02-01', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-cio-1', label: 'Vendor & SLA Governance Reviews', targetPerWeek: 3, completedThisWeek: 0, unit: 'reviews', items: [] },
+      { id: 'q-cio-2', label: 'Business-Unit IT Syncs', targetPerWeek: 4, completedThisWeek: 0, unit: 'syncs', items: [] },
+    ],
+    habits: [
+      { id: 'h-cio-1', label: 'Enterprise Uptime & Security Posture Check', category: 'comms', targetValue: 1, currentValue: 0, unit: 'check' },
+      { id: 'h-cio-2', label: 'Daily Walk / Health Block', category: 'fitness', targetValue: 45, currentValue: 0, unit: 'mins', blockedTime: '17:30' },
+    ],
+    timeBlocks: [
+      { id: 'tbcio-1', start: '08:30', end: '10:00', title: 'IT Portfolio & Budget Governance', pillar: 'Governance', locked: true },
+      { id: 'tbcio-2', start: '10:30', end: '13:00', title: 'Enterprise Architecture & Vendor Reviews', pillar: 'Systems' },
+      { id: 'tbcio-3', start: '14:30', end: '16:30', title: 'Stakeholder Alignment & Security Sync', pillar: 'Operations' },
+    ],
+  },
+  {
+    id: 'caio',
+    category: 'C-Suite & Leadership',
+    label: 'CAIO',
+    tagline: 'Enterprise AI strategy, governance, ROI evaluation, agents & responsible AI',
+    roleTitle: 'Chief AI Officer (CAIO)',
+    projects: [
+      {
+        id: 'preset-caio-1',
+        name: 'Enterprise AI Governance & Production Agent Rollout',
+        category: 'engineering',
+        deadline: '2027-01-31',
+        progressPct: 35,
+        currentMetricLabel: '3 Production AI Workflows · Eval Gates',
+        statusNote: 'Move pilots to measurable ROI with strict PII guardrails, eval benchmarks, and EU/NIST compliance.',
+        milestones: [
+          { id: 'caio-1', title: 'Publish Enterprise AI Policy & Red-Teaming Standard', dueDate: '2026-12-18', done: false, priority: 'critical' },
+          { id: 'caio-2', title: 'Graduate 2 high-ROI RAG/Agent workflows to production', dueDate: '2027-01-20', done: false, priority: 'critical' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-caio-1', label: 'AI Use-Case ROI & Eval Audits', targetPerWeek: 3, completedThisWeek: 0, unit: 'audits', items: [] },
+      { id: 'q-caio-2', label: 'Executive AI Literacy Briefings', targetPerWeek: 2, completedThisWeek: 0, unit: 'briefings', items: [] },
+    ],
+    habits: [
+      { id: 'h-caio-1', label: 'Frontier Model & Regulation Scan', category: 'mind', targetValue: 30, currentValue: 0, unit: 'mins' },
+      { id: 'h-caio-2', label: 'Eval & Safety Dashboard Review', category: 'comms', targetValue: 1, currentValue: 0, unit: 'review' },
+    ],
+    timeBlocks: [
+      { id: 'tbcaio-1', start: '08:30', end: '10:30', title: 'AI Strategy, ROI & Risk Governance', pillar: 'AI Strategy', locked: true },
+      { id: 'tbcaio-2', start: '11:00', end: '13:00', title: 'Model/Agent Engineering Reviews', pillar: 'Delivery' },
+      { id: 'tbcaio-3', start: '14:30', end: '16:30', title: 'Board, Legal & Business Unit Adoption', pillar: 'Governance' },
+    ],
+  },
+  {
+    id: 'cfo',
+    category: 'C-Suite & Leadership',
+    label: 'CFO',
+    tagline: 'Cash flow, FP&A forecasting, audit readiness, unit economics & board reporting',
+    roleTitle: 'Chief Financial Officer (CFO)',
+    projects: [
+      {
+        id: 'preset-cfo-1',
+        name: 'Year-End Close, Audit & 2027 FP&A Model',
+        category: 'custom',
+        deadline: '2027-01-20',
+        progressPct: 48,
+        currentMetricLabel: 'Runway · Gross Margin · Audit Pack',
+        statusNote: 'Maintain tight burn-multiple discipline and clean scenario forecasts.',
+        milestones: [
+          { id: 'cfo-1', title: 'Lock Q4 close checklist & cash-flow forecast', dueDate: '2026-12-20', done: false, priority: 'critical' },
+          { id: 'cfo-2', title: 'Finalize 2027 departmental budgets & board financials', dueDate: '2027-01-15', done: false, priority: 'critical' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-cfo-1', label: 'Cash & Variance Reviews', targetPerWeek: 2, completedThisWeek: 0, unit: 'reviews', items: [] },
+      { id: 'q-cfo-2', label: 'Contract / Pricing Sign-Offs', targetPerWeek: 4, completedThisWeek: 0, unit: 'approvals', items: [] },
+    ],
+    habits: [
+      { id: 'h-cfo-1', label: 'Daily Treasury & Cash Position Check', category: 'comms', targetValue: 1, currentValue: 0, unit: 'check' },
+      { id: 'h-cfo-2', label: 'Protected Exercise', category: 'fitness', targetValue: 45, currentValue: 0, unit: 'mins', blockedTime: '17:00' },
+    ],
+    timeBlocks: [
+      { id: 'tbcfo-1', start: '08:30', end: '10:30', title: 'FP&A Modeling & Unit Economics', pillar: 'Finance', locked: true },
+      { id: 'tbcfo-2', start: '11:00', end: '13:00', title: 'Controller, Audit & Tax Sync', pillar: 'Compliance' },
+      { id: 'tbcfo-3', start: '14:30', end: '16:30', title: 'Exec Budget & Investor Relations', pillar: 'Strategy' },
+    ],
+  },
+  {
+    id: 'youtuber',
+    category: 'Creators & Media',
+    label: 'YouTuber',
+    tagline: 'Hook/thumbnail ideation, scripting, filming, editing & retention analytics',
+    roleTitle: 'YouTube Creator & Video Producer',
+    projects: [
+      {
+        id: 'preset-yt-1',
+        name: 'High-Retention Video Pipeline & Channel Sprint',
+        category: 'creative',
+        deadline: '2026-12-31',
+        progressPct: 35,
+        currentMetricLabel: 'Title/Thumbnail First · 4 Flagship Videos',
+        statusNote: 'Validate title & thumbnail CTR before writing a single line of script.',
+        milestones: [
+          { id: 'yt-1', title: 'Lock 4 titles, 3 thumbnail concepts each & hooks', dueDate: '2026-12-08', done: false, priority: 'critical' },
+          { id: 'yt-2', title: 'Batch-film & edit December flagship uploads', dueDate: '2026-12-22', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-yt-1', label: 'Long-Form YouTube Uploads', targetPerWeek: 1, completedThisWeek: 0, unit: 'video', items: [] },
+      { id: 'q-yt-2', label: 'YouTube Shorts / Clips', targetPerWeek: 4, completedThisWeek: 0, unit: 'shorts', items: [] },
+    ],
+    habits: [
+      { id: 'h-yt-1', label: 'Scriptwriting & Packaging Sprint', category: 'craft', targetValue: 90, currentValue: 0, unit: 'mins' },
+      { id: 'h-yt-2', label: 'Retention Graph & Comment Audit', category: 'comms', targetValue: 20, currentValue: 0, unit: 'mins' },
+    ],
+    timeBlocks: [
+      { id: 'tbyt-1', start: '08:30', end: '10:30', title: 'Titles, Thumbnails & Scripting', pillar: 'Packaging', locked: true },
+      { id: 'tbyt-2', start: '11:00', end: '14:00', title: 'Studio Filming / B-Roll', pillar: 'Production' },
+      { id: 'tbyt-3', start: '15:00', end: '17:30', title: 'Editing, Sound & Shorts Cutdowns', pillar: 'Post' },
+    ],
+  },
+  {
+    id: 'social-media-influencer',
+    category: 'Creators & Media',
+    label: 'Social Media Influencer',
+    tagline: 'Daily short-form reels, brand sponsorships, audience growth & engagement',
+    roleTitle: 'Social Media Influencer & Brand Partner',
+    projects: [
+      {
+        id: 'preset-inf-1',
+        name: 'Brand Partnership Pipeline & Audience Growth Sprint',
+        category: 'publishing',
+        deadline: '2027-01-15',
+        progressPct: 40,
+        currentMetricLabel: 'Media Kit · 3 Active Brand Deals',
+        statusNote: 'Balance authentic daily storytelling with high-converting sponsor deliverables.',
+        milestones: [
+          { id: 'inf-1', title: 'Refresh media kit with latest reach & conversion metrics', dueDate: '2026-12-12', done: false, priority: 'high' },
+          { id: 'inf-2', title: 'Deliver Q4 sponsored reels & invoice partners', dueDate: '2026-12-28', done: false, priority: 'critical' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-inf-1', label: 'Reels / TikToks / Shorts', targetPerWeek: 7, completedThisWeek: 0, unit: 'reels', items: [] },
+      { id: 'q-inf-2', label: 'Brand Pitches / Collab Outreach', targetPerWeek: 5, completedThisWeek: 0, unit: 'pitches', items: [] },
+    ],
+    habits: [
+      { id: 'h-inf-1', label: 'Stories & Audience DM Engagement', category: 'comms', targetValue: 30, currentValue: 0, unit: 'mins' },
+      { id: 'h-inf-2', label: 'Fitness & Camera-Ready Wellness', category: 'fitness', targetValue: 45, currentValue: 0, unit: 'mins', blockedTime: '16:00' },
+    ],
+    timeBlocks: [
+      { id: 'tbinf-1', start: '09:00', end: '11:00', title: 'Shoot Reels & Lifestyle Content', pillar: 'Creation', locked: true },
+      { id: 'tbinf-2', start: '12:00', end: '14:00', title: 'Editing, Captions & Posting', pillar: 'Publishing' },
+      { id: 'tbinf-3', start: '14:30', end: '15:45', title: 'Brand Deals, Contracts & DMs', pillar: 'Monetization' },
+    ],
+  },
+  {
+    id: 'music-teacher',
+    category: 'Creators & Media',
+    label: 'Music Teacher',
+    tagline: 'Student lesson plans, studio scheduling, recital prep & personal practice',
+    roleTitle: 'Music Educator & Studio Director',
+    projects: [
+      {
+        id: 'preset-mt-1',
+        name: 'Winter Student Recital & Curriculum Pack',
+        category: 'creative',
+        deadline: '2026-12-28',
+        progressPct: 55,
+        currentMetricLabel: '18 Active Students · Program Locked',
+        statusNote: 'Keep lesson notes structured per student and protect daily personal practice.',
+        milestones: [
+          { id: 'mt-1', title: 'Finalize recital repertoire order & accompanist rehearsals', dueDate: '2026-12-14', done: false, priority: 'critical' },
+          { id: 'mt-2', title: 'Send practice rubrics & recital logistics to parents', dueDate: '2026-12-20', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-mt-1', label: 'Student Lesson Progress Logs', targetPerWeek: 15, completedThisWeek: 0, unit: 'logs', items: [] },
+      { id: 'q-mt-2', label: 'Custom Etude / Theory Worksheets', targetPerWeek: 2, completedThisWeek: 0, unit: 'sheets', items: [] },
+    ],
+    habits: [
+      { id: 'h-mt-1', label: 'Personal Instrument Practice', category: 'craft', targetValue: 60, currentValue: 0, unit: 'mins', durationMinutes: 60 },
+      { id: 'h-mt-2', label: 'Parent / Student Schedule Comms', category: 'comms', targetValue: 1, currentValue: 0, unit: 'sweep' },
+    ],
+    timeBlocks: [
+      { id: 'tbmt-1', start: '08:30', end: '09:30', title: 'Personal Instrument Practice', pillar: 'Craft', locked: true },
+      { id: 'tbmt-2', start: '10:00', end: '12:00', title: 'Lesson Prep, Sheet Music & Admin', pillar: 'Curriculum' },
+      { id: 'tbmt-3', start: '14:30', end: '19:00', title: 'Student Teaching Studio Block', pillar: 'Teaching', locked: true },
+    ],
+  },
+  {
+    id: 'forward-deployed-engineer',
+    category: 'Engineering & Security',
+    label: 'Forward Deployed Engineer',
+    tagline: 'Customer-embedded engineering, rapid prototyping, production rollouts & feedback loops',
+    roleTitle: 'Forward Deployed Software Engineer (FDE)',
+    projects: [
+      {
+        id: 'preset-fde-1',
+        name: 'Enterprise Customer Production Go-Live',
+        category: 'engineering',
+        deadline: '2026-12-22',
+        progressPct: 45,
+        currentMetricLabel: 'Data Pipelines + Custom Workflows Live',
+        statusNote: 'Ship high-impact customer outcomes fast, then upstream reusable primitives to core product.',
+        milestones: [
+          { id: 'fde-1', title: 'Integrate customer data sources & pass UAT sign-off', dueDate: '2026-12-12', done: false, priority: 'critical' },
+          { id: 'fde-2', title: 'Production cutover + executive value readout', dueDate: '2026-12-22', done: false, priority: 'critical' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-fde-1', label: 'Customer-Facing Demos / Shipped PRs', targetPerWeek: 4, completedThisWeek: 0, unit: 'ships', items: [] },
+      { id: 'q-fde-2', label: 'Core Product Feedback RFCs', targetPerWeek: 1, completedThisWeek: 0, unit: 'RFC', items: [] },
+    ],
+    habits: [
+      { id: 'h-fde-1', label: 'Customer Blocker & Slack/Email Triage', category: 'comms', targetValue: 2, currentValue: 0, unit: 'sweeps' },
+      { id: 'h-fde-2', label: 'Travel-Friendly Workout', category: 'fitness', targetValue: 35, currentValue: 0, unit: 'mins' },
+    ],
+    timeBlocks: [
+      { id: 'tbfde-1', start: '08:30', end: '09:30', title: 'Customer Standup & Blocker Triage', pillar: 'Customer', locked: true },
+      { id: 'tbfde-2', start: '09:30', end: '13:00', title: 'Rapid Prototyping & Production Code', pillar: 'Build', locked: true },
+      { id: 'tbfde-3', start: '14:00', end: '16:30', title: 'Stakeholder Demos & Core Product Sync', pillar: 'Impact' },
+    ],
+  },
+  {
+    id: 'ai-consultant',
+    category: 'Consulting & Freelance',
+    label: 'AI Consultant',
+    tagline: 'AI readiness audits, ROI roadmaps, vendor evaluation & enterprise workshops',
+    roleTitle: 'Independent AI Strategy & Systems Consultant',
+    projects: [
+      {
+        id: 'preset-aic-1',
+        name: 'Client AI Transformation Roadmap & Pilot Delivery',
+        category: 'engineering',
+        deadline: '2027-01-15',
+        progressPct: 40,
+        currentMetricLabel: 'Discovery -> Architecture -> ROI Case',
+        statusNote: 'Anchor every recommendation in measurable cost savings, latency, and governance.',
+        milestones: [
+          { id: 'aic-1', title: 'Deliver executive AI readiness & data-quality audit', dueDate: '2026-12-16', done: false, priority: 'critical' },
+          { id: 'aic-2', title: 'Present 90-day implementation roadmap & PoC', dueDate: '2027-01-10', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-aic-1', label: 'Client Deliverables / Workshops', targetPerWeek: 2, completedThisWeek: 0, unit: 'sessions', items: [] },
+      { id: 'q-aic-2', label: 'Outbound Proposals & Thought Leadership', targetPerWeek: 3, completedThisWeek: 0, unit: 'items', items: [] },
+    ],
+    habits: [
+      { id: 'h-aic-1', label: 'AI Benchmarks & Case-Study Research', category: 'mind', targetValue: 40, currentValue: 0, unit: 'mins' },
+      { id: 'h-aic-2', label: 'Pipeline & Client Follow-Ups', category: 'comms', targetValue: 3, currentValue: 0, unit: 'touches' },
+    ],
+    timeBlocks: [
+      { id: 'tbaic-1', start: '08:30', end: '11:30', title: 'Client Architecture & PoC Delivery', pillar: 'Billable', locked: true },
+      { id: 'tbaic-2', start: '13:00', end: '15:00', title: 'Executive Workshops & Discovery Calls', pillar: 'Clients' },
+      { id: 'tbaic-3', start: '15:30', end: '17:00', title: 'Proposals, Billing & LinkedIn Authority', pillar: 'Pipeline' },
+    ],
+  },
+  {
+    id: 'generative-ai-consultant',
+    category: 'Consulting & Freelance',
+    label: 'Generative AI Consultant',
+    tagline: 'Production RAG, agentic workflows, prompt/eval engineering & guardrail audits',
+    roleTitle: 'Generative AI & Agentic Systems Consultant',
+    projects: [
+      {
+        id: 'preset-gaic-1',
+        name: 'Enterprise RAG + Multi-Agent Production Deployment',
+        category: 'engineering',
+        deadline: '2026-12-28',
+        progressPct: 35,
+        currentMetricLabel: 'RAGAS >= 0.85 · Guardrails Active',
+        statusNote: 'Eliminate hallucinations with hybrid retrieval, golden eval sets, and MCP tool governance.',
+        milestones: [
+          { id: 'gaic-1', title: 'Ship golden evaluation harness & prompt regression CI', dueDate: '2026-12-14', done: false, priority: 'critical' },
+          { id: 'gaic-2', title: 'Deploy guarded multi-agent workflow with cost telemetry', dueDate: '2026-12-28', done: false, priority: 'critical' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-gaic-1', label: 'Eval Suites / Agent Prototypes', targetPerWeek: 2, completedThisWeek: 0, unit: 'builds', items: [] },
+      { id: 'q-gaic-2', label: 'GenAI Architecture Advisory Calls', targetPerWeek: 3, completedThisWeek: 0, unit: 'calls', items: [] },
+    ],
+    habits: [
+      { id: 'h-gaic-1', label: 'New Model / MCP Tool Evaluation', category: 'craft', targetValue: 45, currentValue: 0, unit: 'mins' },
+      { id: 'h-gaic-2', label: 'Client Token-Cost & Latency Check', category: 'comms', targetValue: 1, currentValue: 0, unit: 'audit' },
+    ],
+    timeBlocks: [
+      { id: 'tbgaic-1', start: '08:30', end: '12:00', title: 'RAG, Agents & Guardrail Engineering', pillar: 'GenAI Build', locked: true },
+      { id: 'tbgaic-2', start: '13:30', end: '15:30', title: 'Eval Runs & Prompt Optimization', pillar: 'Quality' },
+      { id: 'tbgaic-3', start: '16:00', end: '17:30', title: 'Client Readouts & Proposal Scoping', pillar: 'Advisory' },
+    ],
+  },
+  {
+    id: 'freelancer',
+    category: 'Consulting & Freelance',
+    label: 'Freelancer',
+    tagline: 'Billable client sprints, invoicing, lead generation & scope protection',
+    roleTitle: 'Independent Freelancer & Solo Business Owner',
+    projects: [
+      {
+        id: 'preset-fr-1',
+        name: 'Active Client Milestones & Retainer Renewal',
+        category: 'custom',
+        deadline: '2026-12-30',
+        progressPct: 50,
+        currentMetricLabel: '2 Active Contracts · 1 Pipeline Lead',
+        statusNote: 'Protect 70% billable delivery time and 30% pipeline/admin so income never dips.',
+        milestones: [
+          { id: 'fr-1', title: 'Deliver Milestone #2 & collect client approval', dueDate: '2026-12-15', done: false, priority: 'critical' },
+          { id: 'fr-2', title: 'Send December invoices & propose Q1 retainer', dueDate: '2026-12-28', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-fr-1', label: 'Billable Deep-Work Hours', targetPerWeek: 28, completedThisWeek: 0, unit: 'hrs', items: [] },
+      { id: 'q-fr-2', label: 'Warm Lead Outreach / Proposals', targetPerWeek: 5, completedThisWeek: 0, unit: 'pitches', items: [] },
+    ],
+    habits: [
+      { id: 'h-fr-1', label: 'Time-Log & Invoice Hygiene', category: 'comms', targetValue: 1, currentValue: 0, unit: 'log' },
+      { id: 'h-fr-2', label: 'Daily Exercise Break', category: 'fitness', targetValue: 40, currentValue: 0, unit: 'mins', blockedTime: '16:30' },
+    ],
+    timeBlocks: [
+      { id: 'tbfr-1', start: '08:30', end: '12:30', title: 'Billable Client Delivery Sprint', pillar: 'Billable', locked: true },
+      { id: 'tbfr-2', start: '13:30', end: '15:30', title: 'Client Revisions & Calls', pillar: 'Delivery' },
+      { id: 'tbfr-3', start: '15:30', end: '16:30', title: 'Lead Gen, Proposals & Invoicing', pillar: 'Pipeline' },
+    ],
+  },
+  {
+    id: 'consultant',
+    category: 'Consulting & Freelance',
+    label: 'Consultant',
+    tagline: 'Executive problem-solving, slide/memo synthesis, client steering & engagements',
+    roleTitle: 'Management & Strategy Consultant',
+    projects: [
+      {
+        id: 'preset-con-1',
+        name: 'Client Steering Committee Deliverable & Implementation',
+        category: 'custom',
+        deadline: '2027-01-12',
+        progressPct: 45,
+        currentMetricLabel: 'Diagnostic -> Recommendations -> SteerCo',
+        statusNote: 'Lead with answer-first Pyramid Principle memos and crisp executive metrics.',
+        milestones: [
+          { id: 'con-1', title: 'Complete stakeholder interviews & quantitative model', dueDate: '2026-12-16', done: false, priority: 'critical' },
+          { id: 'con-2', title: 'Finalize SteerCo deck & implementation tracker', dueDate: '2027-01-08', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-con-1', label: 'Client Workstream Check-Ins', targetPerWeek: 4, completedThisWeek: 0, unit: 'meetings', items: [] },
+      { id: 'q-con-2', label: 'Executive Memos / Deck Sections', targetPerWeek: 3, completedThisWeek: 0, unit: 'deliverables', items: [] },
+    ],
+    habits: [
+      { id: 'h-con-1', label: 'Client Inbox & Action-Item Sweep', category: 'comms', targetValue: 2, currentValue: 0, unit: 'sweeps' },
+      { id: 'h-con-2', label: 'Protected Workout', category: 'fitness', targetValue: 40, currentValue: 0, unit: 'mins', blockedTime: '07:00' },
+    ],
+    timeBlocks: [
+      { id: 'tbcon-1', start: '08:30', end: '11:30', title: 'Analysis, Modeling & Memo Synthesis', pillar: 'Deliverable', locked: true },
+      { id: 'tbcon-2', start: '11:30', end: '15:00', title: 'Client Interviews & Workstreams', pillar: 'Client' },
+      { id: 'tbcon-3', start: '15:30', end: '17:30', title: 'Deck Polish & Partner Review', pillar: 'Quality' },
+    ],
+  },
+  {
+    id: 'research-scientist',
+    category: 'Academia & Students',
+    label: 'Research Scientist',
+    tagline: 'Hypothesis design, experiments, ablations, paper writing & peer review',
+    roleTitle: 'Research Scientist',
+    projects: [
+      {
+        id: 'preset-rsci-1',
+        name: 'Conference Paper Submission & Reproducible Benchmark',
+        category: 'engineering',
+        deadline: '2027-01-25',
+        progressPct: 40,
+        currentMetricLabel: 'Experiments 60% · Draft 25%',
+        statusNote: 'Lock main table and ablation runs 10 days before camera-ready deadline.',
+        milestones: [
+          { id: 'rsci-1', title: 'Complete core experiments & statistical significance ablations', dueDate: '2026-12-22', done: false, priority: 'critical' },
+          { id: 'rsci-2', title: 'Draft full paper, figures & open-source reproduction script', dueDate: '2027-01-18', done: false, priority: 'critical' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-rsci-1', label: 'Logged Experiment / Ablation Runs', targetPerWeek: 5, completedThisWeek: 0, unit: 'runs', items: [] },
+      { id: 'q-rsci-2', label: 'Literature Papers Annotated', targetPerWeek: 4, completedThisWeek: 0, unit: 'papers', items: [] },
+    ],
+    habits: [
+      { id: 'h-rsci-1', label: 'Deep Experiment & Lab Notebook', category: 'craft', targetValue: 180, currentValue: 0, unit: 'mins' },
+      { id: 'h-rsci-2', label: 'ArXiv / Journal Reading', category: 'mind', targetValue: 45, currentValue: 0, unit: 'mins' },
+    ],
+    timeBlocks: [
+      { id: 'tbrsci-1', start: '08:30', end: '12:00', title: 'Experiments, Code & Data Analysis', pillar: 'Research', locked: true },
+      { id: 'tbrsci-2', start: '13:30', end: '16:00', title: 'Manuscript Writing & Figures', pillar: 'Publication' },
+      { id: 'tbrsci-3', start: '16:30', end: '17:30', title: 'Literature Review & Lab Sync', pillar: 'Reading' },
+    ],
+  },
+  {
+    id: 'phd-scholar',
+    category: 'Academia & Students',
+    label: 'PhD Scholar',
+    tagline: 'Dissertation chapters, advisor meetings, publications & teaching duties',
+    roleTitle: 'PhD Candidate & Doctoral Researcher',
+    projects: [
+      {
+        id: 'preset-phd-1',
+        name: 'Dissertation Chapter & Journal Manuscript',
+        category: 'book',
+        deadline: '2027-02-28',
+        progressPct: 35,
+        currentMetricLabel: 'Literature Review + Methodology',
+        statusNote: 'Write every single weekday — small consistent pages beat pre-committee cramming.',
+        milestones: [
+          { id: 'phd-1', title: 'Submit Chapter 3 draft to advisor for feedback', dueDate: '2026-12-20', done: false, priority: 'critical' },
+          { id: 'phd-2', title: 'Complete data collection & analysis chapter', dueDate: '2027-02-10', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-phd-1', label: 'Dissertation Words Drafted', targetPerWeek: 3500, completedThisWeek: 0, unit: 'words', items: [] },
+      { id: 'q-phd-2', label: 'Papers Synthesized in Notes', targetPerWeek: 5, completedThisWeek: 0, unit: 'papers', items: [] },
+    ],
+    habits: [
+      { id: 'h-phd-1', label: 'Daily Dissertation Writing', category: 'craft', targetValue: 90, currentValue: 0, unit: 'mins' },
+      { id: 'h-phd-2', label: 'Movement & Mental Decompression', category: 'fitness', targetValue: 40, currentValue: 0, unit: 'mins', blockedTime: '17:30' },
+    ],
+    timeBlocks: [
+      { id: 'tbphd-1', start: '08:00', end: '10:00', title: 'Dissertation Writing (Zero Distractions)', pillar: 'Thesis', locked: true },
+      { id: 'tbphd-2', start: '10:30', end: '13:30', title: 'Lab / Fieldwork / Data Analysis', pillar: 'Research' },
+      { id: 'tbphd-3', start: '15:00', end: '17:00', title: 'TA Duties, Reading & Advisor Prep', pillar: 'Academia' },
+    ],
+  },
+  {
+    id: 'school-student',
+    category: 'Academia & Students',
+    label: 'School Student',
+    tagline: 'Exam prep, homework completion, concept mastery, sports & balanced sleep',
+    roleTitle: 'High School / Secondary Student',
+    projects: [
+      {
+        id: 'preset-sch-1',
+        name: 'Term Exams & Science/Math Mastery Plan',
+        category: 'custom',
+        deadline: '2027-01-15',
+        progressPct: 35,
+        currentMetricLabel: 'Core Subjects · Past Papers',
+        statusNote: 'Use active recall and practice tests rather than passive re-reading.',
+        milestones: [
+          { id: 'sch-1', title: 'Finish syllabus revision notes for Math & Science', dueDate: '2026-12-20', done: false, priority: 'critical' },
+          { id: 'sch-2', title: 'Complete 5 timed mock papers & review mistakes', dueDate: '2027-01-10', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-sch-1', label: 'Practice Tests / Problem Sets', targetPerWeek: 4, completedThisWeek: 0, unit: 'sets', items: [] },
+      { id: 'q-sch-2', label: 'Flashcard Revision Sessions', targetPerWeek: 5, completedThisWeek: 0, unit: 'sessions', items: [] },
+    ],
+    habits: [
+      { id: 'h-sch-1', label: 'Focused Study & Homework', category: 'craft', targetValue: 120, currentValue: 0, unit: 'mins' },
+      { id: 'h-sch-2', label: 'Outdoor Sports / Exercise', category: 'fitness', targetValue: 45, currentValue: 0, unit: 'mins', blockedTime: '17:00' },
+    ],
+    timeBlocks: [
+      { id: 'tbsch-1', start: '15:30', end: '16:45', title: 'Homework & Daily Class Review', pillar: 'Academics', locked: true },
+      { id: 'tbsch-2', start: '17:00', end: '17:45', title: 'Sports & Physical Activity', pillar: 'Fitness', locked: true },
+      { id: 'tbsch-3', start: '18:30', end: '20:00', title: 'Exam Prep & Active Recall Practice', pillar: 'Mastery' },
+    ],
+  },
+  {
+    id: 'ug-student',
+    category: 'Academia & Students',
+    label: 'UG Student',
+    tagline: 'Semester GPA, capstone projects, internship prep, DSA/portfolio & clubs',
+    roleTitle: 'Undergraduate (UG) Student',
+    projects: [
+      {
+        id: 'preset-ug-1',
+        name: 'Semester Exams & Summer Internship Portfolio',
+        category: 'career',
+        deadline: '2027-01-20',
+        progressPct: 30,
+        currentMetricLabel: 'GPA Track + 2 Portfolio Projects',
+        statusNote: 'Pair strong semester grades with real shipped projects and interview practice.',
+        milestones: [
+          { id: 'ug-1', title: 'Complete semester project & lab submissions', dueDate: '2026-12-18', done: false, priority: 'critical' },
+          { id: 'ug-2', title: 'Finalize resume, GitHub portfolio & 15 internship applications', dueDate: '2027-01-15', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-ug-1', label: 'Assignments / Lab Deliverables', targetPerWeek: 3, completedThisWeek: 0, unit: 'tasks', items: [] },
+      { id: 'q-ug-2', label: 'Internship / Skill-Building Sessions', targetPerWeek: 4, completedThisWeek: 0, unit: 'sessions', items: [] },
+    ],
+    habits: [
+      { id: 'h-ug-1', label: 'Focused Coursework & Skill Practice', category: 'craft', targetValue: 120, currentValue: 0, unit: 'mins' },
+      { id: 'h-ug-2', label: 'Gym / Campus Run', category: 'fitness', targetValue: 45, currentValue: 0, unit: 'mins', blockedTime: '17:30' },
+    ],
+    timeBlocks: [
+      { id: 'tbug-1', start: '09:00', end: '13:00', title: 'Lectures, Labs & Notes', pillar: 'Degree' },
+      { id: 'tbug-2', start: '14:30', end: '17:00', title: 'Assignments & Portfolio Build', pillar: 'Career', locked: true },
+      { id: 'tbug-3', start: '17:30', end: '18:15', title: 'Workout / Sports', pillar: 'Fitness', locked: true },
+    ],
+  },
+  {
+    id: 'pg-student',
+    category: 'Academia & Students',
+    label: 'PG Student',
+    tagline: 'Graduate seminars, thesis/capstone research, specialization & placements',
+    roleTitle: 'Postgraduate (PG / Master’s) Student',
+    projects: [
+      {
+        id: 'preset-pg-1',
+        name: 'Master’s Thesis / Capstone & Specialized Placement',
+        category: 'career',
+        deadline: '2027-02-15',
+        progressPct: 40,
+        currentMetricLabel: 'Research Prototype + Job Pipeline',
+        statusNote: 'Turn your graduate thesis into a showcase portfolio piece for senior roles.',
+        milestones: [
+          { id: 'pg-1', title: 'Defend thesis proposal & lock experimental design', dueDate: '2026-12-20', done: false, priority: 'critical' },
+          { id: 'pg-2', title: 'Complete core implementation & placement mock interviews', dueDate: '2027-02-05', done: false, priority: 'high' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-pg-1', label: 'Seminar Readings & Critiques', targetPerWeek: 4, completedThisWeek: 0, unit: 'papers', items: [] },
+      { id: 'q-pg-2', label: 'Thesis / Capstone Sprint Milestones', targetPerWeek: 2, completedThisWeek: 0, unit: 'deliverables', items: [] },
+    ],
+    habits: [
+      { id: 'h-pg-1', label: 'Thesis & Deep Specialization Block', category: 'craft', targetValue: 150, currentValue: 0, unit: 'mins' },
+      { id: 'h-pg-2', label: 'Exercise & Stress Reset', category: 'fitness', targetValue: 40, currentValue: 0, unit: 'mins', blockedTime: '17:00' },
+    ],
+    timeBlocks: [
+      { id: 'tbpg-1', start: '08:30', end: '11:30', title: 'Thesis / Capstone Deep Work', pillar: 'Research', locked: true },
+      { id: 'tbpg-2', start: '12:30', end: '15:30', title: 'Graduate Seminars & Coursework', pillar: 'Degree' },
+      { id: 'tbpg-3', start: '18:00', end: '19:30', title: 'Career Outreach & Interview Prep', pillar: 'Placements' },
+    ],
+  },
+  {
+    id: 'research-scholar',
+    category: 'Academia & Students',
+    label: 'Research Scholar',
+    tagline: 'Grant proposals, journal publications, literature synthesis & peer collaborations',
+    roleTitle: 'Research Scholar & Academic Fellow',
+    projects: [
+      {
+        id: 'preset-rsch-1',
+        name: 'Peer-Reviewed Journal Paper & Grant Proposal',
+        category: 'book',
+        deadline: '2027-02-20',
+        progressPct: 38,
+        currentMetricLabel: 'Methodology + Grant Budget Draft',
+        statusNote: 'Maintain a citation-verified literature matrix and submit ahead of grant portals.',
+        milestones: [
+          { id: 'rsch-1', title: 'Complete systematic literature synthesis & dataset validation', dueDate: '2026-12-24', done: false, priority: 'critical' },
+          { id: 'rsch-2', title: 'Submit journal manuscript & fellowship grant application', dueDate: '2027-02-15', done: false, priority: 'critical' },
+        ],
+      },
+    ],
+    weeklyQuotas: [
+      { id: 'q-rsch-1', label: 'Annotated Bibliography Entries', targetPerWeek: 6, completedThisWeek: 0, unit: 'entries', items: [] },
+      { id: 'q-rsch-2', label: 'Manuscript / Grant Pages Drafted', targetPerWeek: 8, completedThisWeek: 0, unit: 'pages', items: [] },
+    ],
+    habits: [
+      { id: 'h-rsch-1', label: 'Focused Scholarly Writing', category: 'craft', targetValue: 120, currentValue: 0, unit: 'mins' },
+      { id: 'h-rsch-2', label: 'Daily Walk & Reflection', category: 'fitness', targetValue: 40, currentValue: 0, unit: 'mins', blockedTime: '17:00' },
+    ],
+    timeBlocks: [
+      { id: 'tbrsch-1', start: '08:00', end: '10:30', title: 'Scholarly Writing & Grant Drafting', pillar: 'Publication', locked: true },
+      { id: 'tbrsch-2', start: '11:00', end: '14:00', title: 'Experiments, Archives & Analysis', pillar: 'Research' },
+      { id: 'tbrsch-3', start: '15:00', end: '16:45', title: 'Co-Author Sync & Literature Review', pillar: 'Collaboration' },
+    ],
+  },
   {
     id: 'custom',
+    category: 'General',
     label: 'Blank Custom Canvas',
     tagline: 'Start from zero and tailor every milestone, habit, and MCP tool',
     roleTitle: 'Personal Digital Supervisor',

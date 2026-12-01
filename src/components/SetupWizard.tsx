@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Cpu,
   Layers,
+  Search,
   Sparkles,
   Wrench,
 } from 'lucide-react';
@@ -17,7 +18,17 @@ import type {
   UserProfile,
   WeeklyQuota,
 } from '../types';
-import { ROLE_PRESETS } from '../data/presets';
+import { ROLE_PRESETS, type PresetCategory } from '../data/presets';
+
+const PRESET_CATEGORIES: Array<'All' | PresetCategory> = [
+  'All',
+  'Creators & Media',
+  'Engineering & Security',
+  'C-Suite & Leadership',
+  'Consulting & Freelance',
+  'Academia & Students',
+  'General',
+];
 
 interface SetupWizardProps {
   state: SupervisorState;
@@ -55,7 +66,23 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
   );
 
   // Quick-add draft fields
+  const [presetSearch, setPresetSearch] = useState('');
+  const [presetCategory, setPresetCategory] = useState<'All' | PresetCategory>('All');
   const [newProjName, setNewProjName] = useState('');
+
+  const filteredPresets = useMemo(() => {
+    const q = presetSearch.trim().toLowerCase();
+    return ROLE_PRESETS.filter((p) => {
+      if (presetCategory !== 'All' && p.category !== presetCategory) return false;
+      if (!q) return true;
+      return (
+        p.label.toLowerCase().includes(q) ||
+        p.tagline.toLowerCase().includes(q) ||
+        p.roleTitle.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q)
+      );
+    });
+  }, [presetSearch, presetCategory]);
   const [newProjDeadline, setNewProjDeadline] = useState('2026-12-31');
   const [newQuotaLabel, setNewQuotaLabel] = useState('');
   const [newQuotaTarget, setNewQuotaTarget] = useState(2);
@@ -161,12 +188,46 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
         {/* PHASE 1 */}
         {step === 0 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <div>
-              <div className="eyebrow" style={{ marginBottom: 8 }}>
-                Start from a Role Preset Template (Pre-fills smart defaults you can customize)
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                <div className="eyebrow">
+                  Start from a Role Preset Template ({ROLE_PRESETS.length} Templates · Pre-fills smart defaults you can customize)
+                </div>
+                <span className="pill pill-cobalt font-mono">
+                  Showing {filteredPresets.length} / {ROLE_PRESETS.length}
+                </span>
               </div>
-              <div className="grid-3">
-                {ROLE_PRESETS.map((preset) => (
+
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                <div style={{ position: 'relative', flex: '1 1 220px' }}>
+                  <Search
+                    size={14}
+                    style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--ink-muted)' }}
+                  />
+                  <input
+                    className="input"
+                    style={{ paddingLeft: 32 }}
+                    value={presetSearch}
+                    onChange={(e) => setPresetSearch(e.target.value)}
+                    placeholder="Search 30 presets (CTO, CAIO, YouTuber, PhD, DevOps, FDE...)"
+                  />
+                </div>
+                <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
+                  {PRESET_CATEGORIES.map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      className={`btn btn-sm ${presetCategory === cat ? 'btn-primary' : ''}`}
+                      onClick={() => setPresetCategory(cat)}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid-3" style={{ maxHeight: 320, overflowY: 'auto', paddingRight: 4 }}>
+                {filteredPresets.map((preset) => (
                   <button
                     key={preset.id}
                     type="button"
@@ -186,8 +247,13 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
                           : '1px solid var(--border-hairline)',
                     }}
                   >
-                    <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{preset.label}</div>
-                    <div style={{ fontSize: '0.76rem', color: 'var(--ink-secondary)', marginTop: 4 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>{preset.label}</div>
+                      <span className="pill" style={{ fontSize: '0.64rem', padding: '1px 6px' }}>
+                        {preset.category.split(' ')[0]}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)', marginTop: 4 }}>
                       {preset.tagline}
                     </div>
                   </button>
