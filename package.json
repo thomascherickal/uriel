@@ -3,7 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Personal & Universal Digital Supervisor PWA — Encrypted disk vault, 6-phase setup wizard, 32 Antigravity MCP tools CRUD hub, Claude/AI supervisor, and Saturday review reports.",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "description": "Personal & Universal Digital Supervisor PWA — Encrypted disk vault, 6-phase setup wizard, 32 Antigravity MCP tools CRUD hub, Claude/Gemini AI supervisor, and Saturday review reports.",
   "scripts": {
     "dev": "vite",
     "lint": "oxlint --deny-warnings src vite.config.ts vitest.config.ts vite-vault-plugin.ts",
@@ -13,24 +16,24 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "lucide-react": "^0.460.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "lucide-react": "^1.85.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@oxlint/binding-linux-x64-gnu": "^1.96.0",
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.1.0",
-    "@testing-library/user-event": "^14.5.2",
-    "@types/node": "^20.17.10",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.3",
-    "@vitest/coverage-v8": "^2.1.8",
-    "jsdom": "^25.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
     "oxlint": "^1.96.0",
-    "typescript": "^5.6.3",
-    "vite": "^5.4.11",
-    "vitest": "^2.1.8"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }
