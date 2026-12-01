@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Activity,
   AlarmClock,
+  AppWindow,
   Bot,
   CalendarCheck,
   CheckCircle2,
@@ -63,6 +64,7 @@ import { SaturdayReport } from './components/SaturdayReport';
 import { HabitsView } from './components/HabitsView';
 import { SchedulerView } from './components/SchedulerView';
 import { DailyCheckInModal } from './components/DailyCheckInModal';
+import { StandaloneBuilderCard } from './components/StandaloneBuilderCard';
 import {
   createDefaultDailySchedule,
   fireBrowserNotification,
@@ -454,6 +456,13 @@ export const App: React.FC = () => {
         </nav>
 
         <div className="sidebar-footer">
+          <button
+            type="button"
+            className="btn btn-sm btn-cobalt"
+            onClick={() => setScreen('settings')}
+          >
+            <AppWindow size={14} /> Create Standalone App
+          </button>
           {installEvent && (
             <button
               type="button"
@@ -1229,9 +1238,19 @@ export const App: React.FC = () => {
             />
           )}
 
-          {/* SCREEN 9: SETTINGS & PAYPAL */}
+          {/* SCREEN 9: SETTINGS, PAYPAL & STANDALONE APP BUILDER */}
           {screen === 'settings' && (
-            <div className="grid-2">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+              <StandaloneBuilderCard
+                state={state}
+                canInstallPwa={Boolean(installEvent)}
+                onTriggerPwaInstall={async () => {
+                  if (!installEvent) return;
+                  await installEvent.prompt();
+                  setInstallEvent(null);
+                }}
+              />
+              <div className="grid-2">
               <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 <h2 style={{ fontSize: '1.15rem' }}>PayPal Paywall Configuration</h2>
                 <div className="field">
@@ -1312,6 +1331,7 @@ export const App: React.FC = () => {
                   </label>
                 ))}
               </div>
+            </div>
             </div>
           )}
         </div>

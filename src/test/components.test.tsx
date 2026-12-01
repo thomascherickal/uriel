@@ -10,6 +10,7 @@ import { McpHub } from '../components/McpHub';
 import { SchedulerView } from '../components/SchedulerView';
 import { DailyCheckInModal } from '../components/DailyCheckInModal';
 import { CommandRail } from '../components/CommandRail';
+import { StandaloneBuilderCard } from '../components/StandaloneBuilderCard';
 
 describe('UI Components Integration', () => {
   it('renders VaultReloadModal with store/vault.dsv permission button', async () => {
@@ -127,5 +128,21 @@ describe('UI Components Integration', () => {
     const editButtons = screen.getAllByRole('button', { name: /Edit time block/i });
     await user.click(editButtons[0]);
     expect(screen.getByText(/Edit Time Block/i)).toBeInTheDocument();
+  });
+
+  it('exports standalone offline HTML app from StandaloneBuilderCard', async () => {
+    const user = userEvent.setup();
+    const state = createThomasDefaultState();
+    render(
+      <StandaloneBuilderCard
+        state={state}
+        canInstallPwa={true}
+        onTriggerPwaInstall={vi.fn()}
+      />
+    );
+    await user.click(
+      screen.getByRole('button', { name: /Download Standalone Offline App/i })
+    );
+    expect(screen.getByText(/Exported .*standalone\.html/i)).toBeInTheDocument();
   });
 });
