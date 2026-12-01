@@ -11,6 +11,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import type { DailyHabit } from '../types';
+import { formatTimerDuration } from '../services/supervisorState';
 
 interface HabitsViewProps {
   habits: DailyHabit[];
@@ -50,13 +51,6 @@ export const HabitsView: React.FC<HabitsViewProps> = ({ habits, onChange }) => {
     updateHabit(violinHabit.id, violinHabit.currentValue + mins);
     setTimerRunning(false);
     setElapsedSeconds(0);
-  };
-
-  const formatTimer = (secs: number) => {
-    const h = Math.floor(secs / 3600);
-    const m = Math.floor((secs % 3600) / 60);
-    const s = secs % 60;
-    return [h, m, s].map((v) => String(v).padStart(2, '0')).join(':');
   };
 
   return (
@@ -152,7 +146,7 @@ export const HabitsView: React.FC<HabitsViewProps> = ({ habits, onChange }) => {
               </span>
             </div>
             <div className="font-mono" style={{ fontSize: '1.8rem', fontWeight: 700, textAlign: 'center', padding: '4px 0' }}>
-              {formatTimer(elapsedSeconds)}
+              {formatTimerDuration(elapsedSeconds)}
             </div>
             <div className="progress-track">
               <div

@@ -1,6 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { CalendarCheck, Download, FileText, Printer, Save } from 'lucide-react';
 import type { SaturdayReview, SupervisorState } from '../types';
+import {
+  buildProgressReportJson,
+  buildProgressReportMarkdown,
+  computeCompositeScore,
+} from '../services/supervisorState';
 
 interface SaturdayReportProps {
   state: SupervisorState;
@@ -30,11 +35,7 @@ export const SaturdayReport: React.FC<SaturdayReportProps> = ({ state, onAddRevi
   const [blockers, setBlockers] = useState('');
   const [nextWeekTargets, setNextWeekTargets] = useState('');
 
-  const avgScore = useMemo(() => {
-    const vals = Object.values(scores);
-    if (vals.length === 0) return 0;
-    return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
-  }, [scores]);
+  const avgScore = useMemo(() => computeCompositeScore(scores), [scores]);
 
   const handleSaveSaturday = (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,44 +52,6 @@ export const SaturdayReport: React.FC<SaturdayReportProps> = ({ state, onAddRevi
     setWins('');
     setBlockers('');
     setNextWeekTargets('');
-  };
-
-  const buildMarkdownReport = () => {
-    const lines = [
-      `# Digital Supervisor — Detailed Progress Report`,
-      `**Owner:** ${state.profile.name} (${state.profile.email})`,
-      `**Generated:** ${new Date().toLocaleString()}`,
-      `**Weekly Composite Adherence:** ${avgScore}%`,
-      '',
-      '## 1. Anchor Projects & Deadlines',
-      ...state.projects.map(
-        (p) =>
-          `- **${p.name}** (Due \`${p.deadline}\`, **${p.progressPct}%**): ${p.currentMetricLabel}\n` +
-          p.milestones
-            .map((m) => `  - [${m.done ? 'x' : ' '}] ${m.title} (Due ${m.dueDate})`)
-            .join('\n')
-      ),
-      '',
-      '## 2. Weekly Publishing Quotas',
-      ...state.weeklyQuotas.map(
-        (q) => `- **${q.label}**: ${q.completedThisWeek} / ${q.targetPerWeek} ${q.unit}`
-      ),
-      '',
-      '## 3. Daily Non-Negotiables',
-      ...state.habits.map(
-        (h) => `- **${h.label}**: ${h.currentValue} / ${h.targetValue} ${h.unit}`
-      ),
-      '',
-      '## 4. Saturday Pillar Scores',
-      ...Object.entries(scores).map(([k, v]) => `- **${k}**: ${v}%`),
-      '',
-      '## 5. Historical Saturday Reviews',
-      ...state.saturdayReviews.map(
-        (r) =>
-          `### Week of ${r.weekOf}\n- **Wins:** ${r.wins}\n- **Blockers:** ${r.blockers}\n- **Next Week Targets:** ${r.nextWeekTargets}`
-      ),
-    ];
-    return lines.join('\n');
   };
 
   const downloadFile = (content: string, filename: string, mime: string) => {
@@ -121,7 +84,11 @@ export const SaturdayReport: React.FC<SaturdayReportProps> = ({ state, onAddRevi
               type="button"
               className="btn btn-sm"
               onClick={() =>
-                downloadFile(buildMarkdownReport(), `progress-report-${todayIso}.md`, 'text/markdown')
+                downloadFile(
+                  buildProgressReportMarkdown(state, scores, avgScore),
+                  `progress-report-${todayIso}.md`,
+                  'text/markdown'
+                )
               }
             >
               <FileText size={14} /> Export Markdown
@@ -131,7 +98,7 @@ export const SaturdayReport: React.FC<SaturdayReportProps> = ({ state, onAddRevi
               className="btn btn-sm"
               onClick={() =>
                 downloadFile(
-                  JSON.stringify({ generatedAt: new Date().toISOString(), avgScore, scores, reviews: state.saturdayReviews }, null, 2),
+                  buildProgressReportJson(state, scores, avgScore),
                   `progress-report-${todayIso}.json`,
                   'application/json'
                 )

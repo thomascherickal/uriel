@@ -1,18 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Clock, Lock, CheckCircle2, Flame, AlertTriangle } from 'lucide-react';
 import type { SupervisorState } from '../types';
+import { daysUntilDeadline } from '../services/supervisorState';
 
 interface CommandRailProps {
   state: SupervisorState;
   onToggleTimeBlock: (id: string) => void;
   onToggleMilestone: (projectId: string, milestoneId: string) => void;
-}
-
-function daysUntil(dateStr: string): number {
-  const now = new Date();
-  const target = new Date(`${dateStr}T23:59:59`);
-  const diff = Math.ceil((target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-  return diff;
 }
 
 export const CommandRail: React.FC<CommandRailProps> = ({
@@ -65,7 +59,7 @@ export const CommandRail: React.FC<CommandRailProps> = ({
 
         <div className="dial-strip">
           {urgentDeadlines.map((proj) => {
-            const d = daysUntil(proj.deadline);
+            const d = daysUntilDeadline(proj.deadline, clock);
             const isCritical = d <= 16;
             return (
               <div key={proj.id} className={`dial-chip ${isCritical ? 'urgent' : 'brass'}`}>

@@ -1,4 +1,5 @@
 import type { AuthRecord, EncryptedVaultEnvelope, SupervisorState } from '../types';
+import { parseVaultEnvelope } from './vaultStore';
 
 const PBKDF2_ITERATIONS = 310000;
 const DB_NAME = 'digital-supervisor-vault-db';
@@ -326,7 +327,7 @@ export async function loadVaultFromDisk(): Promise<EncryptedVaultEnvelope> {
     });
     const file = await handle.getFile();
     const text = await file.text();
-    return JSON.parse(text) as EncryptedVaultEnvelope;
+    return parseVaultEnvelope(text);
   }
 
   return new Promise((resolve, reject) => {
@@ -341,7 +342,7 @@ export async function loadVaultFromDisk(): Promise<EncryptedVaultEnvelope> {
       }
       try {
         const text = await file.text();
-        resolve(JSON.parse(text) as EncryptedVaultEnvelope);
+        resolve(parseVaultEnvelope(text));
       } catch (err) {
         reject(err);
       }

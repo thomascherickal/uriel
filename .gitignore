@@ -1,6 +1,8 @@
 node_modules/
 dist/
+coverage/
 *.dsv
+!store/vault.dsv
 .env
 .env.local
 .DS_Store

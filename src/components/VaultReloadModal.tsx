@@ -3,10 +3,12 @@ import { FolderOpen, HardDrive, RefreshCw, ShieldAlert } from 'lucide-react';
 
 interface VaultReloadModalProps {
   ownerEmail: string;
+  hasStoreVaultFile: boolean;
   hasIndexedDbSnapshot: boolean;
   savedAt: string | null;
   busy: boolean;
   error: string | null;
+  onApproveStoreVault: () => void;
   onApproveIndexedDb: () => void;
   onApproveDiskFile: () => void;
   onDeclineStartFresh: () => void;
@@ -14,10 +16,12 @@ interface VaultReloadModalProps {
 
 export const VaultReloadModal: React.FC<VaultReloadModalProps> = ({
   ownerEmail,
+  hasStoreVaultFile,
   hasIndexedDbSnapshot,
   savedAt,
   busy,
   error,
+  onApproveStoreVault,
   onApproveIndexedDb,
   onApproveDiskFile,
   onDeclineStartFresh,
@@ -42,7 +46,7 @@ export const VaultReloadModal: React.FC<VaultReloadModalProps> = ({
           restoring persistent data for <strong className="font-mono">{ownerEmail}</strong>.
         </p>
 
-        {hasIndexedDbSnapshot && (
+        {(hasStoreVaultFile || hasIndexedDbSnapshot) && (
           <div
             style={{
               padding: 12,
@@ -52,7 +56,11 @@ export const VaultReloadModal: React.FC<VaultReloadModalProps> = ({
               fontSize: '0.83rem',
             }}
           >
-            <strong>Encrypted Local Vault Detected</strong>
+            <strong>
+              {hasStoreVaultFile
+                ? 'Encrypted store/vault.dsv Detected'
+                : 'Encrypted Local Vault Detected'}
+            </strong>
             <div className="font-mono" style={{ fontSize: '0.76rem', marginTop: 3 }}>
               Last encrypted save: {savedAt ? new Date(savedAt).toLocaleString() : 'Unknown'}
             </div>
@@ -76,16 +84,29 @@ export const VaultReloadModal: React.FC<VaultReloadModalProps> = ({
         )}
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {hasIndexedDbSnapshot && (
+          {hasStoreVaultFile && (
             <button
               type="button"
               className="btn btn-primary"
+              disabled={busy}
+              onClick={onApproveStoreVault}
+              style={{ justifyContent: 'flex-start', padding: '11px 14px' }}
+            >
+              <HardDrive size={16} />
+              Grant Permission: Decrypt &amp; Reload store/vault.dsv
+            </button>
+          )}
+
+          {hasIndexedDbSnapshot && (
+            <button
+              type="button"
+              className={hasStoreVaultFile ? 'btn' : 'btn btn-primary'}
               disabled={busy}
               onClick={onApproveIndexedDb}
               style={{ justifyContent: 'flex-start', padding: '11px 14px' }}
             >
               <HardDrive size={16} />
-              Grant Permission: Decrypt &amp; Reload Local Encrypted Vault
+              Grant Permission: Decrypt &amp; Reload Browser Encrypted Vault
             </button>
           )}
 
@@ -97,7 +118,7 @@ export const VaultReloadModal: React.FC<VaultReloadModalProps> = ({
             style={{ justifyContent: 'flex-start', padding: '11px 14px' }}
           >
             <FolderOpen size={16} />
-            Grant Permission: Decrypt &amp; Load Encrypted .dsv File from Disk
+            Grant Permission: Pick Another Encrypted .dsv File from Disk
           </button>
 
           <button

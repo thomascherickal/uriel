@@ -1535,7 +1535,7 @@ export function mergeRolePresets(presetIds: PresetId[]): {
   );
 
   return {
-    roleTitle: titles.join(' · ') || 'Personal Digital Supervisor',
+    roleTitle: titles.join(' · '),
     projects,
     weeklyQuotas,
     habits,

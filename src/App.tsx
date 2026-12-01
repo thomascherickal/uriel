@@ -27,6 +27,22 @@ import {
   saveEncryptedVaultToIndexedDB,
   saveVaultToDisk,
 } from './lib/crypto';
+import {
+  readDefaultStoreVault,
+  writeDefaultStoreVault,
+} from './lib/vaultStore';
+import {
+  addGmailDigestItemInState,
+  addMilestoneInState,
+  addSaturdayReviewInState,
+  applySliceFromSnapshot,
+  getDefaultAiSummary,
+  incrementQuotaInState,
+  resetSliceToDefaults,
+  toggleGmailHandledInState,
+  toggleMilestoneInState,
+  toggleTimeBlockInState,
+} from './services/supervisorState';
 import { PaywallLogin } from './components/PaywallLogin';
 import { VaultReloadModal } from './components/VaultReloadModal';
 import { ScreenPersistenceBar } from './components/ScreenPersistenceBar';
@@ -61,6 +77,7 @@ export const App: React.FC = () => {
 
   // Explicit reload-with-permission modal state
   const [showReloadModal, setShowReloadModal] = useState(false);
+  const [hasStoreVaultFile, setHasStoreVaultFile] = useState(false);
   const [hasStoredVault, setHasStoredVault] = useState(false);
   const [storedVaultSavedAt, setStoredVaultSavedAt] = useState<string | null>(null);
   const [reloadBusy, setReloadBusy] = useState(false);
@@ -118,16 +135,57 @@ export const App: React.FC = () => {
       return;
     }
 
-    // Check IndexedDB for encrypted vault and ALWAYS ask permission before reloading
+    // Check default store/vault.dsv AND IndexedDB; ALWAYS ask permission before reloading
+    let latestSavedAt: string | null = null;
+    try {
+      const storeRes = await readDefaultStoreVault();
+      const hasFile = Boolean(storeRes && !storeRes.empty && storeRes.envelope);
+      setHasStoreVaultFile(hasFile);
+      if (hasFile && storeRes?.envelope?.savedAt) {
+        latestSavedAt = storeRes.envelope.savedAt;
+      }
+    } catch {
+      setHasStoreVaultFile(false);
+    }
+
     try {
       const env = await loadEncryptedVaultFromIndexedDB(authAccount.email);
       setHasStoredVault(Boolean(env));
-      setStoredVaultSavedAt(env?.savedAt ?? null);
+      if (env?.savedAt && (!latestSavedAt || env.savedAt > latestSavedAt)) {
+        latestSavedAt = env.savedAt;
+      }
     } catch {
       setHasStoredVault(false);
     }
+    setStoredVaultSavedAt(latestSavedAt);
     setReloadError(null);
     setShowReloadModal(true);
+  };
+
+  const handleApproveStoreVault = async () => {
+    if (!sessionPassword) return;
+    setReloadBusy(true);
+    setReloadError(null);
+    try {
+      const res = await readDefaultStoreVault();
+      if (!res || !res.envelope) {
+        setReloadError('store/vault.dsv is empty. Start with clean defaults and click Save Screen.');
+        return;
+      }
+      const decrypted = await decryptVault(res.envelope, sessionPassword);
+      setState(decrypted);
+      setLastSavedAt(res.envelope.savedAt);
+      setShowReloadModal(false);
+      flashStatus('Encrypted store/vault.dsv decrypted & restored');
+    } catch (err) {
+      setReloadError(
+        err instanceof Error
+          ? err.message
+          : 'Decryption failed for store/vault.dsv. Verify password.'
+      );
+    } finally {
+      setReloadBusy(false);
+    }
   };
 
   const handleApproveIndexedDb = async () => {
@@ -177,9 +235,14 @@ export const App: React.FC = () => {
       const nextState: SupervisorState = { ...state, updatedAt: now };
       const envelope = await encryptVault(nextState, sessionPassword, account.email);
       await saveEncryptedVaultToIndexedDB(account.email, envelope);
+      const savedToStore = await writeDefaultStoreVault(envelope);
       setState(nextState);
       setLastSavedAt(now);
-      flashStatus(`Encrypted & saved (${screenKey})`);
+      flashStatus(
+        savedToStore
+          ? `Encrypted & saved to store/vault.dsv (${screenKey})`
+          : `Encrypted & saved to browser vault (${screenKey})`
+      );
     } catch (err) {
       flashStatus(err instanceof Error ? err.message : 'Save failed');
     }
@@ -188,33 +251,16 @@ export const App: React.FC = () => {
   const handleLoadSlice = async (screenKey: ScreenKey) => {
     if (!account || !sessionPassword) return;
     try {
-      const env = await loadEncryptedVaultFromIndexedDB(account.email);
+      const storeRes = await readDefaultStoreVault();
+      const env =
+        (storeRes && !storeRes.empty ? storeRes.envelope : null) ??
+        (await loadEncryptedVaultFromIndexedDB(account.email));
       if (!env) {
         flashStatus('No saved encrypted snapshot yet — click Save Screen first');
         return;
       }
       const saved = await decryptVault(env, sessionPassword);
-      setState((cur) => {
-        switch (screenKey) {
-          case 'goals':
-            return { ...cur, projects: saved.projects, weeklyQuotas: saved.weeklyQuotas };
-          case 'habits':
-            return { ...cur, habits: saved.habits, timeBlocks: saved.timeBlocks };
-          case 'inbox':
-            return { ...cur, gmailDigest: saved.gmailDigest };
-          case 'mcp':
-            return { ...cur, mcpConnectors: saved.mcpConnectors };
-          case 'ai':
-            return { ...cur, aiProviders: saved.aiProviders };
-          case 'saturday':
-            return { ...cur, saturdayReviews: saved.saturdayReviews };
-          case 'wizard':
-          case 'settings':
-            return { ...cur, profile: saved.profile, paypalConfig: saved.paypalConfig, theme: saved.theme };
-          default:
-            return saved;
-        }
-      });
+      setState((cur) => applySliceFromSnapshot(cur, saved, screenKey));
       flashStatus(`Reloaded encrypted slice (${screenKey})`);
     } catch {
       flashStatus('Could not decrypt saved slice');
@@ -223,27 +269,7 @@ export const App: React.FC = () => {
 
   const handleResetSlice = (screenKey: ScreenKey) => {
     const defaults = createThomasDefaultState();
-    setState((cur) => {
-      switch (screenKey) {
-        case 'goals':
-          return { ...cur, projects: defaults.projects, weeklyQuotas: defaults.weeklyQuotas };
-        case 'habits':
-          return { ...cur, habits: defaults.habits, timeBlocks: defaults.timeBlocks };
-        case 'inbox':
-          return { ...cur, gmailDigest: defaults.gmailDigest };
-        case 'mcp':
-          return { ...cur, mcpConnectors: defaults.mcpConnectors };
-        case 'ai':
-          return { ...cur, aiProviders: defaults.aiProviders };
-        case 'saturday':
-          return { ...cur, saturdayReviews: defaults.saturdayReviews };
-        case 'wizard':
-        case 'settings':
-          return { ...cur, profile: defaults.profile, paypalConfig: defaults.paypalConfig };
-        default:
-          return { ...defaults, theme: cur.theme };
-      }
-    });
+    setState((cur) => resetSliceToDefaults(cur, defaults, screenKey));
     flashStatus(`Reset ${screenKey} to defaults`);
   };
 
@@ -252,9 +278,10 @@ export const App: React.FC = () => {
     try {
       const envelope = await encryptVault(state, sessionPassword, account.email);
       await saveEncryptedVaultToIndexedDB(account.email, envelope);
-      const res = await saveVaultToDisk(envelope, `digital-supervisor-${account.email.split('@')[0]}.dsv`);
+      await writeDefaultStoreVault(envelope);
+      const res = await saveVaultToDisk(envelope, 'vault.dsv');
       setLastSavedAt(envelope.savedAt);
-      flashStatus(`Encrypted .dsv written to disk (${res.fileName})`);
+      flashStatus(`Encrypted vault written to disk (${res.fileName})`);
     } catch (err) {
       flashStatus(err instanceof Error ? err.message : 'Disk export cancelled');
     }
@@ -278,29 +305,11 @@ export const App: React.FC = () => {
   };
 
   const toggleMilestone = (projectId: string, milestoneId: string) => {
-    setState((s) => ({
-      ...s,
-      projects: s.projects.map((p) => {
-        if (p.id !== projectId) return p;
-        const milestones = p.milestones.map((m) =>
-          m.id === milestoneId ? { ...m, done: !m.done } : m
-        );
-        const doneCount = milestones.filter((m) => m.done).length;
-        const progressPct = milestones.length
-          ? Math.round((doneCount / milestones.length) * 100)
-          : p.progressPct;
-        return { ...p, milestones, progressPct };
-      }),
-    }));
+    setState((s) => toggleMilestoneInState(s, projectId, milestoneId));
   };
 
   const toggleTimeBlock = (id: string) => {
-    setState((s) => ({
-      ...s,
-      timeBlocks: s.timeBlocks.map((tb) =>
-        tb.id === id ? { ...tb, done: !tb.done } : tb
-      ),
-    }));
+    setState((s) => toggleTimeBlockInState(s, id));
   };
 
   if (!account || !sessionPassword) {
@@ -322,10 +331,12 @@ export const App: React.FC = () => {
       {showReloadModal && (
         <VaultReloadModal
           ownerEmail={account.email}
+          hasStoreVaultFile={hasStoreVaultFile}
           hasIndexedDbSnapshot={hasStoredVault}
           savedAt={storedVaultSavedAt}
           busy={reloadBusy}
           error={reloadError}
+          onApproveStoreVault={handleApproveStoreVault}
           onApproveIndexedDb={handleApproveIndexedDb}
           onApproveDiskFile={handleApproveDiskFile}
           onDeclineStartFresh={() => setShowReloadModal(false)}
@@ -403,7 +414,7 @@ export const App: React.FC = () => {
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <span className="pill pill-brass font-mono">
-              AI: {state.aiProviders.filter((p) => p.isDefault).map((p) => p.name).join(' + ') || 'Claude + Gemini'}
+              AI: {getDefaultAiSummary(state.aiProviders)}
             </span>
             <button
               type="button"
@@ -517,16 +528,7 @@ export const App: React.FC = () => {
                         <button
                           type="button"
                           className="btn btn-sm btn-primary"
-                          onClick={() =>
-                            setState((s) => ({
-                              ...s,
-                              weeklyQuotas: s.weeklyQuotas.map((item) =>
-                                item.id === q.id
-                                  ? { ...item, completedThisWeek: item.completedThisWeek + 1 }
-                                  : item
-                              ),
-                            }))
-                          }
+                          onClick={() => setState((s) => incrementQuotaInState(s, q.id))}
                         >
                           +1 Shipped
                         </button>
@@ -644,26 +646,7 @@ export const App: React.FC = () => {
                       onClick={() => {
                         const text = (newMilestoneText[proj.id] ?? '').trim();
                         if (!text) return;
-                        setState((s) => ({
-                          ...s,
-                          projects: s.projects.map((p) =>
-                            p.id === proj.id
-                              ? {
-                                  ...p,
-                                  milestones: [
-                                    ...p.milestones,
-                                    {
-                                      id: `ms-${Date.now()}`,
-                                      title: text,
-                                      dueDate: p.deadline,
-                                      done: false,
-                                      priority: 'high',
-                                    },
-                                  ],
-                                }
-                              : p
-                          ),
-                        }));
+                        setState((s) => addMilestoneInState(s, proj.id, text));
                         setNewMilestoneText((prev) => ({ ...prev, [proj.id]: '' }));
                       }}
                     >
@@ -725,14 +708,7 @@ export const App: React.FC = () => {
                     <button
                       type="button"
                       className={`btn btn-sm ${mail.handled ? '' : 'btn-primary'}`}
-                      onClick={() =>
-                        setState((s) => ({
-                          ...s,
-                          gmailDigest: s.gmailDigest.map((g) =>
-                            g.id === mail.id ? { ...g, handled: !g.handled } : g
-                          ),
-                        }))
-                      }
+                      onClick={() => setState((s) => toggleGmailHandledInState(s, mail.id))}
                     >
                       <CheckCircle2 size={14} /> {mail.handled ? 'Reopen' : 'Mark Handled'}
                     </button>
@@ -744,22 +720,13 @@ export const App: React.FC = () => {
                 onSubmit={(e) => {
                   e.preventDefault();
                   if (!newEmailSubject.trim()) return;
-                  setState((s) => ({
-                    ...s,
-                    gmailDigest: [
-                      {
-                        id: `mail-${Date.now()}`,
-                        from: newEmailFrom.trim() || 'Manual Entry',
-                        subject: newEmailSubject.trim(),
-                        date: new Date().toLocaleString(),
-                        priority: 'high',
-                        pillarTag: 'Priority',
-                        actionRequired: newEmailAction.trim() || 'Review & reply.',
-                        handled: false,
-                      },
-                      ...s.gmailDigest,
-                    ],
-                  }));
+                  setState((s) =>
+                    addGmailDigestItemInState(s, {
+                      subject: newEmailSubject,
+                      from: newEmailFrom,
+                      actionRequired: newEmailAction,
+                    })
+                  );
                   setNewEmailSubject('');
                   setNewEmailFrom('');
                   setNewEmailAction('');
@@ -821,12 +788,7 @@ export const App: React.FC = () => {
           {screen === 'saturday' && (
             <SaturdayReport
               state={state}
-              onAddReview={(rev) =>
-                setState((s) => ({
-                  ...s,
-                  saturdayReviews: [rev, ...s.saturdayReviews],
-                }))
-              }
+              onAddReview={(rev) => setState((s) => addSaturdayReviewInState(s, rev))}
             />
           )}
 
