@@ -7,6 +7,8 @@ import { ScreenPersistenceBar } from '../components/ScreenPersistenceBar';
 import { SetupWizard } from '../components/SetupWizard';
 import { AiHub } from '../components/AiHub';
 import { McpHub } from '../components/McpHub';
+import { SchedulerView } from '../components/SchedulerView';
+import { DailyCheckInModal } from '../components/DailyCheckInModal';
 
 describe('UI Components Integration', () => {
   it('renders VaultReloadModal with store/vault.dsv permission button', async () => {
@@ -74,5 +76,36 @@ describe('UI Components Integration', () => {
 
     render(<McpHub connectors={state.mcpConnectors} onChange={vi.fn()} />);
     expect(screen.getByText(/32 Tools Registered/i)).toBeInTheDocument();
+  });
+
+  it('renders SchedulerView and DailyCheckInModal and saves progress', async () => {
+    const user = userEvent.setup();
+    const state = createThomasDefaultState();
+    const onRunNow = vi.fn();
+    render(
+      <SchedulerView
+        schedule={state.dailySchedule}
+        onChange={vi.fn()}
+        onRunNow={onRunNow}
+      />
+    );
+    await user.click(screen.getByRole('button', { name: /Run Goal Check-In Now/i }));
+    expect(onRunNow).toHaveBeenCalledTimes(1);
+
+    const onComplete = vi.fn();
+    render(
+      <DailyCheckInModal
+        scheduledTime="20:00"
+        snoozeMinutes={15}
+        projects={state.projects}
+        quotas={state.weeklyQuotas}
+        habits={state.habits}
+        onComplete={onComplete}
+        onSnooze={vi.fn()}
+        onDismiss={vi.fn()}
+      />
+    );
+    await user.click(screen.getByRole('button', { name: /Save Today's Goal Progress/i }));
+    expect(onComplete).toHaveBeenCalledTimes(1);
   });
 });

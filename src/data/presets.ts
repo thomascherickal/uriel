@@ -9,6 +9,7 @@ import type {
   WeeklyQuota,
 } from '../types';
 import { createDefaultMcpConnectors } from './mcpCatalog';
+import { createDefaultDailySchedule } from '../services/scheduler';
 
 export function createDefaultAiProviders(): AiProviderConfig[] {
   return [
@@ -457,6 +458,7 @@ export function createThomasDefaultState(): SupervisorState {
         createdAt: '2026-11-28T18:00:00+05:30',
       },
     ],
+    dailySchedule: createDefaultDailySchedule(),
     paypalConfig: {
       paymentLink: 'https://www.paypal.com/paypalme/digital-supervisor-pro',
       monthlyPriceUsd: 19,

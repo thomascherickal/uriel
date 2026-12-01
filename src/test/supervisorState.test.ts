@@ -125,6 +125,7 @@ describe('supervisorState, presets, and mcpCatalog', () => {
       'mcp',
       'ai',
       'saturday',
+      'scheduler',
       'wizard',
       'settings',
     ];

@@ -8,6 +8,7 @@ export type ScreenKey =
   | 'mcp'
   | 'ai'
   | 'saturday'
+  | 'scheduler'
   | 'wizard'
   | 'settings';
 
@@ -206,6 +207,26 @@ export interface SaturdayReview {
   createdAt: string;
 }
 
+export interface DailyCheckInLog {
+  id: string;
+  date: string; // YYYY-MM-DD
+  completedAt: string;
+  summary: string;
+  goalsUpdatedCount: number;
+}
+
+export interface DailyScheduleConfig {
+  enabled: boolean;
+  timeOfDay: string; // HH:MM (24-hour)
+  daysOfWeek: number[]; // 0 (Sun) .. 6 (Sat)
+  autoOpenCheckIn: boolean;
+  desktopNotifications: boolean;
+  snoozeMinutes: number;
+  lastTriggeredDate: string | null;
+  snoozedUntilIso: string | null;
+  history: DailyCheckInLog[];
+}
+
 export interface PayPalConfig {
   paymentLink: string;
   monthlyPriceUsd: number;
@@ -226,6 +247,7 @@ export interface SupervisorState {
   mcpConnectors: McpConnector[];
   aiProviders: AiProviderConfig[];
   saturdayReviews: SaturdayReview[];
+  dailySchedule: DailyScheduleConfig;
   paypalConfig: PayPalConfig;
 }
 

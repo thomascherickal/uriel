@@ -165,6 +165,8 @@ export function applySliceFromSnapshot(
       return { ...current, aiProviders: saved.aiProviders };
     case 'saturday':
       return { ...current, saturdayReviews: saved.saturdayReviews };
+    case 'scheduler':
+      return { ...current, dailySchedule: saved.dailySchedule };
     case 'wizard':
     case 'settings':
       return {
@@ -196,6 +198,8 @@ export function resetSliceToDefaults(
       return { ...current, aiProviders: defaults.aiProviders };
     case 'saturday':
       return { ...current, saturdayReviews: defaults.saturdayReviews };
+    case 'scheduler':
+      return { ...current, dailySchedule: defaults.dailySchedule };
     case 'wizard':
     case 'settings':
       return { ...current, profile: defaults.profile, paypalConfig: defaults.paypalConfig };

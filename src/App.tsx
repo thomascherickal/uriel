@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   Activity,
+  AlarmClock,
   Bot,
   CalendarCheck,
   CheckCircle2,
@@ -52,6 +53,15 @@ import { McpHub } from './components/McpHub';
 import { AiHub } from './components/AiHub';
 import { SaturdayReport } from './components/SaturdayReport';
 import { HabitsView } from './components/HabitsView';
+import { SchedulerView } from './components/SchedulerView';
+import { DailyCheckInModal } from './components/DailyCheckInModal';
+import {
+  createDefaultDailySchedule,
+  fireBrowserNotification,
+  recordCheckInCompletion,
+  shouldTriggerDailyCheckIn,
+  snoozeSchedule,
+} from './services/scheduler';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -65,6 +75,7 @@ const NAV_ITEMS: Array<{ key: ScreenKey; label: string; icon: React.ReactNode }>
   { key: 'mcp', label: '32 MCP Tools', icon: <Wrench size={16} /> },
   { key: 'ai', label: 'AI Hub (Claude + Gemini)', icon: <Bot size={16} /> },
   { key: 'saturday', label: 'Saturday Review', icon: <CalendarCheck size={16} /> },
+  { key: 'scheduler', label: 'Daily Scheduler', icon: <AlarmClock size={16} /> },
   { key: 'wizard', label: '6-Phase Setup', icon: <Sliders size={16} /> },
   { key: 'settings', label: 'Settings & PayPal', icon: <Settings size={16} /> },
 ];
@@ -87,8 +98,11 @@ export const App: React.FC = () => {
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-  // PWA install prompt
+  // PWA install prompt & Daily Auto-Run Check-In Modal
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
+  const [showCheckInModal, setShowCheckInModal] = useState(false);
+
+  const activeSchedule = state.dailySchedule ?? createDefaultDailySchedule();
 
   // Quick-add states for Goals & Inbox
   const [newMilestoneText, setNewMilestoneText] = useState<Record<string, string>>({});
@@ -108,6 +122,25 @@ export const App: React.FC = () => {
     window.addEventListener('beforeinstallprompt', handler);
     return () => window.removeEventListener('beforeinstallprompt', handler);
   }, []);
+
+  // Auto-run daily scheduler ticker (checks every 15 seconds while unlocked)
+  useEffect(() => {
+    if (!account || showReloadModal || showCheckInModal) return;
+    const check = () => {
+      if (shouldTriggerDailyCheckIn(activeSchedule)) {
+        if (activeSchedule.desktopNotifications) {
+          fireBrowserNotification(
+            'Digital Supervisor — Daily Goal Check-In',
+            `It is ${activeSchedule.timeOfDay}. Time to update progress on all your goals.`
+          );
+        }
+        setShowCheckInModal(true);
+      }
+    };
+    check();
+    const id = window.setInterval(check, 15_000);
+    return () => window.clearInterval(id);
+  }, [account, showReloadModal, showCheckInModal, activeSchedule]);
 
   const flashStatus = (msg: string) => {
     setStatusMessage(msg);
@@ -340,6 +373,40 @@ export const App: React.FC = () => {
           onApproveIndexedDb={handleApproveIndexedDb}
           onApproveDiskFile={handleApproveDiskFile}
           onDeclineStartFresh={() => setShowReloadModal(false)}
+        />
+      )}
+
+      {showCheckInModal && (
+        <DailyCheckInModal
+          scheduledTime={activeSchedule.timeOfDay}
+          snoozeMinutes={activeSchedule.snoozeMinutes}
+          projects={state.projects}
+          quotas={state.weeklyQuotas}
+          habits={state.habits}
+          onComplete={({ projects, quotas, habits, summary, goalsUpdatedCount }) => {
+            setState((s) => ({
+              ...s,
+              projects,
+              weeklyQuotas: quotas,
+              habits,
+              dailySchedule: recordCheckInCompletion(
+                s.dailySchedule ?? createDefaultDailySchedule(),
+                summary,
+                goalsUpdatedCount
+              ),
+            }));
+            setShowCheckInModal(false);
+            flashStatus('Daily goal check-in saved! Click Save Screen to persist to store/vault.dsv.');
+          }}
+          onSnooze={() => {
+            setState((s) => ({
+              ...s,
+              dailySchedule: snoozeSchedule(s.dailySchedule ?? createDefaultDailySchedule()),
+            }));
+            setShowCheckInModal(false);
+            flashStatus(`Snoozed daily check-in for ${activeSchedule.snoozeMinutes} minutes`);
+          }}
+          onDismiss={() => setShowCheckInModal(false)}
         />
       )}
 
@@ -789,6 +856,15 @@ export const App: React.FC = () => {
             <SaturdayReport
               state={state}
               onAddReview={(rev) => setState((s) => addSaturdayReviewInState(s, rev))}
+            />
+          )}
+
+          {/* SCREEN 7B: DAILY AUTO-RUN SCHEDULER */}
+          {screen === 'scheduler' && (
+            <SchedulerView
+              schedule={activeSchedule}
+              onChange={(dailySchedule) => setState((s) => ({ ...s, dailySchedule }))}
+              onRunNow={() => setShowCheckInModal(true)}
             />
           )}
 
