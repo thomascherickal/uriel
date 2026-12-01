@@ -413,6 +413,7 @@ export function createThomasDefaultState(): SupervisorState {
       email: 'thomascherickal@gmail.com',
       roleTitle: 'Book Author · Indie App Maker · Rust Systems Engineer · Violinist',
       presetId: 'thomas-polymath',
+      selectedPresetIds: ['thomas-polymath'],
       timezone: 'Asia/Kolkata',
       workStart: '06:30',
       workEnd: '20:30',
@@ -1487,3 +1488,57 @@ export const ROLE_PRESETS: RolePresetTemplate[] = [
     timeBlocks: [],
   },
 ];
+
+export function mergeRolePresets(presetIds: PresetId[]): {
+  roleTitle: string;
+  projects: AnchorProject[];
+  weeklyQuotas: WeeklyQuota[];
+  habits: DailyHabit[];
+  timeBlocks: TimeBlock[];
+} {
+  const chosen = presetIds
+    .map((id) => ROLE_PRESETS.find((r) => r.id === id))
+    .filter((r): r is RolePresetTemplate => Boolean(r));
+
+  if (chosen.length === 0) {
+    return {
+      roleTitle: 'Personal Digital Supervisor',
+      projects: [],
+      weeklyQuotas: [],
+      habits: [],
+      timeBlocks: [],
+    };
+  }
+
+  const dedupeById = <T extends { id: string }>(items: T[]): T[] => {
+    const seen = new Set<string>();
+    return items.filter((item) => {
+      if (seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
+    });
+  };
+
+  const titles = Array.from(
+    new Set(
+      chosen
+        .filter((r) => r.id !== 'custom' || chosen.length === 1)
+        .map((r) => r.roleTitle)
+    )
+  );
+
+  const projects = dedupeById(chosen.flatMap((r) => r.projects));
+  const weeklyQuotas = dedupeById(chosen.flatMap((r) => r.weeklyQuotas));
+  const habits = dedupeById(chosen.flatMap((r) => r.habits));
+  const timeBlocks = dedupeById(chosen.flatMap((r) => r.timeBlocks)).sort((a, b) =>
+    a.start.localeCompare(b.start)
+  );
+
+  return {
+    roleTitle: titles.join(' · ') || 'Personal Digital Supervisor',
+    projects,
+    weeklyQuotas,
+    habits,
+    timeBlocks,
+  };
+}

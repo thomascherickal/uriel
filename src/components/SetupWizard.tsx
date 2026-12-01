@@ -8,6 +8,7 @@ import {
   Search,
   Sparkles,
   Wrench,
+  X,
 } from 'lucide-react';
 import type {
   AiProviderId,
@@ -15,10 +16,11 @@ import type {
   DailyHabit,
   PresetId,
   SupervisorState,
+  TimeBlock,
   UserProfile,
   WeeklyQuota,
 } from '../types';
-import { ROLE_PRESETS, type PresetCategory } from '../data/presets';
+import { mergeRolePresets, ROLE_PRESETS, type PresetCategory } from '../data/presets';
 
 const PRESET_CATEGORIES: Array<'All' | PresetCategory> = [
   'All',
@@ -52,9 +54,15 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
 }) => {
   const [step, setStep] = useState(0);
   const [profile, setProfile] = useState<UserProfile>(state.profile);
+  const [selectedPresetIds, setSelectedPresetIds] = useState<PresetId[]>(
+    state.profile.selectedPresetIds && state.profile.selectedPresetIds.length > 0
+      ? state.profile.selectedPresetIds
+      : [state.profile.presetId]
+  );
   const [projects, setProjects] = useState<AnchorProject[]>(state.projects);
   const [quotas, setQuotas] = useState<WeeklyQuota[]>(state.weeklyQuotas);
   const [habits, setHabits] = useState<DailyHabit[]>(state.habits);
+  const [timeBlocks, setTimeBlocks] = useState<TimeBlock[]>(state.timeBlocks);
   const [mcpIds, setMcpIds] = useState<string[]>(
     state.mcpConnectors.filter((c) => c.connected).map((c) => c.id)
   );
@@ -91,13 +99,32 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
   const [newHabitUnit, setNewHabitUnit] = useState('mins');
   const [newHabitBlock, setNewHabitBlock] = useState('');
 
-  const applyPreset = (presetId: PresetId) => {
-    const preset = ROLE_PRESETS.find((r) => r.id === presetId);
-    if (!preset) return;
-    setProfile((p) => ({ ...p, presetId, roleTitle: preset.roleTitle }));
-    setProjects(preset.projects);
-    setQuotas(preset.weeklyQuotas);
-    setHabits(preset.habits);
+  const applyPresetSelection = (nextIds: PresetId[]) => {
+    setSelectedPresetIds(nextIds);
+    const merged = mergeRolePresets(nextIds);
+    setProfile((p) => ({
+      ...p,
+      presetId: nextIds[0] ?? 'custom',
+      selectedPresetIds: nextIds,
+      roleTitle: merged.roleTitle,
+    }));
+    setProjects(merged.projects);
+    setQuotas(merged.weeklyQuotas);
+    setHabits(merged.habits);
+    setTimeBlocks(merged.timeBlocks);
+  };
+
+  const togglePreset = (presetId: PresetId) => {
+    if (presetId === 'custom') {
+      applyPresetSelection(['custom']);
+      return;
+    }
+    const withoutCustom = selectedPresetIds.filter((id) => id !== 'custom');
+    const exists = withoutCustom.includes(presetId);
+    const nextIds = exists
+      ? withoutCustom.filter((id) => id !== presetId)
+      : [...withoutCustom, presetId];
+    applyPresetSelection(nextIds);
   };
 
   const toggleMcp = (id: string) => {
@@ -107,7 +134,6 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
   };
 
   const handleComplete = () => {
-    const preset = ROLE_PRESETS.find((r) => r.id === profile.presetId);
     const updatedMcp = state.mcpConnectors.map((c) => ({
       ...c,
       connected: mcpIds.includes(c.id),
@@ -120,12 +146,16 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
     }));
 
     onApplyWizard({
-      profile: { ...profile, setupCompleted: true },
+      profile: {
+        ...profile,
+        presetId: selectedPresetIds[0] ?? 'custom',
+        selectedPresetIds,
+        setupCompleted: true,
+      },
       projects,
       weeklyQuotas: quotas,
       habits,
-      timeBlocks:
-        preset && preset.timeBlocks.length > 0 ? preset.timeBlocks : state.timeBlocks,
+      timeBlocks: timeBlocks.length > 0 ? timeBlocks : state.timeBlocks,
       mcpConnectors: updatedMcp,
       aiProviders: updatedAi,
     });
@@ -191,12 +221,58 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
                 <div className="eyebrow">
-                  Start from a Role Preset Template ({ROLE_PRESETS.length} Templates · Pre-fills smart defaults you can customize)
+                  Select One or Multiple Role Presets ({ROLE_PRESETS.length} Templates · Automatically merges projects, quotas, habits &amp; time blocks)
                 </div>
-                <span className="pill pill-cobalt font-mono">
-                  Showing {filteredPresets.length} / {ROLE_PRESETS.length}
-                </span>
+                <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                  <span className="pill pill-brass font-mono">
+                    {selectedPresetIds.length} Selected
+                  </span>
+                  <span className="pill pill-cobalt font-mono">
+                    Showing {filteredPresets.length} / {ROLE_PRESETS.length}
+                  </span>
+                </div>
               </div>
+
+              {selectedPresetIds.length > 0 && (
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: 6,
+                    alignItems: 'center',
+                    padding: '8px 10px',
+                    borderRadius: 10,
+                    background: 'var(--bg-canvas)',
+                    border: '1px solid var(--border-hairline)',
+                  }}
+                >
+                  <span className="eyebrow" style={{ marginRight: 4 }}>Active Roles:</span>
+                  {selectedPresetIds.map((id) => {
+                    const role = ROLE_PRESETS.find((r) => r.id === id);
+                    if (!role) return null;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => togglePreset(id)}
+                        className="pill pill-brass"
+                        style={{ border: 'none', cursor: 'pointer', padding: '4px 9px' }}
+                        title="Click to remove role"
+                      >
+                        {role.label} <X size={12} />
+                      </button>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    style={{ marginLeft: 'auto' }}
+                    onClick={() => applyPresetSelection([])}
+                  >
+                    Clear All
+                  </button>
+                </div>
+              )}
 
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
                 <div style={{ position: 'relative', flex: '1 1 220px' }}>
@@ -227,37 +303,42 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
               </div>
 
               <div className="grid-3" style={{ maxHeight: 320, overflowY: 'auto', paddingRight: 4 }}>
-                {filteredPresets.map((preset) => (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => applyPreset(preset.id)}
-                    style={{
-                      textAlign: 'left',
-                      padding: 12,
-                      borderRadius: 11,
-                      cursor: 'pointer',
-                      background:
-                        profile.presetId === preset.id
+                {filteredPresets.map((preset) => {
+                  const isSelected = selectedPresetIds.includes(preset.id);
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => togglePreset(preset.id)}
+                      style={{
+                        textAlign: 'left',
+                        padding: 12,
+                        borderRadius: 11,
+                        cursor: 'pointer',
+                        background: isSelected
                           ? 'var(--accent-brass-soft)'
                           : 'var(--bg-canvas)',
-                      border:
-                        profile.presetId === preset.id
+                        border: isSelected
                           ? '1px solid var(--accent-brass)'
                           : '1px solid var(--border-hairline)',
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-                      <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>{preset.label}</div>
-                      <span className="pill" style={{ fontSize: '0.64rem', padding: '1px 6px' }}>
-                        {preset.category.split(' ')[0]}
-                      </span>
-                    </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)', marginTop: 4 }}>
-                      {preset.tagline}
-                    </div>
-                  </button>
-                ))}
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                        <div style={{ fontWeight: 700, fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 6 }}>
+                          {isSelected && <CheckCircle2 size={14} style={{ color: 'var(--accent-brass)', flexShrink: 0 }} />}
+                          <span>{preset.label}</span>
+                        </div>
+                        <span className="pill" style={{ fontSize: '0.64rem', padding: '1px 6px' }}>
+                          {preset.category.split(' ')[0]}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)', marginTop: 4 }}>
+                        {preset.tagline}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

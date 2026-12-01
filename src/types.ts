@@ -59,6 +59,7 @@ export interface UserProfile {
   email: string;
   roleTitle: string;
   presetId: PresetId;
+  selectedPresetIds?: PresetId[];
   timezone: string;
   workStart: string; // HH:MM
   workEnd: string;   // HH:MM
