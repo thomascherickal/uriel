@@ -1,5 +1,13 @@
 export type ThemeMode = 'dark' | 'light';
 
+export type FrequencyCadence =
+  | 'once'
+  | 'daily'
+  | 'weekdays'
+  | 'weekly'
+  | 'biweekly'
+  | 'monthly';
+
 export type ScreenKey =
   | 'command'
   | 'goals'
@@ -81,6 +89,9 @@ export interface MilestoneItem {
   id: string;
   title: string;
   dueDate: string;
+  scheduledTime?: string; // HH:MM
+  frequency?: FrequencyCadence;
+  timeLimitMinutes?: number;
   done: boolean;
   priority: 'critical' | 'high' | 'medium';
   sourceNote?: string;
@@ -91,6 +102,9 @@ export interface AnchorProject {
   name: string;
   category: 'book' | 'engineering' | 'career' | 'publishing' | 'creative' | 'custom';
   deadline: string; // YYYY-MM-DD
+  frequency?: FrequencyCadence;
+  dailyTimeLimitMinutes?: number;
+  targetLimit?: number;
   progressPct: number;
   currentMetricLabel: string;
   statusNote: string;
@@ -101,6 +115,9 @@ export interface WeeklyQuota {
   id: string;
   label: string;
   targetPerWeek: number;
+  maxCap?: number;
+  frequency?: FrequencyCadence;
+  scheduledTime?: string; // HH:MM
   completedThisWeek: number;
   unit: string;
   items: { id: string; title: string; status: 'planned' | 'in-progress' | 'shipped' }[];
@@ -111,8 +128,10 @@ export interface DailyHabit {
   label: string;
   category: 'fitness' | 'craft' | 'mind' | 'comms' | 'custom';
   targetValue: number;
+  maxLimit?: number;
   currentValue: number;
   unit: string;
+  frequency?: FrequencyCadence;
   segments?: number; // e.g., 4 sessions of 150 skips
   blockedTime?: string; // e.g., "16:00"
   durationMinutes?: number;
@@ -125,6 +144,8 @@ export interface TimeBlock {
   end: string;   // HH:MM
   title: string;
   pillar: string;
+  frequency?: FrequencyCadence;
+  maxDurationMinutes?: number;
   locked?: boolean;
   done?: boolean;
 }

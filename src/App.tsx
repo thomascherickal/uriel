@@ -14,11 +14,13 @@ import {
   Plus,
   Settings,
   Sliders,
+  SlidersHorizontal,
   Sun,
   Target,
+  Trash2,
   Wrench,
 } from 'lucide-react';
-import type { AuthRecord, ScreenKey, SupervisorState } from './types';
+import type { AuthRecord, FrequencyCadence, ScreenKey, SupervisorState } from './types';
 import { createThomasDefaultState } from './data/presets';
 import {
   decryptVault,
@@ -37,12 +39,18 @@ import {
   addMilestoneInState,
   addSaturdayReviewInState,
   applySliceFromSnapshot,
+  deleteMilestoneInState,
+  FREQUENCY_OPTIONS,
   getDefaultAiSummary,
   incrementQuotaInState,
   resetSliceToDefaults,
   toggleGmailHandledInState,
   toggleMilestoneInState,
   toggleTimeBlockInState,
+  updateMilestoneInState,
+  updateProjectInState,
+  updateQuotaInState,
+  updateTimeBlockInState,
 } from './services/supervisorState';
 import { PaywallLogin } from './components/PaywallLogin';
 import { VaultReloadModal } from './components/VaultReloadModal';
@@ -104,8 +112,11 @@ export const App: React.FC = () => {
 
   const activeSchedule = state.dailySchedule ?? createDefaultDailySchedule();
 
-  // Quick-add states for Goals & Inbox
+  // Quick-add & inline edit states for Goals & Inbox
   const [newMilestoneText, setNewMilestoneText] = useState<Record<string, string>>({});
+  const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
+  const [editingMilestoneId, setEditingMilestoneId] = useState<string | null>(null);
+  const [editingQuotaId, setEditingQuotaId] = useState<string | null>(null);
   const [newEmailSubject, setNewEmailSubject] = useState('');
   const [newEmailFrom, setNewEmailFrom] = useState('');
   const [newEmailAction, setNewEmailAction] = useState('');
@@ -514,6 +525,12 @@ export const App: React.FC = () => {
               state={state}
               onToggleTimeBlock={toggleTimeBlock}
               onToggleMilestone={toggleMilestone}
+              onUpdateTimeBlock={(blockId, patch) =>
+                setState((s) => updateTimeBlockInState(s, blockId, patch))
+              }
+              onUpdateMilestone={(projectId, milestoneId, patch) =>
+                setState((s) => updateMilestoneInState(s, projectId, milestoneId, patch))
+              }
             />
           )}
 
@@ -650,11 +667,109 @@ export const App: React.FC = () => {
                 <div key={proj.id} className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                   <div className="card-header" style={{ marginBottom: 0, flexWrap: 'wrap' }}>
                     <div>
-                      <div className="eyebrow">Deadline: {proj.deadline} · {proj.category.toUpperCase()}</div>
+                      <div className="eyebrow">
+                        Deadline: {proj.deadline} · {proj.category.toUpperCase()}
+                        {proj.frequency ? ` · ${proj.frequency}` : ''}
+                        {proj.dailyTimeLimitMinutes ? ` · max ${proj.dailyTimeLimitMinutes}m/day` : ''}
+                      </div>
                       <h2 style={{ fontSize: '1.2rem', marginTop: 2 }}>{proj.name}</h2>
                     </div>
-                    <span className="pill pill-brass font-mono">{proj.progressPct}% Complete</span>
+                    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                      <span className="pill pill-brass font-mono">{proj.progressPct}% Complete</span>
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        onClick={() =>
+                          setEditingProjectId(editingProjectId === proj.id ? null : proj.id)
+                        }
+                      >
+                        <SlidersHorizontal size={13} /> Timing &amp; Limits
+                      </button>
+                    </div>
                   </div>
+
+                  {editingProjectId === proj.id && (
+                    <div
+                      className="grid-4"
+                      style={{
+                        padding: 12,
+                        borderRadius: 10,
+                        background: 'var(--bg-canvas)',
+                        border: '1px solid var(--border-strong)',
+                      }}
+                    >
+                      <div className="field">
+                        <label>Hard Deadline</label>
+                        <input
+                          type="date"
+                          className="input font-mono"
+                          value={proj.deadline}
+                          onChange={(e) =>
+                            setState((s) =>
+                              updateProjectInState(s, proj.id, { deadline: e.target.value })
+                            )
+                          }
+                        />
+                      </div>
+                      <div className="field">
+                        <label>Sprint Frequency</label>
+                        <select
+                          className="select"
+                          value={proj.frequency ?? 'daily'}
+                          onChange={(e) =>
+                            setState((s) =>
+                              updateProjectInState(s, proj.id, {
+                                frequency: e.target.value as FrequencyCadence,
+                              })
+                            )
+                          }
+                        >
+                          {FREQUENCY_OPTIONS.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="field">
+                        <label>Daily Time Limit (mins)</label>
+                        <input
+                          type="number"
+                          min={10}
+                          className="input font-mono"
+                          value={proj.dailyTimeLimitMinutes ?? ''}
+                          placeholder="e.g. 120"
+                          onChange={(e) =>
+                            setState((s) =>
+                              updateProjectInState(s, proj.id, {
+                                dailyTimeLimitMinutes: e.target.value
+                                  ? Number(e.target.value)
+                                  : undefined,
+                              })
+                            )
+                          }
+                        />
+                      </div>
+                      <div className="field">
+                        <label>Target Limit (Optional)</label>
+                        <input
+                          type="number"
+                          min={1}
+                          className="input font-mono"
+                          value={proj.targetLimit ?? ''}
+                          placeholder="e.g. 200 pages"
+                          onChange={(e) =>
+                            setState((s) =>
+                              updateProjectInState(s, proj.id, {
+                                targetLimit: e.target.value ? Number(e.target.value) : undefined,
+                              })
+                            )
+                          }
+                        />
+                      </div>
+                    </div>
+                  )}
+
                   <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
                     {proj.statusNote}
                   </p>
@@ -663,39 +778,148 @@ export const App: React.FC = () => {
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     {proj.milestones.map((m) => (
-                      <label
+                      <div
                         key={m.id}
                         style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          gap: 10,
                           padding: 10,
                           borderRadius: 9,
                           background: 'var(--bg-canvas)',
                           border: '1px solid var(--border-hairline)',
-                          cursor: 'pointer',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: 8,
                         }}
                       >
-                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 9 }}>
-                          <input
-                            type="checkbox"
-                            checked={m.done}
-                            onChange={() => toggleMilestone(proj.id, m.id)}
-                          />
-                          <div>
-                            <div style={{ fontWeight: 600, fontSize: '0.86rem', textDecoration: m.done ? 'line-through' : 'none' }}>
-                              {m.title}
-                            </div>
-                            {m.sourceNote && (
-                              <div style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)', marginTop: 2 }}>
-                                Benchmark: {m.sourceNote}
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                          <label style={{ display: 'flex', alignItems: 'flex-start', gap: 9, cursor: 'pointer', flex: 1 }}>
+                            <input
+                              type="checkbox"
+                              checked={m.done}
+                              onChange={() => toggleMilestone(proj.id, m.id)}
+                            />
+                            <div>
+                              <div style={{ fontWeight: 600, fontSize: '0.86rem', textDecoration: m.done ? 'line-through' : 'none' }}>
+                                {m.title}
                               </div>
+                              {m.sourceNote && (
+                                <div style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)', marginTop: 2 }}>
+                                  Benchmark: {m.sourceNote}
+                                </div>
+                              )}
+                            </div>
+                          </label>
+                          <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                            <span className="pill font-mono">
+                              {m.dueDate}
+                              {m.scheduledTime ? ` @ ${m.scheduledTime}` : ''}
+                            </span>
+                            {m.frequency && <span className="pill pill-cobalt">{m.frequency}</span>}
+                            {m.timeLimitMinutes && (
+                              <span className="pill pill-brass font-mono">max {m.timeLimitMinutes}m</span>
                             )}
+                            <button
+                              type="button"
+                              className="btn btn-sm"
+                              aria-label={`Edit milestone ${m.title}`}
+                              onClick={() =>
+                                setEditingMilestoneId(editingMilestoneId === m.id ? null : m.id)
+                              }
+                            >
+                              <SlidersHorizontal size={12} />
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-danger"
+                              aria-label={`Delete milestone ${m.title}`}
+                              onClick={() =>
+                                setState((s) => deleteMilestoneInState(s, proj.id, m.id))
+                              }
+                            >
+                              <Trash2 size={12} />
+                            </button>
                           </div>
                         </div>
-                        <span className="pill font-mono">{m.dueDate}</span>
-                      </label>
+
+                        {editingMilestoneId === m.id && (
+                          <div
+                            className="grid-4"
+                            style={{
+                              paddingTop: 8,
+                              borderTop: '1px solid var(--border-hairline)',
+                            }}
+                          >
+                            <div className="field">
+                              <label>Due Date</label>
+                              <input
+                                type="date"
+                                className="input font-mono"
+                                value={m.dueDate}
+                                onChange={(e) =>
+                                  setState((s) =>
+                                    updateMilestoneInState(s, proj.id, m.id, {
+                                      dueDate: e.target.value,
+                                    })
+                                  )
+                                }
+                              />
+                            </div>
+                            <div className="field">
+                              <label>Scheduled Time</label>
+                              <input
+                                type="time"
+                                className="input font-mono"
+                                value={m.scheduledTime ?? ''}
+                                onChange={(e) =>
+                                  setState((s) =>
+                                    updateMilestoneInState(s, proj.id, m.id, {
+                                      scheduledTime: e.target.value || undefined,
+                                    })
+                                  )
+                                }
+                              />
+                            </div>
+                            <div className="field">
+                              <label>Frequency</label>
+                              <select
+                                className="select"
+                                value={m.frequency ?? 'once'}
+                                onChange={(e) =>
+                                  setState((s) =>
+                                    updateMilestoneInState(s, proj.id, m.id, {
+                                      frequency: e.target.value as FrequencyCadence,
+                                    })
+                                  )
+                                }
+                              >
+                                {FREQUENCY_OPTIONS.map((opt) => (
+                                  <option key={opt.value} value={opt.value}>
+                                    {opt.label}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                            <div className="field">
+                              <label>Time Limit (mins)</label>
+                              <input
+                                type="number"
+                                min={5}
+                                className="input font-mono"
+                                value={m.timeLimitMinutes ?? ''}
+                                placeholder="e.g. 60"
+                                onChange={(e) =>
+                                  setState((s) =>
+                                    updateMilestoneInState(s, proj.id, m.id, {
+                                      timeLimitMinutes: e.target.value
+                                        ? Number(e.target.value)
+                                        : undefined,
+                                    })
+                                  )
+                                }
+                              />
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     ))}
                   </div>
                   <div style={{ display: 'flex', gap: 8 }}>
@@ -722,6 +946,131 @@ export const App: React.FC = () => {
                   </div>
                 </div>
               ))}
+
+              {/* Editable Weekly Quotas Card */}
+              <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div className="card-header" style={{ marginBottom: 0 }}>
+                  <h2 style={{ fontSize: '1.15rem' }}>Recurring Quotas — Timing, Frequency &amp; Limits</h2>
+                </div>
+                {state.weeklyQuotas.map((q) => (
+                  <div
+                    key={q.id}
+                    style={{
+                      padding: 12,
+                      borderRadius: 10,
+                      background: 'var(--bg-canvas)',
+                      border: '1px solid var(--border-hairline)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 10,
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                      <div>
+                        <strong>{q.label}</strong>
+                        <div className="font-mono" style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
+                          {q.completedThisWeek} / {q.targetPerWeek} {q.unit} · {q.frequency ?? 'weekly'}
+                          {q.scheduledTime ? ` @ ${q.scheduledTime}` : ''}
+                          {q.maxCap ? ` · cap ${q.maxCap}` : ''}
+                        </div>
+                      </div>
+                      <div style={{ display: 'flex', gap: 6 }}>
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-primary"
+                          onClick={() => setState((s) => incrementQuotaInState(s, q.id))}
+                        >
+                          +1 Shipped
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          aria-label={`Edit quota ${q.label}`}
+                          onClick={() => setEditingQuotaId(editingQuotaId === q.id ? null : q.id)}
+                        >
+                          <SlidersHorizontal size={13} />
+                        </button>
+                      </div>
+                    </div>
+
+                    {editingQuotaId === q.id && (
+                      <div
+                        className="grid-4"
+                        style={{ paddingTop: 8, borderTop: '1px solid var(--border-hairline)' }}
+                      >
+                        <div className="field">
+                          <label>Target Limit ({q.unit})</label>
+                          <input
+                            type="number"
+                            min={1}
+                            className="input font-mono"
+                            value={q.targetPerWeek}
+                            onChange={(e) =>
+                              setState((s) =>
+                                updateQuotaInState(s, q.id, {
+                                  targetPerWeek: Math.max(1, Number(e.target.value)),
+                                })
+                              )
+                            }
+                          />
+                        </div>
+                        <div className="field">
+                          <label>Max Cap</label>
+                          <input
+                            type="number"
+                            min={1}
+                            className="input font-mono"
+                            value={q.maxCap ?? ''}
+                            placeholder="Optional"
+                            onChange={(e) =>
+                              setState((s) =>
+                                updateQuotaInState(s, q.id, {
+                                  maxCap: e.target.value ? Number(e.target.value) : undefined,
+                                })
+                              )
+                            }
+                          />
+                        </div>
+                        <div className="field">
+                          <label>Frequency</label>
+                          <select
+                            className="select"
+                            value={q.frequency ?? 'weekly'}
+                            onChange={(e) =>
+                              setState((s) =>
+                                updateQuotaInState(s, q.id, {
+                                  frequency: e.target.value as FrequencyCadence,
+                                })
+                              )
+                            }
+                          >
+                            {FREQUENCY_OPTIONS.map((opt) => (
+                              <option key={opt.value} value={opt.value}>
+                                {opt.label}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <div className="field">
+                          <label>Scheduled Time</label>
+                          <input
+                            type="time"
+                            className="input font-mono"
+                            value={q.scheduledTime ?? ''}
+                            onChange={(e) =>
+                              setState((s) =>
+                                updateQuotaInState(s, q.id, {
+                                  scheduledTime: e.target.value || undefined,
+                                })
+                              )
+                            }
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 

@@ -9,9 +9,10 @@ import {
   Play,
   Plus,
   RotateCcw,
+  SlidersHorizontal,
 } from 'lucide-react';
-import type { DailyHabit } from '../types';
-import { formatTimerDuration } from '../services/supervisorState';
+import type { DailyHabit, FrequencyCadence } from '../types';
+import { formatTimerDuration, FREQUENCY_OPTIONS } from '../services/supervisorState';
 
 interface HabitsViewProps {
   habits: DailyHabit[];
@@ -21,6 +22,7 @@ interface HabitsViewProps {
 export const HabitsView: React.FC<HabitsViewProps> = ({ habits, onChange }) => {
   const [timerRunning, setTimerRunning] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [editingHabitId, setEditingHabitId] = useState<string | null>(null);
 
   const [newLabel, setNewLabel] = useState('');
   const [newTarget, setNewTarget] = useState(30);
@@ -39,6 +41,10 @@ export const HabitsView: React.FC<HabitsViewProps> = ({ habits, onChange }) => {
         h.id === id ? { ...h, currentValue: Math.max(0, value) } : h
       )
     );
+  };
+
+  const patchHabit = (id: string, patch: Partial<DailyHabit>) => {
+    onChange(habits.map((h) => (h.id === id ? { ...h, ...patch } : h)));
   };
 
   const skipHabit = habits.find((h) => h.id === 'hab-skips');
@@ -217,13 +223,17 @@ export const HabitsView: React.FC<HabitsViewProps> = ({ habits, onChange }) => {
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                  <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <strong>{h.label}</strong>
                     {h.blockedTime && (
-                      <span className="pill pill-crimson font-mono" style={{ marginLeft: 8 }}>
+                      <span className="pill pill-crimson font-mono">
                         BLOCKED {h.blockedTime}
                       </span>
                     )}
+                    <span className="pill font-mono">{h.frequency ?? 'daily'}</span>
+                    {h.maxLimit ? (
+                      <span className="pill pill-cobalt font-mono">cap {h.maxLimit}</span>
+                    ) : null}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span className="font-mono" style={{ fontSize: '0.84rem' }}>
@@ -238,11 +248,84 @@ export const HabitsView: React.FC<HabitsViewProps> = ({ habits, onChange }) => {
                     >
                       + Log
                     </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      aria-label={`Edit timing, frequency and limits for ${h.label}`}
+                      onClick={() => setEditingHabitId(editingHabitId === h.id ? null : h.id)}
+                    >
+                      <SlidersHorizontal size={13} />
+                    </button>
                   </div>
                 </div>
                 <div className="progress-track">
                   <div className="progress-fill emerald" style={{ width: `${pct}%` }} />
                 </div>
+                {editingHabitId === h.id && (
+                  <div
+                    className="grid-4"
+                    style={{
+                      marginTop: 8,
+                      paddingTop: 10,
+                      borderTop: '1px solid var(--border-hairline)',
+                    }}
+                  >
+                    <div className="field">
+                      <label>Target Limit ({h.unit})</label>
+                      <input
+                        type="number"
+                        min={1}
+                        className="input font-mono"
+                        value={h.targetValue}
+                        onChange={(e) =>
+                          patchHabit(h.id, { targetValue: Math.max(1, Number(e.target.value)) })
+                        }
+                      />
+                    </div>
+                    <div className="field">
+                      <label>Max Cap (Optional)</label>
+                      <input
+                        type="number"
+                        min={1}
+                        className="input font-mono"
+                        value={h.maxLimit ?? ''}
+                        placeholder="No cap"
+                        onChange={(e) =>
+                          patchHabit(h.id, {
+                            maxLimit: e.target.value ? Number(e.target.value) : undefined,
+                          })
+                        }
+                      />
+                    </div>
+                    <div className="field">
+                      <label>Frequency</label>
+                      <select
+                        className="select"
+                        value={h.frequency ?? 'daily'}
+                        onChange={(e) =>
+                          patchHabit(h.id, { frequency: e.target.value as FrequencyCadence })
+                        }
+                      >
+                        {FREQUENCY_OPTIONS.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="field">
+                      <label>Timing (Blocked HH:MM)</label>
+                      <input
+                        type="time"
+                        className="input font-mono"
+                        value={h.blockedTime ?? ''}
+                        onChange={(e) =>
+                          patchHabit(h.id, { blockedTime: e.target.value || undefined })
+                        }
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}

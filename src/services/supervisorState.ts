@@ -1,11 +1,26 @@
 import type {
   AiProviderConfig,
   AiProviderId,
+  AnchorProject,
+  DailyHabit,
+  FrequencyCadence,
   GmailDigestItem,
+  MilestoneItem,
   SaturdayReview,
   ScreenKey,
   SupervisorState,
+  TimeBlock,
+  WeeklyQuota,
 } from '../types';
+
+export const FREQUENCY_OPTIONS: Array<{ value: FrequencyCadence; label: string }> = [
+  { value: 'once', label: 'One-Time' },
+  { value: 'daily', label: 'Daily' },
+  { value: 'weekdays', label: 'Weekdays (Mon–Fri)' },
+  { value: 'weekly', label: 'Weekly' },
+  { value: 'biweekly', label: 'Bi-Weekly' },
+  { value: 'monthly', label: 'Monthly' },
+];
 
 export function daysUntilDeadline(dateStr: string, now: Date = new Date()): number {
   const target = new Date(`${dateStr}T23:59:59`);
@@ -296,4 +311,125 @@ export function toggleDefaultAiProvider(
       permissionGranted: nextDefault ? true : p.permissionGranted,
     };
   });
+}
+
+export function updateProjectInState(
+  state: SupervisorState,
+  projectId: string,
+  patch: Partial<Pick<AnchorProject, 'name' | 'deadline' | 'frequency' | 'dailyTimeLimitMinutes' | 'targetLimit'>>
+): SupervisorState {
+  return {
+    ...state,
+    projects: state.projects.map((p) => (p.id === projectId ? { ...p, ...patch } : p)),
+  };
+}
+
+export function updateMilestoneInState(
+  state: SupervisorState,
+  projectId: string,
+  milestoneId: string,
+  patch: Partial<
+    Pick<
+      MilestoneItem,
+      'title' | 'dueDate' | 'scheduledTime' | 'frequency' | 'timeLimitMinutes' | 'priority'
+    >
+  >
+): SupervisorState {
+  return {
+    ...state,
+    projects: state.projects.map((p) => {
+      if (p.id !== projectId) return p;
+      return {
+        ...p,
+        milestones: p.milestones.map((m) =>
+          m.id === milestoneId ? { ...m, ...patch } : m
+        ),
+      };
+    }),
+  };
+}
+
+export function deleteMilestoneInState(
+  state: SupervisorState,
+  projectId: string,
+  milestoneId: string
+): SupervisorState {
+  return {
+    ...state,
+    projects: state.projects.map((p) => {
+      if (p.id !== projectId) return p;
+      const milestones = p.milestones.filter((m) => m.id !== milestoneId);
+      const doneCount = milestones.filter((m) => m.done).length;
+      const progressPct = milestones.length
+        ? Math.round((doneCount / milestones.length) * 100)
+        : 0;
+      return { ...p, milestones, progressPct };
+    }),
+  };
+}
+
+export function updateQuotaInState(
+  state: SupervisorState,
+  quotaId: string,
+  patch: Partial<
+    Pick<WeeklyQuota, 'label' | 'targetPerWeek' | 'maxCap' | 'frequency' | 'scheduledTime' | 'unit'>
+  >
+): SupervisorState {
+  return {
+    ...state,
+    weeklyQuotas: state.weeklyQuotas.map((q) =>
+      q.id === quotaId ? { ...q, ...patch } : q
+    ),
+  };
+}
+
+export function updateHabitInState(
+  state: SupervisorState,
+  habitId: string,
+  patch: Partial<
+    Pick<
+      DailyHabit,
+      'label' | 'targetValue' | 'maxLimit' | 'unit' | 'frequency' | 'segments' | 'blockedTime' | 'durationMinutes'
+    >
+  >
+): SupervisorState {
+  return {
+    ...state,
+    habits: state.habits.map((h) => (h.id === habitId ? { ...h, ...patch } : h)),
+  };
+}
+
+export function updateTimeBlockInState(
+  state: SupervisorState,
+  blockId: string,
+  patch: Partial<
+    Pick<TimeBlock, 'start' | 'end' | 'title' | 'pillar' | 'frequency' | 'maxDurationMinutes' | 'locked'>
+  >
+): SupervisorState {
+  const updated = state.timeBlocks
+    .map((tb) => (tb.id === blockId ? { ...tb, ...patch } : tb))
+    .sort((a, b) => a.start.localeCompare(b.start));
+  return {
+    ...state,
+    timeBlocks: updated,
+  };
+}
+
+export function addTimeBlockInState(
+  state: SupervisorState,
+  block: Omit<TimeBlock, 'id'> & { id?: string }
+): SupervisorState {
+  const title = block.title.trim();
+  if (!title) return state;
+  const nextBlock: TimeBlock = {
+    ...block,
+    id: block.id ?? `tb-${Date.now()}`,
+    title,
+  };
+  return {
+    ...state,
+    timeBlocks: [...state.timeBlocks, nextBlock].sort((a, b) =>
+      a.start.localeCompare(b.start)
+    ),
+  };
 }

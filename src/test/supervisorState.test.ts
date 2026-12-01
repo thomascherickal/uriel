@@ -3,12 +3,15 @@ import {
   addGmailDigestItemInState,
   addMilestoneInState,
   addSaturdayReviewInState,
+  addTimeBlockInState,
   applySliceFromSnapshot,
   buildProgressReportJson,
   buildProgressReportMarkdown,
   computeCompositeScore,
   daysUntilDeadline,
+  deleteMilestoneInState,
   formatTimerDuration,
+  FREQUENCY_OPTIONS,
   getDefaultAiSummary,
   incrementQuotaInState,
   resetSliceToDefaults,
@@ -16,6 +19,11 @@ import {
   toggleGmailHandledInState,
   toggleMilestoneInState,
   toggleTimeBlockInState,
+  updateHabitInState,
+  updateMilestoneInState,
+  updateProjectInState,
+  updateQuotaInState,
+  updateTimeBlockInState,
 } from '../services/supervisorState';
 import {
   createDefaultAiProviders,
@@ -200,5 +208,98 @@ describe('supervisorState, presets, and mcpCatalog', () => {
     const manifest = JSON.parse(buildAntigravityMcpBridgeJson(tools));
     expect(manifest.antigravityCrudBridge).toBe(true);
     expect(manifest.activeServers.length).toBeGreaterThan(0);
+  });
+
+  it('edits timing, frequency, and limits across projects, milestones, quotas, habits, and time blocks', () => {
+    expect(FREQUENCY_OPTIONS.length).toBe(6);
+    const state = createThomasDefaultState();
+    const book = state.projects[0];
+
+    // Project timing/frequency/limits
+    const updatedProj = updateProjectInState(state, book.id, {
+      deadline: '2027-01-15',
+      frequency: 'daily',
+      dailyTimeLimitMinutes: 150,
+      targetLimit: 250,
+    });
+    expect(updatedProj.projects[0].deadline).toBe('2027-01-15');
+    expect(updatedProj.projects[0].dailyTimeLimitMinutes).toBe(150);
+
+    // Milestone timing/frequency/limits + delete (non-empty and empty branches)
+    const updatedMs = updateMilestoneInState(updatedProj, book.id, book.milestones[0].id, {
+      dueDate: '2026-12-10',
+      scheduledTime: '08:30',
+      frequency: 'weekdays',
+      timeLimitMinutes: 90,
+      priority: 'critical',
+    });
+    expect(updatedMs.projects[0].milestones[0].scheduledTime).toBe('08:30');
+    expect(updatedMs.projects[0].milestones[0].timeLimitMinutes).toBe(90);
+
+    const afterDelete = deleteMilestoneInState(updatedMs, book.id, book.milestones[0].id);
+    expect(afterDelete.projects[0].milestones).toHaveLength(book.milestones.length - 1);
+
+    // Deleting last milestone sets progressPct to 0
+    const singleMsState = {
+      ...state,
+      projects: [{ ...book, milestones: [book.milestones[0]] }],
+    };
+    expect(deleteMilestoneInState(singleMsState, book.id, book.milestones[0].id).projects[0].progressPct).toBe(0);
+
+    // Quota timing/frequency/limits
+    const qId = state.weeklyQuotas[0].id;
+    const updatedQuota = updateQuotaInState(state, qId, {
+      targetPerWeek: 3,
+      maxCap: 5,
+      frequency: 'biweekly',
+      scheduledTime: '14:00',
+    });
+    expect(updatedQuota.weeklyQuotas[0].targetPerWeek).toBe(3);
+    expect(updatedQuota.weeklyQuotas[0].maxCap).toBe(5);
+    expect(updatedQuota.weeklyQuotas[0].frequency).toBe('biweekly');
+
+    // Habit timing/frequency/limits
+    const hId = state.habits[0].id;
+    const updatedHabit = updateHabitInState(state, hId, {
+      targetValue: 750,
+      maxLimit: 1000,
+      frequency: 'daily',
+      blockedTime: '16:15',
+      durationMinutes: 60,
+    });
+    expect(updatedHabit.habits[0].targetValue).toBe(750);
+    expect(updatedHabit.habits[0].blockedTime).toBe('16:15');
+
+    // Time block update + chronological re-sort + add (blank & valid)
+    const tbId = state.timeBlocks[0].id;
+    const updatedTb = updateTimeBlockInState(state, tbId, {
+      start: '21:00',
+      end: '21:30',
+      frequency: 'weekdays',
+      maxDurationMinutes: 30,
+      locked: true,
+    });
+    expect(updatedTb.timeBlocks[updatedTb.timeBlocks.length - 1].id).toBe(tbId);
+
+    expect(
+      addTimeBlockInState(state, { start: '06:00', end: '06:30', title: '   ', pillar: 'Test' })
+    ).toBe(state);
+    const addedTb = addTimeBlockInState(state, {
+      start: '05:30',
+      end: '06:00',
+      title: 'Early Reading',
+      pillar: 'Mind',
+      frequency: 'daily',
+      maxDurationMinutes: 30,
+    });
+    expect(addedTb.timeBlocks[0].title).toBe('Early Reading');
+    const addedTbWithId = addTimeBlockInState(state, {
+      id: 'tb-custom',
+      start: '05:00',
+      end: '05:30',
+      title: 'Prep',
+      pillar: 'Mind',
+    });
+    expect(addedTbWithId.timeBlocks[0].id).toBe('tb-custom');
   });
 });

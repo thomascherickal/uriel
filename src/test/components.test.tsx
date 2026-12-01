@@ -9,6 +9,7 @@ import { AiHub } from '../components/AiHub';
 import { McpHub } from '../components/McpHub';
 import { SchedulerView } from '../components/SchedulerView';
 import { DailyCheckInModal } from '../components/DailyCheckInModal';
+import { CommandRail } from '../components/CommandRail';
 
 describe('UI Components Integration', () => {
   it('renders VaultReloadModal with store/vault.dsv permission button', async () => {
@@ -107,5 +108,24 @@ describe('UI Components Integration', () => {
     );
     await user.click(screen.getByRole('button', { name: /Save Today's Goal Progress/i }));
     expect(onComplete).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens inline timing/frequency/limit editors in CommandRail', async () => {
+    const user = userEvent.setup();
+    const state = createThomasDefaultState();
+    const onUpdateTimeBlock = vi.fn();
+    const onUpdateMilestone = vi.fn();
+    render(
+      <CommandRail
+        state={state}
+        onToggleTimeBlock={vi.fn()}
+        onToggleMilestone={vi.fn()}
+        onUpdateTimeBlock={onUpdateTimeBlock}
+        onUpdateMilestone={onUpdateMilestone}
+      />
+    );
+    const editButtons = screen.getAllByRole('button', { name: /Edit time block/i });
+    await user.click(editButtons[0]);
+    expect(screen.getByText(/Edit Time Block/i)).toBeInTheDocument();
   });
 });
