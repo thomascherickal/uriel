@@ -9,8 +9,9 @@
   "description": "Personal & Universal Digital Supervisor PWA — Encrypted disk vault, 6-phase setup wizard, 32 Antigravity MCP tools CRUD hub, Claude/Gemini AI supervisor, and Saturday review reports.",
   "scripts": {
     "dev": "vite",
-    "lint": "oxlint --deny-warnings src vite.config.ts vitest.config.ts vite-vault-plugin.ts",
-    "build": "oxlint --deny-warnings src vite.config.ts vitest.config.ts vite-vault-plugin.ts && tsc && vite build",
+    "check:lines": "node scripts/check-line-limits.mjs",
+    "lint": "node scripts/check-line-limits.mjs && oxlint --deny-warnings src vite.config.ts vitest.config.ts vite-vault-plugin.ts vite-vault-handlers.ts",
+    "build": "npm run lint && tsc && vite build",
     "preview": "vite preview --port 4173 --host",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage"

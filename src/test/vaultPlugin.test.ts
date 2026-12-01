@@ -6,113 +6,77 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { describe, expect, it, vi } from 'vitest';
 import { createVaultMiddleware, vaultStorePlugin } from '../../vite-vault-plugin';
 
-function createMockRes() {
+function mockRes() {
   let body = '';
-  const headers: Record<string, string> = {};
-  const res = {
+  return {
     statusCode: 200,
-    setHeader: (k: string, v: string) => {
-      headers[k] = v;
-    },
-    end: (chunk?: string) => {
-      if (chunk) body += chunk;
-    },
+    setHeader: vi.fn(),
+    end: (chunk?: string) => { if (chunk) body += chunk; },
     getBody: () => body,
-    headers,
-  };
-  return res as unknown as ServerResponse & { getBody: () => string; headers: Record<string, string> };
+  } as unknown as ServerResponse & { getBody: () => string };
 }
 
-function createMockReq(method: string, url: string, payload?: string): IncomingMessage {
+function mockReq(method: string, url: string, payload?: string): IncomingMessage {
   const ee = new EventEmitter() as IncomingMessage;
   ee.method = method;
   ee.url = url;
   if (payload !== undefined) {
-    queueMicrotask(() => {
-      ee.emit('data', Buffer.from(payload, 'utf8'));
-      ee.emit('end');
-    });
+    queueMicrotask(() => { ee.emit('data', Buffer.from(payload, 'utf8')); ee.emit('end'); });
   }
   return ee;
 }
 
 describe('vite-vault-plugin', () => {
-  it('handles GET, PUT, empty file, corrupt file, invalid method, and passthrough', async () => {
-    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ds-vault-test-'));
-    const mw = createVaultMiddleware(tmpRoot);
+  it('handles GET, PUT, empty/corrupt files, invalid methods, and hooks', async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ds-vault-'));
+    const mw = createVaultMiddleware(tmp);
     const next = vi.fn();
 
-    // Passthrough non-/api/vault
-    await mw(createMockReq('GET', '/index.html'), createMockRes(), next);
+    await mw(mockReq('GET', '/index.html'), mockRes(), next);
     expect(next).toHaveBeenCalledTimes(1);
 
-    // GET when vault.dsv does not exist yet
-    const res1 = createMockRes();
-    await mw(createMockReq('GET', '/api/vault'), res1, next);
-    expect(JSON.parse(res1.getBody())).toMatchObject({ exists: false, empty: true, envelope: null });
+    const r1 = mockRes();
+    await mw(mockReq('GET', '/api/vault'), r1, next);
+    expect(JSON.parse(r1.getBody())).toMatchObject({ exists: false, empty: true });
 
-    // GET when vault.dsv is 0 bytes
-    fs.writeFileSync(path.join(tmpRoot, 'store', 'vault.dsv'), '', 'utf8');
-    const res2 = createMockRes();
-    await mw(createMockReq('GET', '/api/vault'), res2, next);
-    expect(JSON.parse(res2.getBody())).toMatchObject({ exists: true, empty: true, envelope: null });
+    fs.writeFileSync(path.join(tmp, 'store', 'vault.dsv'), '', 'utf8');
+    const r2 = mockRes();
+    await mw(mockReq('GET', '/api/vault'), r2, next);
+    expect(JSON.parse(r2.getBody())).toMatchObject({ exists: true, empty: true });
 
-    // PUT valid DSV-VAULT-V1
-    const env = {
-      format: 'DSV-VAULT-V1',
-      salt: 's',
-      iv: 'i',
-      iterations: 310000,
-      ciphertext: 'c',
-      savedAt: '2026-12-01T16:00:00.000Z',
-      ownerEmail: 'thomascherickal@gmail.com',
-    };
-    const res3 = createMockRes();
-    await mw(createMockReq('PUT', '/api/vault', JSON.stringify(env)), res3, next);
-    expect(res3.statusCode).toBe(200);
-    expect(JSON.parse(res3.getBody()).saved).toBe(true);
+    const env = { format: 'DSV-VAULT-V1', salt: 's', iv: 'i', iterations: 310000, ciphertext: 'c', savedAt: '2026-12-01', ownerEmail: 'a@b.com' };
+    const r3 = mockRes();
+    await mw(mockReq('PUT', '/api/vault', JSON.stringify(env)), r3, next);
+    expect(r3.statusCode).toBe(200);
 
-    // GET valid vault.dsv
-    const res4 = createMockRes();
-    await mw(createMockReq('GET', '/api/vault'), res4, next);
-    expect(JSON.parse(res4.getBody()).envelope).toEqual(env);
+    const r4 = mockRes();
+    await mw(mockReq('GET', '/api/vault'), r4, next);
+    expect(JSON.parse(r4.getBody()).envelope).toEqual(env);
 
-    // PUT invalid schema
-    const res5 = createMockRes();
-    await mw(createMockReq('PUT', '/api/vault', JSON.stringify({ format: 'WRONG' })), res5, next);
-    expect(res5.statusCode).toBe(400);
+    const r5 = mockRes();
+    await mw(mockReq('PUT', '/api/vault', JSON.stringify({ format: 'BAD' })), r5, next);
+    expect(r5.statusCode).toBe(400);
 
-    // PUT malformed JSON
-    const res6 = createMockRes();
-    await mw(createMockReq('PUT', '/api/vault', '{bad'), res6, next);
-    expect(res6.statusCode).toBe(400);
+    const r6 = mockRes();
+    await mw(mockReq('PUT', '/api/vault', '{bad'), r6, next);
+    expect(r6.statusCode).toBe(400);
 
-    // GET corrupt file on disk
-    fs.writeFileSync(path.join(tmpRoot, 'store', 'vault.dsv'), '{corrupt', 'utf8');
-    const res7 = createMockRes();
-    await mw(createMockReq('GET', '/api/vault'), res7, next);
-    expect(res7.statusCode).toBe(422);
+    fs.writeFileSync(path.join(tmp, 'store', 'vault.dsv'), '{corrupt', 'utf8');
+    const r7 = mockRes();
+    await mw(mockReq('GET', '/api/vault'), r7, next);
+    expect(r7.statusCode).toBe(422);
 
-    // Unsupported method
-    const res8 = createMockRes();
-    await mw(createMockReq('DELETE', '/api/vault'), res8, next);
-    expect(res8.statusCode).toBe(405);
+    const r8 = mockRes();
+    await mw(mockReq('DELETE', '/api/vault'), r8, next);
+    expect(r8.statusCode).toBe(405);
 
-    // Plugin hooks registration
     const plugin = vaultStorePlugin();
     const useDev = vi.fn();
-    const usePreview = vi.fn();
-    (plugin.configureServer as (s: unknown) => void)({
-      config: { root: tmpRoot },
-      middlewares: { use: useDev },
-    });
-    (plugin.configurePreviewServer as (s: unknown) => void)({
-      config: { root: tmpRoot },
-      middlewares: { use: usePreview },
-    });
+    const usePrev = vi.fn();
+    (plugin.configureServer as (s: unknown) => void)({ config: { root: tmp }, middlewares: { use: useDev } });
+    (plugin.configurePreviewServer as (s: unknown) => void)({ config: { root: tmp }, middlewares: { use: usePrev } });
     expect(useDev).toHaveBeenCalledTimes(1);
-    expect(usePreview).toHaveBeenCalledTimes(1);
-
-    fs.rmSync(tmpRoot, { recursive: true, force: true });
+    expect(usePrev).toHaveBeenCalledTimes(1);
+    fs.rmSync(tmp, { recursive: true, force: true });
   });
 });

@@ -1,0 +1,91 @@
+import type {
+  AnchorProject,
+  DailyHabit,
+  FocusSession,
+  MilestoneItem,
+  SaturdayReview,
+  SupervisorState,
+  WeeklyQuota,
+} from '../types';
+
+function unionById<T extends { id: string }>(
+  local: T[],
+  remote: T[],
+  mergeItem: (a: T, b: T) => T
+): T[] {
+  const map = new Map<string, T>();
+  for (const item of local) map.set(item.id, item);
+  for (const item of remote) {
+    const existing = map.get(item.id);
+    map.set(item.id, existing ? mergeItem(existing, item) : item);
+  }
+  return Array.from(map.values());
+}
+
+function mergeMilestones(a: MilestoneItem[], b: MilestoneItem[]): MilestoneItem[] {
+  return unionById(a, b, (x, y) => ({
+    ...x,
+    ...y,
+    done: x.done || y.done,
+  }));
+}
+
+function mergeProjects(local: AnchorProject[], remote: AnchorProject[]): AnchorProject[] {
+  return unionById(local, remote, (a, b) => {
+    const milestones = mergeMilestones(a.milestones, b.milestones);
+    const doneCount = milestones.filter((m) => m.done).length;
+    const computedPct = milestones.length
+      ? Math.round((doneCount / milestones.length) * 100)
+      : Math.max(a.progressPct, b.progressPct);
+    return {
+      ...a,
+      ...b,
+      milestones,
+      progressPct: Math.max(a.progressPct, b.progressPct, computedPct),
+    };
+  });
+}
+
+function mergeHabits(local: DailyHabit[], remote: DailyHabit[]): DailyHabit[] {
+  return unionById(local, remote, (a, b) => ({
+    ...a,
+    ...b,
+    currentValue: Math.max(a.currentValue, b.currentValue),
+  }));
+}
+
+function mergeQuotas(local: WeeklyQuota[], remote: WeeklyQuota[]): WeeklyQuota[] {
+  return unionById(local, remote, (a, b) => ({
+    ...a,
+    ...b,
+    completedThisWeek: Math.max(a.completedThisWeek, b.completedThisWeek),
+  }));
+}
+
+export function mergeVaultStates(
+  local: SupervisorState,
+  remote: SupervisorState
+): SupervisorState {
+  const newest = remote.updatedAt > local.updatedAt ? remote : local;
+  const saturdayReviews = unionById<SaturdayReview>(
+    local.saturdayReviews,
+    remote.saturdayReviews,
+    (a, b) => (b.createdAt > a.createdAt ? b : a)
+  ).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+  const focusSessions = unionById<FocusSession>(
+    local.focusSessions ?? [],
+    remote.focusSessions ?? [],
+    (a, b) => (b.completedAt > a.completedAt ? b : a)
+  ).sort((a, b) => b.completedAt.localeCompare(a.completedAt));
+
+  return {
+    ...newest,
+    updatedAt: new Date().toISOString(),
+    projects: mergeProjects(local.projects, remote.projects),
+    habits: mergeHabits(local.habits, remote.habits),
+    weeklyQuotas: mergeQuotas(local.weeklyQuotas, remote.weeklyQuotas),
+    saturdayReviews,
+    focusSessions,
+  };
+}

@@ -1,0 +1,57 @@
+.command-rail {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rail-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.dial-strip { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.dial-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+}
+
+.dial-chip.urgent { border-color: var(--accent-crimson); background: var(--accent-crimson-soft); }
+.dial-chip.brass { border-color: var(--border-strong); background: var(--accent-brass-soft); }
+.dial-value { font-size: 1.1rem; font-weight: 700; line-height: 1; }
+.dial-label { font-size: 0.7rem; color: var(--ink-secondary); }
+.timeline-track { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+
+.timeline-slot {
+  min-width: 175px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 140ms ease;
+}
+
+.timeline-slot.locked { border-color: var(--accent-brass); background: var(--accent-brass-soft); }
+.timeline-slot.done { opacity: 0.65; border-color: var(--accent-emerald); }
+
+.persistence-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.persistence-actions { display: flex; flex-wrap: wrap; gap: 8px; }

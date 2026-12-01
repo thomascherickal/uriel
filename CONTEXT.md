@@ -1,0 +1,55 @@
+# Digital Supervisor
+
+Personal and universal goal-supervision domain that tracks hard deadlines, recurring commitments, daily execution blocks, encrypted vaults, and AI/MCP orchestration.
+
+## Language
+
+### Planning & Execution
+
+**Anchor Project**:
+A bounded body of work governed by a hard deadline and decomposed into ordered Milestones.
+_Avoid_: Goal bucket, epic, initiative
+
+**Milestone**:
+A verifiable deliverable inside an Anchor Project with a due date, optional scheduled time, frequency, and time limit.
+_Avoid_: Subtask, todo, checkpoint
+
+**Weekly Quota**:
+A recurring numerical output commitment (such as apps or articles shipped) evaluated and reset across a weekly cadence.
+_Avoid_: Target, KPI, counter
+
+**Daily Habit**:
+A non-negotiable daily practice or conditioning target with an optional locked clock time and cap.
+_Avoid_: Routine, chore, streak item
+
+**Time Block**:
+A planned clock-time reservation on the daily Command Rail, optionally locked against rescheduling.
+_Avoid_: Calendar slot, focus session, appointment
+
+**Focus Session**:
+An executed, timed deep-work sprint linked to an Anchor Project, Milestone, or Daily Habit that automatically credits elapsed effort upon completion and records distractions.
+_Avoid_: Pomodoro, timer run, time block
+
+**Slippage**:
+The risk state (`on-track`, `amber`, `red`) of an Anchor Project determined by overdue Milestones or a required pace exceeding remaining calendar runway.
+_Avoid_: Delay, lateness, lag
+
+**Command Action**:
+A deterministic, previewable user intent parsed from the Command Palette (`Cmd+K` / `Ctrl+K`) that mutates goals, habits, or navigation without requiring network access.
+_Avoid_: Slash command, shortcut, macro
+
+### Persistence & Sync
+
+**Vault**:
+An AES-256-GCM encrypted `DSV-VAULT-V1` snapshot of a user's complete supervisor state, persisted to `store/vault.dsv`, browser IndexedDB, or a disk `.dsv` file.
+_Avoid_: Backup, dump, database
+
+**Sync Target**:
+A remote zero-knowledge storage endpoint (such as a private GitHub Gist) that stores only the encrypted Vault ciphertext, never plaintext data or encryption keys.
+_Avoid_: Cloud database, remote server
+
+**Vault Merge**:
+A conflict-free combination of two decrypted Vaults that unions records by identifier and preserves monotonic progress (completed Milestones, higher daily habit counts, and all Focus Sessions and Saturday Reviews).
+_Avoid_: Overwrite, sync conflict, diff
+
+

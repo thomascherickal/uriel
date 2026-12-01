@@ -1,0 +1,81 @@
+import type { McpToolSeed } from './types';
+
+export const WORKSPACE_MCP_SEEDS: McpToolSeed[] = [
+  {
+    id: 'gmail',
+    name: 'Gmail',
+    category: 'Workspace & Docs',
+    description: 'Read important inbox threads, triage daily digests, create drafts, and manage labels.',
+    mcpServerId: 'antigravity/gmail',
+    connected: true,
+    sampleRecords: [
+      { title: 'Amazon.in — Kindle eBook Store Update', status: 'Urgent / Book', payload: 'Review KDP/Kindle store terms before Dec 31 launch.' },
+      { title: 'GitHub — OSV-Scanner Workflow Alert', status: 'High / Engineering', payload: 'Inspect security workflow run on active repo.' },
+      { title: 'HackerNoon — Story Getting Reactions', status: 'Publishing', payload: 'Engage with comments & cross-post for weekly article traction.' },
+    ],
+  },
+  {
+    id: 'notion',
+    name: 'Notion',
+    category: 'Workspace & Docs',
+    description: 'Databases, book chapter trackers, content calendars, and personal wiki CRUD.',
+    mcpServerId: 'mcp/notion',
+    connected: true,
+    sampleRecords: [
+      { title: 'Book Manuscript — 100 Pages Drafted', status: 'Editing Pending', payload: '30-day sprint: structural edit -> copyedit -> KDP proof -> ARC team.' },
+      { title: 'Weekly Publishing Queue (2 Apps + 2 Articles)', status: 'Active', payload: 'Track ideation, shipping, and distribution links.' },
+    ],
+  },
+  {
+    id: 'gdrive',
+    name: 'Google Drive',
+    category: 'Workspace & Docs',
+    description: 'Search, upload, organize, and sync manuscript backups and project assets.',
+    mcpServerId: 'antigravity/gdrive',
+    connected: true,
+    sampleRecords: [{ title: 'Book_Manuscript_100p_v1.docx', status: 'Synced', payload: 'Backup folder /Publishing/2026-Book' }],
+  },
+  {
+    id: 'gdocs',
+    name: 'Google Docs',
+    category: 'Workspace & Docs',
+    description: 'Draft chapters, edit articles, and apply structured editorial comments.',
+    mcpServerId: 'antigravity/gdocs',
+  },
+  {
+    id: 'gsheets',
+    name: 'Google Sheets',
+    category: 'Workspace & Docs',
+    description: 'Track word counts, ARC reviewers, weekly habit adherence, and US remote applications.',
+    mcpServerId: 'antigravity/gsheets',
+    connected: true,
+    sampleRecords: [{ title: 'US Remote Rust Companies Tracker', status: 'Active', payload: 'Cloudflare, AWS, Datadog, Fastly, Helius, Parity.' }],
+  },
+  {
+    id: 'gslides',
+    name: 'Google Slides',
+    category: 'Workspace & Docs',
+    description: 'Generate launch decks, architecture walkthroughs, and portfolio presentations.',
+    mcpServerId: 'antigravity/gslides',
+    connected: true,
+  },
+  {
+    id: 'gcalendar',
+    name: 'Google Calendar',
+    category: 'Workspace & Docs',
+    description: 'Protect the 4:00 PM muscle-building block, 2h violin block, and deep-work sprints.',
+    mcpServerId: 'antigravity/gcalendar',
+    connected: true,
+    sampleRecords: [
+      { title: '4:00 PM — Muscle-Building Exercise App (LOCKED)', status: 'Daily Block', payload: 'Non-negotiable daily calendar block at 16:00.' },
+      { title: 'Violin Focused Practice (2 Hours)', status: 'Daily Block', payload: 'Scales, intonation, repertoire deep focus.' },
+    ],
+  },
+  {
+    id: 'obsidian',
+    name: 'Obsidian Vault',
+    category: 'Workspace & Docs',
+    description: 'Local-first Markdown knowledge graph, Rust study notes, and book research.',
+    mcpServerId: 'mcp/obsidian',
+  },
+];

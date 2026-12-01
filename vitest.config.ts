@@ -15,6 +15,7 @@ export default defineConfig({
         'src/services/**/*.ts',
         'src/data/**/*.ts',
         'vite-vault-plugin.ts',
+        'vite-vault-handlers.ts',
       ],
       thresholds: {
         lines: 100,
