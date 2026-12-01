@@ -1,0 +1,38 @@
+# Digital Supervisor PWA
+
+An encrypted, installable, pure client-side Progressive Web App (PWA) that organizes hard deadlines, daily non-negotiables, 32 Antigravity MCP tools, multi-AI supervision (**Claude** default + ChatGPT, Gemini, Grok, Perplexity, Mistral, Ollama), and Saturday goal-setting & progress reports.
+
+## Key Capabilities
+
+- **Zero-Knowledge Security & Paid Login Gate**:
+  - Passwords are never stored in plaintext — verified locally via **PBKDF2-SHA256 (310,000 iterations)** with per-account random 16-byte salts.
+  - **PayPal Checkout & License Key Activation** (`DS-PRO-XXXX-XXXX` / `DS-ENT-XXXX-XXXX`) for worldwide onboarding alongside a pre-unlocked owner account.
+- **Encrypted Disk Persistence & Reload-With-Permission**:
+  - Full state encrypted via **Web Crypto AES-256-GCM** (random 12-byte IV + 16-byte salt).
+  - Explicit **Vault Reload Permission** modal on every load before decrypting IndexedDB or `.dsv` disk vault files.
+  - Every screen includes a dedicated **Save Screen / Load Screen / Reset / Save .dsv to Disk / Load .dsv** persistence bar.
+- **6-Phase Universal Setup Wizard + Role Presets**:
+  - Combines structured 6-phase onboarding with role preset templates (*Polymath Creator, Book Author, Indie Hacker, Systems & AI Engineer, Musician, Executive, Custom*).
+- **32 Antigravity MCP Tools CRUD Hub**:
+  - Covers Gmail, Notion, Google Drive/Docs/Sheets/Slides/Calendar, Obsidian, GitHub, Linear, Jira, Confluence, Vercel, Cloudflare, Sentry, Playwright, Supabase, Firebase, PostgreSQL, Datadog, Brave Search, Slack, Discord, Social Queue, Canva, Figma, YouTube, PayPal, Stripe, Todoist, Asana, and Airtable.
+  - Per-tool permission consent, granular CRUD toggles, encrypted API key storage, local encrypted CRUD explorer, and downloadable `antigravity-mcp-bridge.json`.
+- **AI Supervisor Hub (Claude Default)**:
+  - Explicit per-provider consent, encrypted key storage, live browser-direct API calls (Claude, Gemini, OpenAI, Grok, Perplexity, Mistral, Ollama), plus an offline deterministic supervisor engine.
+- **Saturday Goal-Setting & Progress Reports**:
+  - Weekly pillar adherence scoring, Saturday commitments ledger, and export to **Markdown (`.md`)**, **JSON (`.json`)**, and **Print / PDF**.
+- **Installable Offline PWA**:
+  - Includes `manifest.webmanifest`, service worker (`sw.js`), and responsive mobile/tablet/desktop Swiss Horology UI with Light & Dark mode switcher.
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Production Build
+
+```bash
+npm run build
+npm run preview
+```

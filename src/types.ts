@@ -1,0 +1,216 @@
+export type ThemeMode = 'dark' | 'light';
+
+export type ScreenKey =
+  | 'command'
+  | 'goals'
+  | 'habits'
+  | 'inbox'
+  | 'mcp'
+  | 'ai'
+  | 'saturday'
+  | 'wizard'
+  | 'settings';
+
+export type PresetId =
+  | 'thomas-polymath'
+  | 'author'
+  | 'indie-hacker'
+  | 'software-engineer'
+  | 'musician'
+  | 'executive'
+  | 'custom';
+
+export interface AuthRecord {
+  email: string;
+  displayName: string;
+  tier: 'owner' | 'pro' | 'enterprise';
+  licenseKey: string;
+  salt: string;
+  hash: string;
+  iterations: number;
+  createdAt: string;
+}
+
+export interface UserProfile {
+  name: string;
+  email: string;
+  roleTitle: string;
+  presetId: PresetId;
+  timezone: string;
+  workStart: string; // HH:MM
+  workEnd: string;   // HH:MM
+  coachingPersona: 'commander' | 'conductor' | 'strategist' | 'calm-coach';
+  briefSummary: string;
+  setupCompleted: boolean;
+  customWidgets: {
+    showCommandRail: boolean;
+    showGmailDigest: boolean;
+    showViolinTimer: boolean;
+    showSkipCounter: boolean;
+    showRustTrack: boolean;
+    showWeeklyQuotas: boolean;
+  };
+}
+
+export interface MilestoneItem {
+  id: string;
+  title: string;
+  dueDate: string;
+  done: boolean;
+  priority: 'critical' | 'high' | 'medium';
+  sourceNote?: string;
+}
+
+export interface AnchorProject {
+  id: string;
+  name: string;
+  category: 'book' | 'engineering' | 'career' | 'publishing' | 'creative' | 'custom';
+  deadline: string; // YYYY-MM-DD
+  progressPct: number;
+  currentMetricLabel: string;
+  statusNote: string;
+  milestones: MilestoneItem[];
+}
+
+export interface WeeklyQuota {
+  id: string;
+  label: string;
+  targetPerWeek: number;
+  completedThisWeek: number;
+  unit: string;
+  items: { id: string; title: string; status: 'planned' | 'in-progress' | 'shipped' }[];
+}
+
+export interface DailyHabit {
+  id: string;
+  label: string;
+  category: 'fitness' | 'craft' | 'mind' | 'comms' | 'custom';
+  targetValue: number;
+  currentValue: number;
+  unit: string;
+  segments?: number; // e.g., 4 sessions of 150 skips
+  blockedTime?: string; // e.g., "16:00"
+  durationMinutes?: number;
+  notes?: string;
+}
+
+export interface TimeBlock {
+  id: string;
+  start: string; // HH:MM
+  end: string;   // HH:MM
+  title: string;
+  pillar: string;
+  locked?: boolean;
+  done?: boolean;
+}
+
+export interface GmailDigestItem {
+  id: string;
+  from: string;
+  subject: string;
+  date: string;
+  priority: 'urgent' | 'high' | 'normal';
+  pillarTag: string;
+  actionRequired: string;
+  handled: boolean;
+}
+
+export interface McpRecord {
+  id: string;
+  title: string;
+  status: string;
+  updatedAt: string;
+  payload: string;
+}
+
+export interface McpConnector {
+  id: string;
+  name: string;
+  category:
+    | 'Workspace & Docs'
+    | 'Engineering & DevOps'
+    | 'Communication'
+    | 'Design & Media'
+    | 'Data & Cloud'
+    | 'Business & Ops';
+  description: string;
+  mcpServerId: string;
+  connected: boolean;
+  permissionGranted: boolean;
+  crudPermissions: {
+    create: boolean;
+    read: boolean;
+    update: boolean;
+    delete: boolean;
+  };
+  endpointUrl: string;
+  apiKey: string; // Encrypted inside vault
+  lastSyncedAt: string | null;
+  records: McpRecord[];
+}
+
+export type AiProviderId =
+  | 'claude'
+  | 'chatgpt'
+  | 'gemini'
+  | 'grok'
+  | 'perplexity'
+  | 'mistral'
+  | 'ollama';
+
+export interface AiProviderConfig {
+  id: AiProviderId;
+  name: string;
+  vendor: string;
+  defaultModel: string;
+  endpointUrl: string;
+  apiKey: string; // Encrypted inside vault
+  permissionGranted: boolean;
+  isDefault: boolean;
+  browserDirectSupported: boolean;
+  lastTestedAt: string | null;
+  customSystemDirective: string;
+}
+
+export interface SaturdayReview {
+  id: string;
+  weekOf: string; // YYYY-MM-DD
+  pillarScores: Record<string, number>; // 0-100
+  wins: string;
+  blockers: string;
+  nextWeekTargets: string;
+  createdAt: string;
+}
+
+export interface PayPalConfig {
+  paymentLink: string;
+  monthlyPriceUsd: number;
+  annualPriceUsd: number;
+  merchantLabel: string;
+}
+
+export interface SupervisorState {
+  version: number;
+  updatedAt: string;
+  theme: ThemeMode;
+  profile: UserProfile;
+  projects: AnchorProject[];
+  weeklyQuotas: WeeklyQuota[];
+  habits: DailyHabit[];
+  timeBlocks: TimeBlock[];
+  gmailDigest: GmailDigestItem[];
+  mcpConnectors: McpConnector[];
+  aiProviders: AiProviderConfig[];
+  saturdayReviews: SaturdayReview[];
+  paypalConfig: PayPalConfig;
+}
+
+export interface EncryptedVaultEnvelope {
+  format: 'DSV-VAULT-V1';
+  salt: string;
+  iv: string;
+  iterations: number;
+  ciphertext: string;
+  savedAt: string;
+  ownerEmail: string;
+}

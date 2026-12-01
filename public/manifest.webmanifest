@@ -1,0 +1,20 @@
+{
+  "name": "Digital Supervisor",
+  "short_name": "Supervisor",
+  "description": "Encrypted personal & universal Digital Supervisor PWA with 6-phase onboarding, 32 MCP tool connectors, Claude/AI supervision, and Saturday review reports.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0F17",
+  "theme_color": "#0B0F17",
+  "categories": ["productivity", "utilities", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
