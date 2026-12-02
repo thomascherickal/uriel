@@ -1,12 +1,12 @@
 {
-  "name": "zariel-my-digital-manager",
+  "name": "uriel-my-digital-manager",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "engines": {
     "node": ">=20.19.0"
   },
-  "description": "Zariel — My Digital Manager PWA: encrypted vault, 2-level Project Explorer, 108 MCP connectors, 13 AI providers, manual scheduling, and Sleep Timer.",
+  "description": "Uriel — My Digital Manager PWA: encrypted vault, 2-level Project Explorer, 108 MCP connectors, 13 AI providers, manual scheduling, and Sleep Timer.",
   "scripts": {
     "dev": "vite",
     "check:lines": "node scripts/check-line-limits.mjs",

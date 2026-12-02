@@ -15,7 +15,7 @@ export async function saveVaultToDisk(
   if (typeof win.showSaveFilePicker === 'function') {
     const handle = await win.showSaveFilePicker({
       suggestedName,
-      types: [{ description: 'Digital Supervisor Encrypted Vault (.dsv)', accept: { 'application/json': ['.dsv'] } }],
+      types: [{ description: 'Uriel Encrypted Vault (.dsv)', accept: { 'application/json': ['.dsv'] } }],
     });
     const writable = await handle.createWritable();
     await writable.write(serialized);
@@ -41,7 +41,7 @@ export async function loadVaultFromDisk(): Promise<EncryptedVaultEnvelope> {
   if (typeof win.showOpenFilePicker === 'function') {
     const [handle] = await win.showOpenFilePicker({
       multiple: false,
-      types: [{ description: 'Digital Supervisor Encrypted Vault (.dsv)', accept: { 'application/json': ['.dsv', '.json'] } }],
+      types: [{ description: 'Uriel Encrypted Vault (.dsv)', accept: { 'application/json': ['.dsv', '.json'] } }],
     });
     const file = await handle.getFile();
     return parseVaultEnvelope(await file.text());

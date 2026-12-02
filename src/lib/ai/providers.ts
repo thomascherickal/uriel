@@ -62,9 +62,11 @@ export async function callOllamaProvider(provider: AiProviderConfig, prompt: str
 }
 
 export async function callOpenAiCompatibleProvider(provider: AiProviderConfig, prompt: string): Promise<SupervisorBriefingResult> {
+  const headers: Record<string, string> = { 'content-type': 'application/json' };
+  if (provider.apiKey.trim()) headers.authorization = `Bearer ${provider.apiKey.trim()}`;
   const res = await fetch(provider.endpointUrl, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${provider.apiKey.trim()}` },
+    headers,
     body: JSON.stringify({ model: provider.defaultModel, messages: [{ role: 'system', content: provider.customSystemDirective }, { role: 'user', content: prompt }] }),
   });
   if (!res.ok) throw new Error(`${provider.name} API returned HTTP ${res.status}`);

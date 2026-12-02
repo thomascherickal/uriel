@@ -59,7 +59,7 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({ state, onApplyWizard, 
   return (
     <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div className="card-header" style={{ marginBottom: 0 }}>
-        <div><div className="eyebrow">Universal Onboarding</div><h2 style={{ fontSize: '1.3rem' }}>6-Phase Personal Digital Supervisor Setup</h2></div>
+        <div><div className="eyebrow">Universal Onboarding</div><h2 style={{ fontSize: '1.3rem' }}>6-Phase Personal Uriel Setup</h2></div>
         <span className="pill pill-brass font-mono">Phase {step + 1} / {PHASES.length}</span>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 6 }}>
@@ -85,7 +85,7 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({ state, onApplyWizard, 
         <button type="button" className="btn" disabled={step === 0} onClick={() => setStep((s) => Math.max(0, s - 1))}><ArrowLeft size={15} /> Previous</button>
         {step < PHASES.length - 1
           ? <button type="button" className="btn btn-primary" onClick={() => setStep((s) => s + 1)}>Next Phase <ArrowRight size={15} /></button>
-          : <button type="button" className="btn btn-primary" onClick={handleComplete}><Sparkles size={15} /> Generate My Digital Supervisor</button>}
+          : <button type="button" className="btn btn-primary" onClick={handleComplete}><Sparkles size={15} /> Generate My Uriel</button>}
       </div>
     </div>
   );

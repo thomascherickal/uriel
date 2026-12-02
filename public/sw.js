@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zariel-my-digital-manager-v1';
+const CACHE_NAME = 'uriel-my-digital-manager-v1';
 const CORE_ASSETS = [
   '/',
   '/index.html',

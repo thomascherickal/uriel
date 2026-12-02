@@ -23,10 +23,10 @@ export function useRhythmTimers({
     const tick = () => {
       const now = new Date();
       if (shouldTriggerDailyCheckIn(schedule, now)) {
-        if (schedule.desktopNotifications) fireBrowserNotification('Digital Supervisor', `10:00 AM Daily Check-In (${schedule.timeOfDay})`);
+        if (schedule.desktopNotifications) fireBrowserNotification('Uriel', `10:00 AM Daily Check-In (${schedule.timeOfDay})`);
         onTriggerCheckIn('checkin');
       } else if (shouldTriggerDailyReview(schedule, now)) {
-        if (schedule.desktopNotifications) fireBrowserNotification('Digital Supervisor', `4:00 PM Daily Review (${schedule.reviewTimeOfDay ?? '16:00'})`);
+        if (schedule.desktopNotifications) fireBrowserNotification('Uriel', `4:00 PM Daily Review (${schedule.reviewTimeOfDay ?? '16:00'})`);
         onTriggerCheckIn('review');
       }
       setInSleepWindow(isWithinSleepWindow(sleepTimer, now));

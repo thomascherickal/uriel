@@ -45,7 +45,7 @@ export function buildAntigravityMcpBridgeJson(connectors: McpConnector[]): strin
   return JSON.stringify(
     {
       generatedAt: new Date().toISOString(),
-      managedBy: 'Digital Supervisor PWA',
+      managedBy: 'Uriel PWA',
       antigravityCrudBridge: true,
       activeServers: active.map((c) => ({
         id: c.id,

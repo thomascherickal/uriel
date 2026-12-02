@@ -38,7 +38,7 @@ export const ProjectExplorer: React.FC<ProjectExplorerProps> = ({
       <div className="brand-plate">
         <div className="brand-dial"><BrandCompassIcon theme={state.theme} size={38} /></div>
         <div className="explorer-brand-text">
-          <div className="brand-title">Zariel · Digital Manager</div>
+          <div className="brand-title">Uriel · Digital Manager</div>
           <div className="brand-sub">{state.profile.name}</div>
         </div>
       </div>

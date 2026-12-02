@@ -1,4 +1,4 @@
-# Zariel — My Digital Manager (`zariel-my-digital-manager`)
+# Uriel — My Digital Manager (`uriel-my-digital-manager`)
 
 Personal and universal goal-supervision domain that tracks hard deadlines, recurring commitments, daily execution blocks, encrypted vaults, and AI/MCP orchestration.
 
@@ -38,6 +38,14 @@ _Avoid_: Delay, lateness, lag
 A deterministic, previewable user intent parsed from the Command Palette (`Cmd+K` / `Ctrl+K`) that mutates goals, habits, or navigation without requiring network access.
 _Avoid_: Slash command, shortcut, macro
 
+**AI Assistant**:
+An in-context, multi-turn Q&A drawer accessible from any view (and via Command Palette fallback) that injects the active view, selected entity, and live Vault state into prompts routed through configured cloud APIs, local AI servers, or the local CLI bridge.
+_Avoid_: Chatbot, copilot, context assistant
+
+**Voice Command**:
+A spoken user intent captured via the Web Speech API that routes through the deterministic Command Action parser (auto-executing safe navigation, confirming state mutations) and falls back to the AI Assistant for natural-language questions.
+_Avoid_: Voice macro, speech shortcut, voice assistant
+
 ### Persistence & Sync
 
 **Vault**:
@@ -51,5 +59,12 @@ _Avoid_: Cloud database, remote server
 **Vault Merge**:
 A conflict-free combination of two decrypted Vaults that unions records by identifier and preserves monotonic progress (completed Milestones, higher daily habit counts, and all Focus Sessions and Saturday Reviews).
 _Avoid_: Overwrite, sync conflict, diff
+
+### Licensing & Access
+
+**Trial Window**:
+A 30-day full-feature evaluation period starting on initial local account creation, after which access is denied at login until a PayPal license is activated.
+_Avoid_: Free tier, freemium, demo mode
+
 
 

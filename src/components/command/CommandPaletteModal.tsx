@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { Command, CornerDownLeft, X } from 'lucide-react';
+import { Bot, Command, CornerDownLeft, X } from 'lucide-react';
 import { parseCommandInput, type CommandAction } from '../../services/commandParser';
+import { VoiceDictationButton } from '../voice/VoiceDictationButton';
 
 interface CommandPaletteModalProps {
   onExecute: (action: CommandAction) => void;
+  onAskAi?: (question: string) => void;
   onClose: () => void;
 }
 
@@ -20,6 +22,7 @@ const EXAMPLES = [
 
 export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   onExecute,
+  onAskAi,
   onClose,
 }) => {
   const [query, setQuery] = useState('');
@@ -27,7 +30,10 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (parsed.type === 'unknown') return;
+    if (parsed.type === 'unknown') {
+      if (query.trim() && onAskAi) { onAskAi(query.trim()); onClose(); }
+      return;
+    }
     onExecute(parsed);
     onClose();
   };
@@ -45,13 +51,16 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           </button>
         </div>
 
-        <input
-          className="input font-mono"
-          autoFocus
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Type: +150 skips | violin 45m | ship app | focus 25m | go mcp..."
-        />
+        <div style={{ display: 'flex', gap: 6 }}>
+          <input
+            className="input font-mono"
+            autoFocus
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Type: +150 skips | violin 45m | ship app | focus 25m | go mcp..."
+          />
+          <VoiceDictationButton onTranscript={(t) => setQuery(t)} label="Dictate command" />
+        </div>
 
         <div
           style={{
@@ -66,9 +75,13 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           }}
         >
           <span style={{ fontSize: '0.84rem' }}>{parsed.preview}</span>
-          <button type="submit" className="btn btn-sm btn-primary" disabled={parsed.type === 'unknown'}>
-            <CornerDownLeft size={13} /> Run
-          </button>
+          {parsed.type === 'unknown' && query.trim() && onAskAi ? (
+            <button type="submit" className="btn btn-sm btn-primary"><Bot size={13} /> Ask AI</button>
+          ) : (
+            <button type="submit" className="btn btn-sm btn-primary" disabled={parsed.type === 'unknown'}>
+              <CornerDownLeft size={13} /> Run
+            </button>
+          )}
         </div>
 
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

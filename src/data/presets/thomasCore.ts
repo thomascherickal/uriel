@@ -59,7 +59,7 @@ export const THOMAS_WEEKLY_QUOTAS: WeeklyQuota[] = [
     completedThisWeek: 0,
     unit: 'apps',
     items: [
-      { id: 'app-1', title: 'Digital Supervisor PWA (Encrypted Vault + 32 MCP Tools)', status: 'in-progress' },
+      { id: 'app-1', title: 'Uriel PWA (Encrypted Vault + 32 MCP Tools)', status: 'in-progress' },
       { id: 'app-2', title: 'Sentinel-RAG Guardrail Inspector Micro-App', status: 'planned' },
     ],
   },

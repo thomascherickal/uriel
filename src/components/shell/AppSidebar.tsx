@@ -30,7 +30,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
     <aside className="sidebar no-print" aria-label="Primary navigation">
       <div className="brand-plate">
         <div className="brand-dial"><BrandCompassIcon theme={theme} size={38} /></div>
-        <div><div className="brand-title">Zariel · Digital Manager</div><div className="brand-sub">{profileName}</div></div>
+        <div><div className="brand-title">Uriel · Digital Manager</div><div className="brand-sub">{profileName}</div></div>
       </div>
       <nav className="nav-list">
         {NAV_GROUPS.map((group) => {

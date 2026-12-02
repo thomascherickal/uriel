@@ -29,7 +29,7 @@ export async function pushVaultToGist(
       'content-type': 'application/json',
     },
     body: JSON.stringify({
-      description: 'Digital Supervisor — Encrypted AES-256-GCM Vault (Zero-Knowledge)',
+      description: 'Uriel — Encrypted AES-256-GCM Vault (Zero-Knowledge)',
       public: false,
       files: {
         [GIST_FILENAME]: { content: JSON.stringify(envelope, null, 2) },

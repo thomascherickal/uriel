@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Lock } from 'lucide-react';
 import type { AuthRecord, PayPalConfig, ThemeMode } from '../types';
-import { DEFAULT_OWNER_AUTH, loadAuthAccounts, verifyPassword } from '../lib/crypto';
+import { DEFAULT_OWNER_AUTH, getTrialStatus, loadAuthAccounts, verifyPassword } from '../lib/crypto';
 import { PaywallHero } from './auth/PaywallHero';
 import { PaywallActivateForm } from './auth/PaywallActivateForm';
 
@@ -29,6 +29,10 @@ export const PaywallLogin: React.FC<PaywallLoginProps> = ({
       const account = loadAuthAccounts().find((a) => a.email.toLowerCase() === email.trim().toLowerCase());
       if (!account) { setError('No licensed account found for that email. Activate with PayPal first.'); return; }
       if (!(await verifyPassword(password, account))) { setError('Incorrect password.'); return; }
+      if (getTrialStatus(account).expired) {
+        setError('Your 30-day Trial Window has expired (Day 31). Access denied until PayPal license activation.');
+        return;
+      }
       onAuthenticated(account, password, false);
     } finally { setBusy(false); }
   };
@@ -55,8 +59,13 @@ export const PaywallLogin: React.FC<PaywallLoginProps> = ({
               </div>
               {error && <div role="alert" style={{ padding: 10, borderRadius: 9, background: 'var(--accent-crimson-soft)', color: 'var(--accent-crimson)', fontSize: '0.82rem' }}>{error}</div>}
               <button type="submit" className="btn btn-primary" disabled={busy} style={{ padding: '11px 16px' }}>
-                <Lock size={16} /> {busy ? 'Deriving Key (310k PBKDF2)...' : 'Unlock Digital Supervisor'}
+                <Lock size={16} /> {busy ? 'Deriving Key (310k PBKDF2)...' : 'Unlock Uriel'}
               </button>
+              {import.meta.env.MODE === 'development' && (
+                <button type="button" className="btn" onClick={() => onAuthenticated(DEFAULT_OWNER_AUTH, 'dev-creator-session', false)}>
+                  Creator Full Access (npm run dev)
+                </button>
+              )}
               <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
                 Owner: <code className="font-mono">{DEFAULT_OWNER_AUTH.email}</code>. Explicit vault reload permission is requested after login.
               </p>

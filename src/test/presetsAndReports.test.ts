@@ -43,7 +43,7 @@ describe('slices, reports, presets, and mcpCatalog', () => {
     expect(ROLE_PRESETS).toHaveLength(30);
     expect(mergeRolePresets([]).projects).toEqual([]);
     expect(mergeRolePresets(['custom']).projects).toEqual([]);
-    expect(mergeRolePresets(['nonexistent' as never]).roleTitle).toBe('Personal Digital Supervisor');
+    expect(mergeRolePresets(['nonexistent' as never]).roleTitle).toBe('Personal Uriel');
     expect(mergeRolePresets(['custom', 'cto']).roleTitle).toBe('Chief Technology Officer (CTO)');
     const merged = mergeRolePresets(['cto', 'caio', 'youtuber', 'cto']);
     expect(merged.projects.length).toBeGreaterThanOrEqual(3);

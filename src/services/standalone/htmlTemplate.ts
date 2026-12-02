@@ -38,7 +38,7 @@ export function buildStandaloneHtmlApp(
   config: StandaloneAppConfig
 ): string {
   const sanitizedSnapshot = {
-    appName: config.appName.trim() || 'Digital Supervisor',
+    appName: config.appName.trim() || 'Uriel',
     ownerName: state.profile.name,
     roleTitle: state.profile.roleTitle,
     theme: state.theme,

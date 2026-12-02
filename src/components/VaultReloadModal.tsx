@@ -11,12 +11,13 @@ interface VaultReloadModalProps {
   onApproveStoreVault: () => void;
   onApproveIndexedDb: () => void;
   onApproveDiskFile: () => void;
+  onApproveCreateVault?: () => void;
   onDeclineStartFresh: () => void;
 }
 
 export const VaultReloadModal: React.FC<VaultReloadModalProps> = ({
   ownerEmail, hasStoreVaultFile, hasIndexedDbSnapshot, savedAt, busy, error,
-  onApproveStoreVault, onApproveIndexedDb, onApproveDiskFile, onDeclineStartFresh,
+  onApproveStoreVault, onApproveIndexedDb, onApproveDiskFile, onApproveCreateVault, onDeclineStartFresh,
 }) => (
   <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vault-reload-title">
     <div className="modal-panel" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -45,6 +46,11 @@ export const VaultReloadModal: React.FC<VaultReloadModalProps> = ({
         </div>
       )}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+        {!hasStoreVaultFile && !hasIndexedDbSnapshot && onApproveCreateVault && (
+          <button type="button" className="btn btn-primary" disabled={busy} onClick={onApproveCreateVault} style={{ justifyContent: 'flex-start', padding: '10px 14px' }}>
+            <HardDrive size={16} /> Grant Permission: Create New Encrypted store/vault.dsv
+          </button>
+        )}
         {hasStoreVaultFile && (
           <button type="button" className="btn btn-primary" disabled={busy} onClick={onApproveStoreVault} style={{ justifyContent: 'flex-start', padding: '10px 14px' }}>
             <HardDrive size={16} /> Grant Permission: Decrypt &amp; Reload store/vault.dsv

@@ -15,7 +15,7 @@ export function createDefaultStandaloneConfig(
 ): StandaloneAppConfig {
   const firstName = state.profile.name.trim().split(/\s+/)[0] || 'My';
   return {
-    appName: `${firstName}'s Digital Supervisor`,
+    appName: `${firstName}'s Uriel`,
     shortName: 'Supervisor',
     themeColor: state.theme === 'dark' ? '#0B0F17' : '#D9DDE3',
     backgroundColor: state.theme === 'dark' ? '#0B0F17' : '#D9DDE3',
@@ -41,7 +41,7 @@ export function escapeHtml(input: string): string {
 export function buildStandaloneManifestJson(config: StandaloneAppConfig): string {
   return JSON.stringify(
     {
-      name: config.appName.trim() || 'Digital Supervisor',
+      name: config.appName.trim() || 'Uriel',
       short_name: config.shortName.trim() || 'Supervisor',
       start_url: config.startUrl.trim() || '/',
       display: 'standalone',
@@ -66,7 +66,7 @@ export function buildDesktopLauncherSnippets(config: StandaloneAppConfig): {
   windowsShortcut: string;
 } {
   const url = config.startUrl.trim() || 'http://localhost:4173';
-  const safeName = config.appName.trim() || 'Digital Supervisor';
+  const safeName = config.appName.trim() || 'Uriel';
   return {
     linuxDesktop: [
       '[Desktop Entry]',

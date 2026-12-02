@@ -58,7 +58,10 @@ export type AiProviderId =
   | 'groq'
   | 'together'
   | 'cohere'
-  | 'ollama';
+  | 'ollama'
+  | 'llamacpp'
+  | 'lmstudio'
+  | 'unsloth';
 
 export interface AiProviderConfig {
   id: AiProviderId;

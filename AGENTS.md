@@ -1,6 +1,6 @@
-# AGENTS.md — Zariel (`zariel-my-digital-manager`) Engineering & Product Rules
+# AGENTS.md — Uriel (`uriel-my-digital-manager`) Engineering & Product Rules
 
-This document codifies all mandatory engineering, architecture, security, UX, and testing rules for the **Zariel — My Digital Manager** (`zariel-my-digital-manager`) repository. Every contributor and AI coding agent MUST follow these rules without exception.
+This document codifies all mandatory engineering, architecture, security, UX, and testing rules for the **Uriel — My Digital Manager** (`uriel-my-digital-manager`) repository. Every contributor and AI coding agent MUST follow these rules without exception.
 
 ---
 

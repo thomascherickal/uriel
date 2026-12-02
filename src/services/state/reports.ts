@@ -13,7 +13,7 @@ export function buildProgressReportMarkdown(
   generatedLabel: string = new Date().toLocaleString()
 ): string {
   const lines = [
-    '# Digital Supervisor — Detailed Progress Report',
+    '# Uriel — Detailed Progress Report',
     `**Owner:** ${state.profile.name} (${state.profile.email})`,
     `**Generated:** ${generatedLabel}`,
     `**Weekly Composite Adherence:** ${avgScore}%`,

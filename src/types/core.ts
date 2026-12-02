@@ -57,12 +57,13 @@ export type PresetId =
 export interface AuthRecord {
   email: string;
   displayName: string;
-  tier: 'owner' | 'pro' | 'enterprise';
+  tier: 'owner' | 'pro' | 'enterprise' | 'trial';
   licenseKey: string;
   salt: string;
   hash: string;
   iterations: number;
   createdAt: string;
+  trialStartedAt?: string;
 }
 
 export interface UserProfile {

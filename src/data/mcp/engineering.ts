@@ -5,7 +5,7 @@ export const ENGINEERING_MCP_SEEDS: McpToolSeed[] = [
     id: 'github',
     name: 'GitHub',
     category: 'Engineering & DevOps',
-    description: 'Manage repos, PRs, issues, CI workflows, and private Digital Supervisor backups.',
+    description: 'Manage repos, PRs, issues, CI workflows, and private Uriel backups.',
     mcpServerId: 'mcp/github',
     connected: true,
     sampleRecords: [

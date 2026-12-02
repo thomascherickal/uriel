@@ -33,7 +33,7 @@ describe('2-Level Project Explorer, Single-Card Detail Pane, and Modular HTML Pa
     const state = createThomasDefaultState();
     const sections = buildExplorerSections(state);
     expect(sections).toHaveLength(6);
-    expect(sections.find((s) => s.id === 'ai')?.items).toHaveLength(13);
+    expect(sections.find((s) => s.id === 'ai')?.items).toHaveLength(16);
     expect(sections.find((s) => s.id === 'mcp')?.items).toHaveLength(7);
 
     const targets: ExplorerNodeTarget[] = [

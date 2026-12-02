@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import type { AuthRecord, ScreenKey, SupervisorState } from '../types';
 import { createThomasDefaultState } from '../data/presets';
-import { decryptVault, loadEncryptedVaultFromIndexedDB, loadVaultFromDisk } from '../lib/crypto';
+import { DEFAULT_OWNER_AUTH, decryptVault, loadEncryptedVaultFromIndexedDB, loadVaultFromDisk } from '../lib/crypto';
 import { ensureDefaultPersistentVault, readDefaultStoreVault } from '../lib/vaultStore';
+
+const IS_VITE_DEV = import.meta.env.MODE === 'development';
 
 export function useVaultReload(
   setState: (s: SupervisorState) => void,
@@ -10,8 +12,8 @@ export function useVaultReload(
   setLastSavedAt: (v: string | null) => void,
   flashStatus: (msg: string) => void
 ) {
-  const [account, setAccount] = useState<AuthRecord | null>(null);
-  const [sessionPassword, setSessionPassword] = useState<string | null>(null);
+  const [account, setAccount] = useState<AuthRecord | null>(() => (IS_VITE_DEV ? DEFAULT_OWNER_AUTH : null));
+  const [sessionPassword, setSessionPassword] = useState<string | null>(() => (IS_VITE_DEV ? 'dev-creator-session' : null));
   const [showReloadModal, setShowReloadModal] = useState(false);
   const [hasStoreVault, setHasStoreVault] = useState(false);
   const [hasIdbVault, setHasIdbVault] = useState(false);
@@ -36,11 +38,7 @@ export function useVaultReload(
     const idbEnv = await loadEncryptedVaultFromIndexedDB(auth.email).catch(() => null);
     const hasFile = Boolean(storeRes && !storeRes.empty && storeRes.envelope);
     if (!hasFile && !idbEnv) {
-      const fresh = createThomasDefaultState();
-      const init = await ensureDefaultPersistentVault(fresh, rawPwd, auth.email).catch(() => null);
-      setState(fresh);
-      if (init) { setLastSavedAt(init.savedAt); flashStatus('Created default persistent store/vault.dsv'); }
-      setShowReloadModal(false);
+      setHasStoreVault(false); setHasIdbVault(false); setStoredSavedAt(null); setReloadError(null); setShowReloadModal(true);
       return;
     }
     setHasStoreVault(hasFile);
@@ -73,15 +71,24 @@ export function useVaultReload(
     }
   };
 
-  const lockVault = () => {
-    setAccount(null);
-    setSessionPassword(null);
-    setShowReloadModal(false);
+  const approveCreateVault = async () => {
+    if (!account || !sessionPassword) return;
+    setReloadBusy(true); setReloadError(null);
+    try {
+      const fresh = createThomasDefaultState();
+      const init = await ensureDefaultPersistentVault(fresh, sessionPassword, account.email);
+      setState(fresh); setLastSavedAt(init.savedAt); setShowReloadModal(false);
+      flashStatus('Created encrypted store/vault.dsv with permission');
+    } catch (err) {
+      setReloadError(err instanceof Error ? err.message : 'Failed to create file vault.');
+    } finally { setReloadBusy(false); }
   };
+
+  const lockVault = () => { setAccount(null); setSessionPassword(null); setShowReloadModal(false); };
 
   return {
     account, sessionPassword, showReloadModal, hasStoreVault, hasIdbVault,
     storedSavedAt, reloadBusy, reloadError, setShowReloadModal,
-    handleAuthenticated, approveReload, lockVault,
+    handleAuthenticated, approveReload, approveCreateVault, lockVault,
   };
 }

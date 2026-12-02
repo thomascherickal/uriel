@@ -23,8 +23,7 @@ export function createVaultActionHandlers(params: {
       const now = new Date().toISOString();
       const next: SupervisorState = { ...state, updatedAt: now };
       const env = await encryptVault(next, sessionPassword, account.email);
-      await saveEncryptedVaultToIndexedDB(account.email, env);
-      const savedStore = await writeDefaultStoreVault(env);
+      await saveEncryptedVaultToIndexedDB(account.email, env); const savedStore = await writeDefaultStoreVault(env);
       setState(next); setLastSavedAt(now);
       flashStatus(savedStore ? `Saved to store/vault.dsv (${screenKey})` : `Saved to browser vault (${screenKey})`);
     } catch (err) { flashStatus(err instanceof Error ? err.message : 'Save failed'); }
@@ -42,8 +41,16 @@ export function createVaultActionHandlers(params: {
     } catch { flashStatus('Could not decrypt saved slice'); }
   };
 
-  const resetSlice = (screenKey: ScreenKey) => {
-    setState((cur) => resetSliceToDefaults(cur, createThomasDefaultState(), screenKey));
+  const resetSlice = async (screenKey: ScreenKey) => {
+    const now = new Date().toISOString();
+    const next: SupervisorState = { ...resetSliceToDefaults(state, createThomasDefaultState(), screenKey), updatedAt: now };
+    setState(next);
+    if (account && sessionPassword) {
+      try {
+        const env = await encryptVault(next, sessionPassword, account.email);
+        await saveEncryptedVaultToIndexedDB(account.email, env); await writeDefaultStoreVault(env); setLastSavedAt(now);
+      } catch { /* keep in-memory reset */ }
+    }
     flashStatus(`Reset ${screenKey} to defaults`);
   };
 
@@ -51,10 +58,8 @@ export function createVaultActionHandlers(params: {
     if (!account || !sessionPassword) return;
     try {
       const env = await encryptVault(state, sessionPassword, account.email);
-      await saveEncryptedVaultToIndexedDB(account.email, env);
-      await writeDefaultStoreVault(env);
-      const res = await saveVaultToDisk(env, 'vault.dsv');
-      setLastSavedAt(env.savedAt);
+      await saveEncryptedVaultToIndexedDB(account.email, env); await writeDefaultStoreVault(env);
+      const res = await saveVaultToDisk(env, 'vault.dsv'); setLastSavedAt(env.savedAt);
       flashStatus(`Written to disk (${res.fileName})`);
     } catch (err) { flashStatus(err instanceof Error ? err.message : 'Export cancelled'); }
   };
@@ -62,10 +67,8 @@ export function createVaultActionHandlers(params: {
   const importDisk = async (mergeMode = false) => {
     if (!sessionPassword) return;
     try {
-      const env = await loadVaultFromDisk();
-      const dec = await decryptVault(env, sessionPassword);
-      setState((cur) => (mergeMode ? mergeVaultStates(cur, dec) : dec));
-      setLastSavedAt(env.savedAt);
+      const env = await loadVaultFromDisk(); const dec = await decryptVault(env, sessionPassword);
+      setState((cur) => (mergeMode ? mergeVaultStates(cur, dec) : dec)); setLastSavedAt(env.savedAt);
       flashStatus(mergeMode ? 'Monotonically merged .dsv disk vault' : 'Decrypted .dsv disk vault loaded');
     } catch (err) { flashStatus(err instanceof Error ? err.message : 'Disk import failed'); }
   };
@@ -85,8 +88,7 @@ export function createVaultActionHandlers(params: {
     if (!sessionPassword) return;
     try {
       const cfg = state.gistSync ?? { gistId: '', githubToken: '', lastSyncedAt: null };
-      const env = await pullVaultFromGist(cfg.githubToken, cfg.gistId);
-      const remote = await decryptVault(env, sessionPassword);
+      const env = await pullVaultFromGist(cfg.githubToken, cfg.gistId); const remote = await decryptVault(env, sessionPassword);
       setState((cur) => ({ ...mergeVaultStates(cur, remote), gistSync: { ...cfg, lastSyncedAt: new Date().toISOString() } }));
       flashStatus('Pulled & merged encrypted vault from private Gist');
     } catch (err) { flashStatus(err instanceof Error ? err.message : 'Gist pull failed'); }

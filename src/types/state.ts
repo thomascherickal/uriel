@@ -50,6 +50,7 @@ export interface PayPalConfig {
   paymentLink: string;
   monthlyPriceUsd: number;
   annualPriceUsd: number;
+  lifetimePriceUsd?: number;
   merchantLabel: string;
 }
 

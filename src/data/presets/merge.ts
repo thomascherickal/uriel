@@ -28,7 +28,7 @@ export const ROLE_PRESETS: RolePresetTemplate[] = [
     category: 'General',
     label: 'Blank Custom Canvas',
     tagline: 'Start from zero and tailor every milestone, habit, and MCP tool',
-    roleTitle: 'Personal Digital Supervisor',
+    roleTitle: 'Personal Uriel',
     projects: [],
     weeklyQuotas: [],
     habits: [],
@@ -56,7 +56,7 @@ export function mergeRolePresets(presetIds: PresetId[]): {
     .map((id) => ROLE_PRESETS.find((r) => r.id === id))
     .filter((r): r is RolePresetTemplate => Boolean(r));
   if (chosen.length === 0) {
-    return { roleTitle: 'Personal Digital Supervisor', projects: [], weeklyQuotas: [], habits: [], timeBlocks: [] };
+    return { roleTitle: 'Personal Uriel', projects: [], weeklyQuotas: [], habits: [], timeBlocks: [] };
   }
   const titles = Array.from(
     new Set(chosen.filter((r) => r.id !== 'custom' || chosen.length === 1).map((r) => r.roleTitle))

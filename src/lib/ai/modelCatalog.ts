@@ -1,6 +1,6 @@
 import type { AiProviderConfig } from '../../types';
 
-const PUBLIC_MODELS_PROVIDERS = new Set(['openrouter', 'opencode', 'ollama']);
+const PUBLIC_MODELS_PROVIDERS = new Set(['openrouter', 'opencode', 'ollama', 'llamacpp', 'lmstudio', 'unsloth']);
 
 export function parseModelsResponse(providerId: string, payload: unknown): string[] {
   if (!payload || typeof payload !== 'object') return [];

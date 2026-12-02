@@ -29,7 +29,7 @@ export const PaywallHero: React.FC<PaywallHeroProps> = ({ theme, paypalConfig, o
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
         <BrandCompassIcon theme={theme} size={56} />
         <div>
-          <h1 style={{ fontSize: '1.85rem', lineHeight: 1.12, marginBottom: 6 }}>Zariel — My Digital Manager</h1>
+          <h1 style={{ fontSize: '1.85rem', lineHeight: 1.12, marginBottom: 6 }}>Uriel — My Digital Manager</h1>
           <p style={{ color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.5, fontSize: '0.9rem' }}>
             Your personal horological command center for hard deadlines, daily non-negotiables, 32 MCP tools, AI supervision, and Saturday reports.
           </p>
@@ -46,9 +46,9 @@ export const PaywallHero: React.FC<PaywallHeroProps> = ({ theme, paypalConfig, o
     </div>
     <div style={{ padding: 14, borderRadius: 12, background: 'var(--bg-surface)', border: '1px solid var(--border-hairline)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
       <div>
-        <div className="eyebrow">Global Pro License (PayPal)</div>
-        <div className="font-mono" style={{ fontSize: '1.1rem', fontWeight: 700, marginTop: 2 }}>
-          ${paypalConfig.monthlyPriceUsd}/mo <span style={{ color: 'var(--ink-muted)', fontSize: '0.8rem' }}>or</span> ${paypalConfig.annualPriceUsd}/yr
+        <div className="eyebrow">30-Day Free Demo · PayPal After Day 30</div>
+        <div className="font-mono" style={{ fontSize: '1.05rem', fontWeight: 700, marginTop: 2 }}>
+          ${paypalConfig.monthlyPriceUsd}/mo · ${paypalConfig.annualPriceUsd}/yr · ${paypalConfig.lifetimePriceUsd ?? 250} lifetime
         </div>
       </div>
       <span className="pill pill-emerald">Owner Pre-Unlocked</span>

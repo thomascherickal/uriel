@@ -71,10 +71,11 @@ export function createThomasDefaultState(): SupervisorState {
     focusSessions: [],
     gistSync: { gistId: '', githubToken: '', lastSyncedAt: null },
     paypalConfig: {
-      paymentLink: 'https://www.paypal.com/paypalme/digital-supervisor-pro',
-      monthlyPriceUsd: 19,
-      annualPriceUsd: 149,
-      merchantLabel: 'Digital Supervisor Pro (PayPal Checkout)',
+      paymentLink: 'https://paypal.me/9884452724',
+      monthlyPriceUsd: 5,
+      annualPriceUsd: 50,
+      lifetimePriceUsd: 250,
+      merchantLabel: 'Uriel Pro (PayPal Checkout)',
     },
   };
 }

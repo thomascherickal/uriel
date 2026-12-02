@@ -60,5 +60,23 @@ export function createExtraAiProviders(): AiProviderConfig[] {
       modelsEndpointUrl: 'http://localhost:11434/api/tags', endpointUrl: 'http://localhost:11434/api/chat',
       customSystemDirective: 'Zero-cloud private reasoning on local hardware with Qwen 3.5 and Gemma 4.',
     }),
+    buildProvider({
+      id: 'llamacpp', name: 'llama.cpp (Local)', vendor: 'Local GGUF Server', defaultModel: 'qwen3.5-27b-q4_k_m',
+      availableModels: ['qwen3.5-27b-q4_k_m', 'gemma-4-12b-it-q4_k_m', 'deepseek-r1-distill-14b-q4_k_m', 'llama-4-scout-q4_k_m'],
+      modelsEndpointUrl: 'http://localhost:8080/v1/models', endpointUrl: 'http://localhost:8080/v1/chat/completions',
+      customSystemDirective: 'Local llama-server GGUF inference with zero cloud egress.',
+    }),
+    buildProvider({
+      id: 'lmstudio', name: 'LM Studio (Local)', vendor: 'LM Studio Server', defaultModel: 'qwen3.5-27b-instruct',
+      availableModels: ['qwen3.5-27b-instruct', 'gemma-4-12b-it', 'deepseek-r1-14b', 'mistral-small-24b'],
+      modelsEndpointUrl: 'http://localhost:1234/v1/models', endpointUrl: 'http://localhost:1234/v1/chat/completions',
+      customSystemDirective: 'Local LM Studio OpenAI-compatible server for private desktop reasoning.',
+    }),
+    buildProvider({
+      id: 'unsloth', name: 'Unsloth Studio (Local)', vendor: 'Unsloth Local Server', defaultModel: 'unsloth/qwen3.5-14b-bnb-4bit',
+      availableModels: ['unsloth/qwen3.5-14b-bnb-4bit', 'unsloth/gemma-4-12b-it-unsloth-bnb-4bit', 'unsloth/deepseek-r1-distill-qwen-14b'],
+      modelsEndpointUrl: 'http://localhost:8888/v1/models', endpointUrl: 'http://localhost:8888/v1/chat/completions',
+      customSystemDirective: 'Fine-tuned local Unsloth Studio inference server with 4-bit quantization.',
+    }),
   ];
 }

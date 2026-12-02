@@ -17,7 +17,7 @@ describe('Hierarchical Tree UI, Theme Compass Icon, and Sleep Timer', () => {
         onSelectScreen={vi.fn()} onInstallPwa={vi.fn()} onToggleTheme={vi.fn()} onLockVault={vi.fn()}
       />
     );
-    expect(screen.getByAltText(/Digital Supervisor compass icon/i)).toHaveAttribute('src', '/icons/icon-dark.svg');
+    expect(screen.getByAltText(/Uriel compass icon/i)).toHaveAttribute('src', '/icons/icon-dark.svg');
     await user.click(screen.getByRole('button', { name: /Goals & Health/i }));
     expect(screen.queryByRole('button', { name: /Sleep Timer/i })).not.toBeInTheDocument();
 
@@ -27,7 +27,7 @@ describe('Hierarchical Tree UI, Theme Compass Icon, and Sleep Timer', () => {
         onSelectScreen={vi.fn()} onInstallPwa={vi.fn()} onToggleTheme={vi.fn()} onLockVault={vi.fn()}
       />
     );
-    expect(screen.getByAltText(/Digital Supervisor compass icon/i)).toHaveAttribute('src', '/icons/icon-light.svg');
+    expect(screen.getByAltText(/Uriel compass icon/i)).toHaveAttribute('src', '/icons/icon-light.svg');
   });
 
   it('expands CommandDashboard tree sub-cards and SleepTimerView controls', async () => {

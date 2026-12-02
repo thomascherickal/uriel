@@ -13,7 +13,7 @@ describe('standaloneBuilder', () => {
   it('creates default standalone config for dark and light themes and blank names', () => {
     const darkState = createThomasDefaultState();
     const darkCfg = createDefaultStandaloneConfig(darkState);
-    expect(darkCfg.appName).toBe("Thomas's Digital Supervisor");
+    expect(darkCfg.appName).toBe("Thomas's Uriel");
     expect(darkCfg.themeColor).toBe('#0B0F17');
 
     const lightState = {
@@ -22,13 +22,13 @@ describe('standaloneBuilder', () => {
       profile: { ...darkState.profile, name: '   ' },
     };
     const lightCfg = createDefaultStandaloneConfig(lightState, 'https://supervisor.example');
-    expect(lightCfg.appName).toBe("My's Digital Supervisor");
+    expect(lightCfg.appName).toBe("My's Uriel");
     expect(lightCfg.themeColor).toBe('#D9DDE3');
     expect(lightCfg.startUrl).toBe('https://supervisor.example');
   });
 
   it('slugifies app names and escapes HTML entities safely', () => {
-    expect(slugifyAppName("Thomas's Digital Supervisor!")).toBe('thomas-s-digital-supervisor');
+    expect(slugifyAppName("Thomas's Uriel!")).toBe('thomas-s-uriel');
     expect(slugifyAppName('!!!')).toBe('digital-supervisor');
     expect(escapeHtml(`<script>"'&</script>`)).toBe('&lt;script&gt;&quot;&#39;&amp;&lt;/script&gt;');
   });
@@ -49,7 +49,7 @@ describe('standaloneBuilder', () => {
         startUrl: '  ',
       })
     );
-    expect(emptyManifest.name).toBe('Digital Supervisor');
+    expect(emptyManifest.name).toBe('Uriel');
     expect(emptyManifest.short_name).toBe('Supervisor');
     expect(emptyManifest.start_url).toBe('/');
 
@@ -64,7 +64,7 @@ describe('standaloneBuilder', () => {
       appName: '',
       startUrl: '',
     });
-    expect(fallbackLaunchers.linuxDesktop).toContain('Name=Digital Supervisor');
+    expect(fallbackLaunchers.linuxDesktop).toContain('Name=Uriel');
     expect(fallbackLaunchers.chromeAppCmd).toContain('http://localhost:4173');
   });
 
@@ -76,7 +76,7 @@ describe('standaloneBuilder', () => {
     const cfg = createDefaultStandaloneConfig(state);
     const html = buildStandaloneHtmlApp(state, cfg);
     expect(html).toContain('<!doctype html>');
-    expect(html).toContain('Thomas&#39;s Digital Supervisor');
+    expect(html).toContain('Thomas&#39;s Uriel');
     expect(html).not.toContain('sk-secret-must-not-leak');
     expect(html).not.toContain('mcp-secret-must-not-leak');
 
@@ -85,6 +85,6 @@ describe('standaloneBuilder', () => {
       appName: '',
       includeGmailDigest: false,
     });
-    expect(htmlNoMail).toContain('<title>Digital Supervisor</title>');
+    expect(htmlNoMail).toContain('<title>Uriel</title>');
   });
 });

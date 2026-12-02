@@ -14,7 +14,7 @@ export const BrandCompassIcon: React.FC<BrandCompassIconProps> = ({
 }) => (
   <img
     src={theme === 'light' ? '/icons/icon-light.svg' : '/icons/icon-dark.svg'}
-    alt="Digital Supervisor compass icon"
+    alt="Uriel compass icon"
     width={size}
     height={size}
     className={className}

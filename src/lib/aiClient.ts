@@ -16,6 +16,8 @@ export {
   parseModelsResponse,
 } from './ai/modelCatalog';
 
+const LOCAL_NO_KEY_PROVIDERS = new Set(['ollama', 'llamacpp', 'lmstudio', 'unsloth']);
+
 export async function runSupervisorBriefing(
   provider: AiProviderConfig,
   state: SupervisorState,
@@ -27,7 +29,7 @@ export async function runSupervisorBriefing(
     );
   }
   const prompt = buildContextPrompt(state, userPrompt);
-  if (!provider.apiKey.trim() && provider.id !== 'ollama') {
+  if (!provider.apiKey.trim() && !LOCAL_NO_KEY_PROVIDERS.has(provider.id)) {
     return {
       providerName: `${provider.name} (Offline Supervisor Engine)`,
       mode: 'local-engine',

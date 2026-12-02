@@ -69,7 +69,7 @@ export const WORKSPACE_MCP_SEEDS: McpToolSeed[] = [
     id: 'gcalendar',
     name: 'Google Calendar',
     category: 'Workspace & Docs',
-    description: 'Optional external calendar connector (Digital Supervisor uses manual day-time scheduling by default).',
+    description: 'Optional external calendar connector (Uriel uses manual day-time scheduling by default).',
     mcpServerId: 'antigravity/gcalendar',
     connected: false,
     sampleRecords: [
