@@ -1,7 +1,7 @@
 import type { AnchorProject, DailyHabit, PresetId, TimeBlock, WeeklyQuota } from '../../types';
 import type { RolePresetTemplate } from './types';
-import { THOMAS_PROJECTS, THOMAS_WEEKLY_QUOTAS } from './thomasCore';
-import { THOMAS_DAILY_HABITS, THOMAS_TIME_BLOCKS } from './thomasRhythm';
+import { THOMAS_PROJECTS, THOMAS_WEEKLY_QUOTAS } from './defaultCore';
+import { THOMAS_DAILY_HABITS, THOMAS_TIME_BLOCKS } from './defaultRhythm';
 import { CREATOR_PRESETS } from './creators';
 import { TECH_AND_EXEC_PRESETS } from './techAndExec';
 import { BIZ_PRESETS } from './biz';

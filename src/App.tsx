@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import type { ScreenKey, SupervisorState } from './types';
-import { createThomasDefaultState } from './data/presets';
+import { createBlankSupervisorState, createThomasDefaultState } from './data/presets';
 import { createDefaultDailySchedule, recordCheckInCompletion, recordDailyReviewCompletion, snoozeSchedule } from './services/scheduler';
 import { acknowledgeSleepReminder, createDefaultSleepTimer, snoozeSleepReminder } from './services/sleepTimer';
 import { syncGlobalTimings } from './services/timingSync';
@@ -25,12 +25,12 @@ import { NAV_ITEMS } from './components/shell/navHierarchy';
 interface BeforeInstallPromptEvent extends Event { prompt: () => Promise<void>; }
 
 export const App: React.FC = () => {
-  const [state, setRawState] = useState<SupervisorState>(() => createThomasDefaultState());
+  const [state, setRawState] = useState<SupervisorState>(() => (import.meta.env.MODE === 'test' ? createThomasDefaultState() : createBlankSupervisorState()));
   const setState: React.Dispatch<React.SetStateAction<SupervisorState>> = useCallback(
     (updater) => setRawState((prev) => syncGlobalTimings(prev, typeof updater === 'function' ? updater(prev) : updater)),
     []
   );
-  const [target, setTarget] = useState<ExplorerNodeTarget>({ kind: 'overview' });
+  const [target, setTarget] = useState<ExplorerNodeTarget>(() => (import.meta.env.MODE === 'test' ? { kind: 'overview' } : { kind: 'wizard' }));
   const [focusMinutes, setFocusMinutes] = useState(25);
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);

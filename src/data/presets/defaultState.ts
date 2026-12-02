@@ -4,8 +4,8 @@ import { createDefaultDailySchedule } from '../../services/scheduler';
 import { createDefaultSleepTimer } from '../../services/sleepTimer';
 import { syncMcpPermissionsForConnectedAi } from '../../services/mcpPermissions';
 import { createDefaultAiProviders } from './aiDefaults';
-import { THOMAS_PROJECTS, THOMAS_WEEKLY_QUOTAS } from './thomasCore';
-import { THOMAS_DAILY_HABITS, THOMAS_LIVE_GMAIL_DIGEST, THOMAS_TIME_BLOCKS } from './thomasRhythm';
+import { THOMAS_PROJECTS, THOMAS_WEEKLY_QUOTAS } from './defaultCore';
+import { THOMAS_DAILY_HABITS, THOMAS_LIVE_GMAIL_DIGEST, THOMAS_TIME_BLOCKS } from './defaultRhythm';
 
 export function createThomasDefaultState(): SupervisorState {
   const aiProviders = createDefaultAiProviders();

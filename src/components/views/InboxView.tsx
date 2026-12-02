@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { CheckCircle2, Plus } from 'lucide-react';
 import type { GmailDigestItem } from '../../types';
 
@@ -9,24 +9,45 @@ interface InboxViewProps {
   onAdd: (input: { subject: string; from: string; actionRequired: string }) => void;
 }
 
+const PRIORITY_RANK: Record<GmailDigestItem['priority'], number> = { urgent: 0, high: 1, normal: 2 };
+
 export const InboxView: React.FC<InboxViewProps> = ({ email, items, onToggleHandled, onAdd }) => {
   const [subject, setSubject] = useState('');
   const [from, setFrom] = useState('');
   const [action, setAction] = useState('');
+  const [filter, setFilter] = useState<'all' | GmailDigestItem['priority']>('all');
+
+  const sorted = useMemo(() => {
+    const list = filter === 'all' ? items : items.filter((m) => m.priority === filter);
+    return [...list].sort((a, b) => Number(a.handled) - Number(b.handled) || PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority]);
+  }, [items, filter]);
+
+  const counts = {
+    urgent: items.filter((m) => m.priority === 'urgent').length,
+    high: items.filter((m) => m.priority === 'high').length,
+    normal: items.filter((m) => m.priority === 'normal').length,
+  };
 
   return (
     <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div className="card-header" style={{ marginBottom: 0 }}>
-        <div><div className="eyebrow">Connected Account: {email}</div><h2 style={{ fontSize: '1.25rem', marginTop: 2 }}>Daily Important Gmail Digest</h2></div>
+        <div><div className="eyebrow">Connected Account: {email}</div><h2 style={{ fontSize: '1.25rem', marginTop: 2 }}>Daily Email Digest by Priority ({items.length})</h2></div>
         <span className="pill pill-cobalt font-mono">{items.filter((m) => !m.handled).length} Actionable</span>
       </div>
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+        <button type="button" className={`btn btn-sm ${filter === 'all' ? 'btn-primary' : ''}`} onClick={() => setFilter('all')}>All ({items.length})</button>
+        <button type="button" className={`btn btn-sm ${filter === 'urgent' ? 'btn-primary' : ''}`} onClick={() => setFilter('urgent')}>Urgent ({counts.urgent})</button>
+        <button type="button" className={`btn btn-sm ${filter === 'high' ? 'btn-primary' : ''}`} onClick={() => setFilter('high')}>High ({counts.high})</button>
+        <button type="button" className={`btn btn-sm ${filter === 'normal' ? 'btn-primary' : ''}`} onClick={() => setFilter('normal')}>Normal ({counts.normal})</button>
+      </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        {items.map((mail) => (
+        {sorted.map((mail) => (
           <div key={mail.id} style={{ padding: 12, borderRadius: 10, background: 'var(--bg-canvas)', border: '1px solid var(--border-hairline)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, opacity: mail.handled ? 0.55 : 1 }}>
             <div>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                <span className={`pill ${mail.priority === 'urgent' ? 'pill-crimson' : mail.priority === 'high' ? 'pill-brass' : 'pill-cobalt'}`}>{mail.priority.toUpperCase()}</span>
                 <strong>{mail.subject}</strong>
-                <span className={`pill ${mail.priority === 'urgent' ? 'pill-crimson' : 'pill-cobalt'}`}>{mail.pillarTag}</span>
+                <span className="pill">{mail.pillarTag}</span>
               </div>
               <div style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)', marginTop: 2 }}>{mail.from} · <span className="font-mono">{mail.date}</span></div>
               <div style={{ fontSize: '0.82rem', marginTop: 4 }}>{mail.actionRequired}</div>

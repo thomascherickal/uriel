@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Lock } from 'lucide-react';
 import type { AuthRecord, PayPalConfig, ThemeMode } from '../types';
-import { DEFAULT_OWNER_AUTH, getTrialStatus, loadAuthAccounts, verifyPassword } from '../lib/crypto';
+import { DEFAULT_OWNER_AUTH, loadAuthAccounts, verifyPassword } from '../lib/crypto';
 import { PaywallHero } from './auth/PaywallHero';
 import { PaywallActivateForm } from './auth/PaywallActivateForm';
 
@@ -29,10 +29,6 @@ export const PaywallLogin: React.FC<PaywallLoginProps> = ({
       const account = loadAuthAccounts().find((a) => a.email.toLowerCase() === email.trim().toLowerCase());
       if (!account) { setError('No licensed account found for that email. Activate with PayPal first.'); return; }
       if (!(await verifyPassword(password, account))) { setError('Incorrect password.'); return; }
-      if (getTrialStatus(account).expired) {
-        setError('Your 30-day Trial Window has expired (Day 31). Access denied until PayPal license activation.');
-        return;
-      }
       onAuthenticated(account, password, false);
     } finally { setBusy(false); }
   };

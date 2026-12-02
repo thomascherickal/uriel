@@ -46,7 +46,7 @@ export const PaywallHero: React.FC<PaywallHeroProps> = ({ theme, paypalConfig, o
     </div>
     <div style={{ padding: 14, borderRadius: 12, background: 'var(--bg-surface)', border: '1px solid var(--border-hairline)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
       <div>
-        <div className="eyebrow">30-Day Free Demo · PayPal After Day 30</div>
+        <div className="eyebrow">Local Core Free Forever · Cloud Sync (30-Day Trial)</div>
         <div className="font-mono" style={{ fontSize: '1.05rem', fontWeight: 700, marginTop: 2 }}>
           ${paypalConfig.monthlyPriceUsd}/mo · ${paypalConfig.annualPriceUsd}/yr · ${paypalConfig.lifetimePriceUsd ?? 250} lifetime
         </div>

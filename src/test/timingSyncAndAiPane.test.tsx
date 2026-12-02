@@ -1,9 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createThomasDefaultState } from '../data/presets';
+import { createBlankSupervisorState, createThomasDefaultState } from '../data/presets';
 import { syncGlobalTimings } from '../services/timingSync';
 import { AiAssistantDrawer } from '../components/assistant/AiAssistantDrawer';
+import { SetupWizard } from '../components/SetupWizard';
 
 describe('Global Timing Sync & Always-Visible AI Assistant Pane', () => {
   it('propagates habit blockedTime, TimeBlock start, and DailySchedule edits globally', () => {
@@ -63,5 +64,21 @@ describe('Global Timing Sync & Always-Visible AI Assistant Pane', () => {
     await user.type(screen.getByPlaceholderText(/Ask AI Assistant/i), 'What is slipping?');
     await user.click(screen.getByLabelText('Send question'));
     expect(await screen.findByText('What is slipping?')).toBeInTheDocument();
+
+    const blank = createBlankSupervisorState();
+    expect(blank.projects).toHaveLength(0);
+    expect(blank.habits).toHaveLength(0);
+    expect(blank.weeklyQuotas).toHaveLength(0);
+    expect(blank.timeBlocks).toHaveLength(0);
+    expect(blank.profile.setupCompleted).toBe(false);
+
+    const onApply = vi.fn();
+    const onFinish = vi.fn();
+    render(<SetupWizard state={blank} onApplyWizard={onApply} onFinish={onFinish} />);
+    expect(screen.getByRole('heading', { name: /6-Phase Personal Uriel Setup/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /6\. AI & Persona/i }));
+    await user.click(screen.getByRole('button', { name: /Generate My Uriel/i }));
+    expect(onApply).toHaveBeenCalledTimes(1);
+    expect(onFinish).toHaveBeenCalledTimes(1);
   });
 });
