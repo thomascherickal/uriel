@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from 'react';
 import type { AuthRecord, ScreenKey, SupervisorState } from '../types';
-import { createThomasDefaultState } from '../data/presets';
+import { createBlankSupervisorState } from '../data/presets';
 import { decryptVault, encryptVault, loadEncryptedVaultFromIndexedDB, loadVaultFromDisk, saveEncryptedVaultToIndexedDB, saveVaultToDisk } from '../lib/crypto';
 import { readDefaultStoreVault, writeDefaultStoreVault } from '../lib/vaultStore';
 import { applySliceFromSnapshot, resetSliceToDefaults } from '../services/supervisorState';
@@ -42,7 +42,7 @@ export function createVaultActionHandlers(params: {
 
   const resetSlice = async (screenKey: ScreenKey) => {
     const now = new Date().toISOString();
-    const next: SupervisorState = { ...resetSliceToDefaults(state, createThomasDefaultState(), screenKey), updatedAt: now };
+    const next: SupervisorState = { ...resetSliceToDefaults(state, createBlankSupervisorState(), screenKey), updatedAt: now };
     setState(next);
     if (account && sessionPassword) {
       try {

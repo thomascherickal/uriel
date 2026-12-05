@@ -9,7 +9,7 @@ const SAMPLE_ENV: EncryptedVaultEnvelope = {
   iterations: 310000,
   ciphertext: 'Y2lwaGVy',
   savedAt: '2026-12-01T16:00:00.000Z',
-  ownerEmail: 'thomascherickal@gmail.com',
+  ownerEmail: 'owner@uriel.local',
 };
 
 describe('gistSync (ADR-0001)', () => {

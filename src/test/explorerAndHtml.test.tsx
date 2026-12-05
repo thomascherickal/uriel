@@ -26,7 +26,10 @@ describe('2-Level Project Explorer, Single-Card Detail Pane, and Modular HTML Pa
     const hook = plugin.transformIndexHtml as { order: string; handler: (html: string) => string };
     expect(hook.order).toBe('pre');
     expect(hook.handler('<body><!-- @include html/body-shell.html --></body>')).toContain('<div id="root"></div>');
-    expect(htmlPartialsPlugin().name).toBe('digital-supervisor-html-partials');
+    const defaultPlugin = htmlPartialsPlugin();
+    expect(defaultPlugin.name).toBe('digital-supervisor-html-partials');
+    (defaultPlugin.configResolved as (c: { root: string }) => void)({ root });
+    (plugin.configResolved as (c: { root: string }) => void)({ root });
   });
 
   it('builds 2-level explorer sections and maps every ScreenKey & ExplorerNodeTarget', () => {

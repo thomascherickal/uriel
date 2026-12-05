@@ -5,3 +5,4 @@ export * from './presets/defaultRhythm';
 export * from './presets/defaultState';
 export * from './presets/blankState';
 export * from './presets/merge';
+export * from './presets/applyCustomization';

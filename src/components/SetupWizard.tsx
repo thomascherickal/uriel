@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import type { AiProviderId, PresetId, SupervisorState } from '../types';
-import { mergeRolePresets } from '../data/presets';
+import { applyPresetCustomization, mergeRolePresets } from '../data/presets';
 import { PhaseIdentity } from './wizard/PhaseIdentity';
 import { PhaseGoalsQuotasHabits } from './wizard/PhaseGoalsQuotasHabits';
 import { PhaseMcpAndAi } from './wizard/PhaseMcpAndAi';
@@ -35,9 +35,12 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({ state, onApplyWizard, 
 
   const applySelection = (nextIds: PresetId[]) => {
     setSelectedPresetIds(nextIds);
+    const customized = applyPresetCustomization(state, nextIds);
     const merged = mergeRolePresets(nextIds);
-    setProfile((p) => ({ ...p, presetId: nextIds[0] ?? 'custom', selectedPresetIds: nextIds, roleTitle: merged.roleTitle }));
+    setProfile((p) => ({ ...customized.profile, name: p.name, email: p.email, timezone: p.timezone }));
     setProjects(merged.projects); setQuotas(merged.weeklyQuotas); setHabits(merged.habits); setTimeBlocks(merged.timeBlocks);
+    setDefaultAiIds(customized.aiProviders.filter((a) => a.isDefault).map((a) => a.id));
+    setMcpIds(customized.mcpConnectors.filter((c) => c.connected).map((c) => c.id));
   };
 
   const togglePreset = (id: PresetId) => {
@@ -47,7 +50,9 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({ state, onApplyWizard, 
   };
 
   const handleComplete = () => {
+    const base = applyPresetCustomization(state, selectedPresetIds);
     onApplyWizard({
+      theme: base.theme, dailySchedule: base.dailySchedule, sleepTimer: base.sleepTimer,
       profile: { ...profile, presetId: selectedPresetIds[0] ?? 'custom', selectedPresetIds, setupCompleted: true },
       projects, weeklyQuotas: quotas, habits, timeBlocks: timeBlocks.length ? timeBlocks : state.timeBlocks,
       mcpConnectors: state.mcpConnectors.map((c) => ({ ...c, connected: mcpIds.includes(c.id), permissionGranted: mcpIds.includes(c.id) })),

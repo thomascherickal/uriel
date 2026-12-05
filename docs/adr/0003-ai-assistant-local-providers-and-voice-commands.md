@@ -5,7 +5,7 @@
 
 ## Context
 
-Uriel (`uriel-my-digital-manager`) is a pure client-side PWA with an encrypted zero-knowledge **Vault** (`DSV-VAULT-V1`). Users want:
+Uriel (`uriel-my-digital-assistant`) is a pure client-side PWA with an encrypted zero-knowledge **Vault** (`DSV-VAULT-V1`). Users want:
 1. **In-context AI Q&A** (**AI Assistant**) using either their configured AI API keys, local inference servers (**Ollama**, **llama.cpp**, **LM Studio**, **Unsloth Studio**), or locally authenticated AI CLIs (`claude`, `gemini`, `codex`) when running locally.
 2. **Voice Dictation and Voice Commands** without adding heavy speech-to-text runtime dependencies or risking unintended Vault mutations from misheard speech.
 3. A **14-day Trial Window** before requiring PayPal license activation, with access denied on Day 15.

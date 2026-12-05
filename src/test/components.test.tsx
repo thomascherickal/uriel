@@ -14,7 +14,7 @@ describe('Core UI Components', () => {
     const onStore = vi.fn();
     render(
       <VaultReloadModal
-        ownerEmail="thomascherickal@gmail.com" hasStoreVaultFile={true} hasIndexedDbSnapshot={true}
+        ownerEmail="owner@uriel.local" hasStoreVaultFile={true} hasIndexedDbSnapshot={true}
         savedAt="2026-12-01T16:00:00.000Z" busy={false} error={null}
         onApproveStoreVault={onStore} onApproveIndexedDb={vi.fn()} onApproveDiskFile={vi.fn()} onDeclineStartFresh={vi.fn()}
       />
@@ -37,7 +37,7 @@ describe('Core UI Components', () => {
     const user = userEvent.setup();
     const state = createThomasDefaultState();
     render(<SetupWizard state={state} onApplyWizard={vi.fn()} onFinish={vi.fn()} />);
-    await user.click(screen.getByRole('button', { name: /CTO/i }));
+    await user.click(screen.getByRole('button', { name: /Chief Technology Officer \(CTO\)/i }));
     await user.click(screen.getByRole('button', { name: /CAIO/i }));
     expect(screen.getByText(/3 Selected/i)).toBeInTheDocument();
 

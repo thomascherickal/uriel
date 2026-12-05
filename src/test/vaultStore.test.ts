@@ -16,7 +16,7 @@ const SAMPLE_ENVELOPE: EncryptedVaultEnvelope = {
   iterations: 310000,
   ciphertext: 'Y2lwaGVy',
   savedAt: '2026-12-01T16:00:00.000Z',
-  ownerEmail: 'thomascherickal@gmail.com',
+  ownerEmail: 'owner@uriel.local',
 };
 
 describe('vaultStore', () => {

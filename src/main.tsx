@@ -1,18 +1,32 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { App } from './App';
+import { AppErrorBoundary } from './components/common/AppErrorBoundary';
 import './styles.css';
+
+const CLEAN_SLATE_KEY = 'uriel_clean_slate_v3';
+try {
+  if (!localStorage.getItem(CLEAN_SLATE_KEY)) {
+    localStorage.clear();
+    if (typeof indexedDB !== 'undefined') indexedDB.deleteDatabase('DigitalSupervisorVaultDB');
+    localStorage.setItem(CLEAN_SLATE_KEY, '1');
+  }
+} catch { /* ignore restricted storage */ }
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
-      // Service worker registration is progressive; ignore if blocked in dev
-    });
+    if (import.meta.env.DEV) {
+      navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => void r.unregister())).catch(() => undefined);
+    } else {
+      navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+    }
   });
 }
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <AppErrorBoundary>
+      <App />
+    </AppErrorBoundary>
   </React.StrictMode>
 );

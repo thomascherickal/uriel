@@ -11,13 +11,17 @@ export function resolveHtmlIncludes(html: string, rootDir: string): string {
   });
 }
 
-export function htmlPartialsPlugin(rootDir: string = process.cwd()): Plugin {
+export function htmlPartialsPlugin(rootDir?: string): Plugin {
+  let resolvedRoot = rootDir ?? process.cwd();
   return {
     name: 'digital-supervisor-html-partials',
+    configResolved(config) {
+      if (!rootDir) resolvedRoot = config.root;
+    },
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        return resolveHtmlIncludes(html, rootDir);
+        return resolveHtmlIncludes(html, resolvedRoot);
       },
     },
   };

@@ -22,37 +22,7 @@ export type ScreenKey =
   | 'wizard'
   | 'settings';
 
-export type PresetId =
-  | 'thomas-polymath'
-  | 'author'
-  | 'indie-hacker'
-  | 'software-engineer'
-  | 'musician'
-  | 'executive'
-  | 'technical-content-creator'
-  | 'social-media-manager'
-  | 'cybersecurity-specialist'
-  | 'devops-engineer'
-  | 'cto'
-  | 'ceo'
-  | 'cio'
-  | 'caio'
-  | 'cfo'
-  | 'youtuber'
-  | 'social-media-influencer'
-  | 'music-teacher'
-  | 'forward-deployed-engineer'
-  | 'ai-consultant'
-  | 'generative-ai-consultant'
-  | 'freelancer'
-  | 'consultant'
-  | 'research-scientist'
-  | 'phd-scholar'
-  | 'school-student'
-  | 'ug-student'
-  | 'pg-student'
-  | 'research-scholar'
-  | 'custom';
+export type PresetId = string;
 
 export interface AuthRecord {
   email: string;

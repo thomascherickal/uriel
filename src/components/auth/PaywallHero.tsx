@@ -29,7 +29,7 @@ export const PaywallHero: React.FC<PaywallHeroProps> = ({ theme, paypalConfig, o
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
         <BrandCompassIcon theme={theme} size={56} />
         <div>
-          <h1 style={{ fontSize: '1.85rem', lineHeight: 1.12, marginBottom: 6 }}>Uriel — My Digital Manager</h1>
+          <h1 style={{ fontSize: '1.85rem', lineHeight: 1.12, marginBottom: 6 }}>Uriel — My Digital Assistant</h1>
           <p style={{ color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.5, fontSize: '0.9rem' }}>
             Your personal horological command center for hard deadlines, daily non-negotiables, 32 MCP tools, AI supervision, and Saturday reports.
           </p>

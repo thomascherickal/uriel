@@ -8,14 +8,14 @@ export function createDefaultAiProviders(): AiProviderConfig[] {
       availableModels: ['claude-fable-5-2', 'claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'],
       modelsEndpointUrl: 'https://api.anthropic.com/v1/models', endpointUrl: 'https://api.anthropic.com/v1/messages',
       permissionGranted: true, isDefault: true,
-      customSystemDirective: 'Act as an exacting Digital Supervisor. Prioritize Dec 15 Sentinel-RAG and Dec 31 Book, protect 4 PM workout and 2h violin.',
+      customSystemDirective: 'Act as an exacting Digital Supervisor. Prioritize upcoming Anchor Project deadlines and protect daily non-negotiable habits.',
     }),
     buildProvider({
       id: 'gemini', name: 'Gemini', vendor: 'Google DeepMind', defaultModel: 'gemini-4-carbon',
       availableModels: ['gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen', 'gemini-4-argon', 'gemini-3.8-flash', 'gemini-3.8-live'],
       modelsEndpointUrl: 'https://generativelanguage.googleapis.com/v1beta/models', endpointUrl: 'https://generativelanguage.googleapis.com/v1beta/models',
       permissionGranted: true, isDefault: true,
-      customSystemDirective: 'Synthesize long-context manuscript edits, Gmail digests, and Sentinel-RAG evaluation reports.',
+      customSystemDirective: 'Synthesize long-context project notes, prioritized email digests, and weekly milestone reviews.',
     }),
     buildProvider({
       id: 'chatgpt', name: 'ChatGPT', vendor: 'OpenAI', defaultModel: 'gpt-6.2-astra',
@@ -51,7 +51,7 @@ export function createDefaultAiProviders(): AiProviderConfig[] {
       availableModels: ['grok-4.7', 'grok-4.6', 'grok-4.5', 'grok-4.3', 'grok-4.20-reasoning'],
       modelsEndpointUrl: 'https://api.x.ai/v1/models', endpointUrl: 'https://api.x.ai/v1/chat/completions',
       permissionGranted: true,
-      customSystemDirective: 'Surface real-time X/tech trends for weekly articles, book hooks, and US Rust hiring signals.',
+      customSystemDirective: 'Surface real-time tech trends, research leads, and publishing signals.',
     }),
     ...createExtraAiProviders(),
   ];

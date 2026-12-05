@@ -1,40 +1,8 @@
 import type { AnchorProject, DailyHabit, PresetId, TimeBlock, WeeklyQuota } from '../../types';
 import type { RolePresetTemplate } from './types';
-import { THOMAS_PROJECTS, THOMAS_WEEKLY_QUOTAS } from './defaultCore';
-import { THOMAS_DAILY_HABITS, THOMAS_TIME_BLOCKS } from './defaultRhythm';
-import { CREATOR_PRESETS } from './creators';
-import { TECH_AND_EXEC_PRESETS } from './techAndExec';
-import { BIZ_PRESETS } from './biz';
-import { ACADEMIA_PRESETS } from './bizAndAcademia';
+import { ALL_100_ROLE_PRESETS } from './catalog';
 
-export const ROLE_PRESETS: RolePresetTemplate[] = [
-  {
-    id: 'thomas-polymath',
-    category: 'General',
-    label: 'Polymath Creator (Thomas)',
-    tagline: 'Book launch + Sentinel-RAG + 2 apps/2 articles + Rust + 600 skips + 4 PM workout + 2h violin',
-    roleTitle: 'Book Author · Indie App Maker · Rust Systems Engineer · Violinist',
-    projects: THOMAS_PROJECTS,
-    weeklyQuotas: THOMAS_WEEKLY_QUOTAS,
-    habits: THOMAS_DAILY_HABITS,
-    timeBlocks: THOMAS_TIME_BLOCKS,
-  },
-  ...CREATOR_PRESETS,
-  ...TECH_AND_EXEC_PRESETS,
-  ...BIZ_PRESETS,
-  ...ACADEMIA_PRESETS,
-  {
-    id: 'custom',
-    category: 'General',
-    label: 'Blank Custom Canvas',
-    tagline: 'Start from zero and tailor every milestone, habit, and MCP tool',
-    roleTitle: 'Personal Uriel',
-    projects: [],
-    weeklyQuotas: [],
-    habits: [],
-    timeBlocks: [],
-  },
-];
+export const ROLE_PRESETS: RolePresetTemplate[] = ALL_100_ROLE_PRESETS;
 
 function dedupeById<T extends { id: string }>(items: T[]): T[] {
   const seen = new Set<string>();

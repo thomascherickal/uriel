@@ -1,11 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { CheckCircle2, Search, X } from 'lucide-react';
 import type { PresetId, UserProfile } from '../../types';
-import { ROLE_PRESETS, type PresetCategory } from '../../data/presets';
-
-const PRESET_CATEGORIES: Array<'All' | PresetCategory> = [
-  'All', 'Creators & Media', 'Engineering & Security', 'C-Suite & Leadership', 'Consulting & Freelance', 'Academia & Students', 'General',
-];
+import { PRESET_CATEGORIES, ROLE_PRESETS, type PresetCategory } from '../../data/presets';
 
 interface PhaseIdentityProps {
   profile: UserProfile;
@@ -19,20 +15,27 @@ export const PhaseIdentity: React.FC<PhaseIdentityProps> = ({
   profile, selectedPresetIds, onTogglePreset, onClearPresets, onChangeProfile,
 }) => {
   const [search, setSearch] = useState('');
-  const [category, setCategory] = useState<'All' | PresetCategory>('All');
+  const [selectedCategories, setSelectedCategories] = useState<PresetCategory[]>([]);
+
+  const toggleCategory = (cat: PresetCategory) => {
+    setSelectedCategories((prev) => (prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]));
+  };
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return ROLE_PRESETS.filter((p) => {
-      if (category !== 'All' && p.category !== category) return false;
+      if (selectedCategories.length > 0 && !selectedCategories.includes(p.category)) return false;
       return !q || p.label.toLowerCase().includes(q) || p.tagline.toLowerCase().includes(q) || p.roleTitle.toLowerCase().includes(q);
     });
-  }, [search, category]);
+  }, [search, selectedCategories]);
+
+  const activePreset = ROLE_PRESETS.find((r) => r.id === selectedPresetIds[0]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-        <div className="eyebrow">Select One or Multiple Role Presets ({ROLE_PRESETS.length} Templates)</div>
-        <span className="pill pill-brass font-mono">{selectedPresetIds.length} Selected</span>
+        <div className="eyebrow">Select Roles &amp; Multiple Categories ({ROLE_PRESETS.length} Templates · {PRESET_CATEGORIES.length} Categories)</div>
+        <span className="pill pill-brass font-mono">{selectedPresetIds.length} Selected · {filtered.length} Shown</span>
       </div>
       {selectedPresetIds.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', padding: 8, borderRadius: 10, background: 'var(--bg-canvas)', border: '1px solid var(--border-hairline)' }}>
@@ -45,13 +48,22 @@ export const PhaseIdentity: React.FC<PhaseIdentityProps> = ({
           <button type="button" className="btn btn-sm" style={{ marginLeft: 'auto' }} onClick={onClearPresets}>Clear All</button>
         </div>
       )}
+      {activePreset && (
+        <pre style={{ margin: 0, padding: 10, borderRadius: 10, background: 'var(--bg-canvas)', border: '1px solid var(--border-hairline)', fontSize: '0.78rem', whiteSpace: 'pre-wrap', fontFamily: 'inherit', lineHeight: 1.5 }}>
+          {activePreset.detailedBrief}
+        </pre>
+      )}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <div style={{ position: 'relative', flex: '1 1 200px' }}>
           <Search size={14} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--ink-muted)' }} />
-          <input className="input" style={{ paddingLeft: 30 }} value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search 30 presets..." />
+          <input className="input" style={{ paddingLeft: 30 }} value={search} onChange={(e) => setSearch(e.target.value)} placeholder={`Search ${ROLE_PRESETS.length} presets...`} />
         </div>
-        <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
-          {PRESET_CATEGORIES.map((c) => <button key={c} type="button" className={`btn btn-sm ${category === c ? 'btn-primary' : ''}`} onClick={() => setCategory(c)}>{c}</button>)}
+        <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }} role="group" aria-label="Filter preset categories">
+          <button type="button" aria-pressed={selectedCategories.length === 0} className={`btn btn-sm ${selectedCategories.length === 0 ? 'btn-primary' : ''}`} onClick={() => setSelectedCategories([])}>All</button>
+          {PRESET_CATEGORIES.map((c) => {
+            const active = selectedCategories.includes(c);
+            return <button key={c} type="button" aria-pressed={active} className={`btn btn-sm ${active ? 'btn-primary' : ''}`} onClick={() => toggleCategory(c)}>{c}</button>;
+          })}
         </div>
       </div>
       <div className="grid-3" style={{ maxHeight: 270, overflowY: 'auto', paddingRight: 4 }}>

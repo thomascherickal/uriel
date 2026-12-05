@@ -3,7 +3,6 @@ import { createDefaultMcpConnectors } from '../mcpCatalog';
 import { createDefaultDailySchedule } from '../../services/scheduler';
 import { createDefaultSleepTimer } from '../../services/sleepTimer';
 import { createDefaultAiProviders } from './aiDefaults';
-import { DEFAULT_DAILY_EMAIL_DIGEST } from './emailDigest';
 
 export function createBlankSupervisorState(timezone = Intl.DateTimeFormat().resolvedOptions().timeZone): SupervisorState {
   return {
@@ -35,7 +34,7 @@ export function createBlankSupervisorState(timezone = Intl.DateTimeFormat().reso
     weeklyQuotas: [],
     habits: [],
     timeBlocks: [],
-    gmailDigest: DEFAULT_DAILY_EMAIL_DIGEST,
+    gmailDigest: [],
     mcpConnectors: createDefaultMcpConnectors(),
     aiProviders: createDefaultAiProviders(),
     saturdayReviews: [],

@@ -4,8 +4,8 @@ import { fromBase64, PBKDF2_ITERATIONS, timingSafeEqual, toBase64 } from './enco
 const AUTH_STORAGE_KEY = 'ds_auth_accounts_v1';
 
 export const DEFAULT_OWNER_AUTH: AuthRecord = {
-  email: 'thomascherickal@gmail.com',
-  displayName: 'Thomas Cherickal',
+  email: 'owner@uriel.local',
+  displayName: 'Uriel Owner',
   tier: 'owner',
   licenseKey: 'DS-OWNER-2026-PRO',
   salt: '5UaXIii7kB0WRAhA4KPsqg==',

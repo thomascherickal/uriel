@@ -33,7 +33,7 @@ describe('localStorage error checking & file vault creation permission', () => {
     const onDecline = vi.fn();
     render(
       <VaultReloadModal
-        ownerEmail="thomascherickal@gmail.com"
+        ownerEmail="owner@uriel.local"
         hasStoreVaultFile={false}
         hasIndexedDbSnapshot={false}
         savedAt={null}

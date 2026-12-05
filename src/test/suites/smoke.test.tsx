@@ -20,7 +20,7 @@ describe('Smoke Tests — Critical Boot & Default Invariants', () => {
   it('mounts App on PaywallLogin with dark compass icon default and toggles theme cleanly', async () => {
     const user = userEvent.setup();
     render(<App />);
-    expect(screen.getByRole('heading', { name: /Uriel — My Digital Manager/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Uriel — My Digital Assistant/i })).toBeInTheDocument();
     expect(screen.getByAltText(/Uriel compass icon/i)).toHaveAttribute('src', '/icons/icon-dark.svg');
 
     await user.click(screen.getByRole('button', { name: /Toggle light and dark theme/i }));

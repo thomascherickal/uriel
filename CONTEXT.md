@@ -1,4 +1,4 @@
-# Uriel — My Digital Manager (`uriel-my-digital-manager`)
+# Uriel — My Digital Assistant (`uriel-my-digital-assistant`)
 
 Personal and universal goal-supervision domain that tracks hard deadlines, recurring commitments, daily execution blocks, encrypted vaults, and AI/MCP orchestration.
 

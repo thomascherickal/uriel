@@ -13,7 +13,7 @@ describe('standaloneBuilder', () => {
   it('creates default standalone config for dark and light themes and blank names', () => {
     const darkState = createThomasDefaultState();
     const darkCfg = createDefaultStandaloneConfig(darkState);
-    expect(darkCfg.appName).toBe("Thomas's Uriel");
+    expect(darkCfg.appName).toBe("Uriel's Uriel");
     expect(darkCfg.themeColor).toBe('#0B0F17');
 
     const lightState = {
@@ -28,7 +28,7 @@ describe('standaloneBuilder', () => {
   });
 
   it('slugifies app names and escapes HTML entities safely', () => {
-    expect(slugifyAppName("Thomas's Uriel!")).toBe('thomas-s-uriel');
+    expect(slugifyAppName("Uriel's App!")).toBe('uriel-s-app');
     expect(slugifyAppName('!!!')).toBe('digital-supervisor');
     expect(escapeHtml(`<script>"'&</script>`)).toBe('&lt;script&gt;&quot;&#39;&amp;&lt;/script&gt;');
   });
@@ -76,7 +76,7 @@ describe('standaloneBuilder', () => {
     const cfg = createDefaultStandaloneConfig(state);
     const html = buildStandaloneHtmlApp(state, cfg);
     expect(html).toContain('<!doctype html>');
-    expect(html).toContain('Thomas&#39;s Uriel');
+    expect(html).toContain('Uriel&#39;s Uriel');
     expect(html).not.toContain('sk-secret-must-not-leak');
     expect(html).not.toContain('mcp-secret-must-not-leak');
 
