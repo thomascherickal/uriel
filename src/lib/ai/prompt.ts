@@ -1,6 +1,8 @@
 import type { SupervisorState } from '../../types';
+import { resolveWorkspaceCustomization } from '../../services/customization/mutators';
 
 export function buildContextPrompt(state: SupervisorState, userPrompt: string): string {
+  const custom = resolveWorkspaceCustomization(state);
   const projectsText = state.projects
     .map(
       (p) =>
@@ -31,9 +33,11 @@ export function buildContextPrompt(state: SupervisorState, userPrompt: string): 
     .map((m) => `- [${m.priority.toUpperCase()}] ${m.subject} (${m.from}) -> ${m.actionRequired}`)
     .join('\n');
 
-  return `You are ${state.profile.name}'s Digital Supervisor (Persona: ${state.profile.coachingPersona}).
+  return `You are ${state.profile.name}'s Digital Assistant (Persona: ${state.profile.coachingPersona}).
 Role: ${state.profile.roleTitle}
+Directive: ${custom.aiSystemDirective}
 Working Hours: ${state.profile.workStart}–${state.profile.workEnd} (${state.profile.timezone})
+Focus Sprint: ${custom.focusSprintMinutes}m (${custom.breakMinutes}m break) · Priority Keywords: ${custom.inboxPriorityKeywords.join(', ')}
 
 ANCHOR PROJECTS & DEADLINES:
 ${projectsText || 'None yet'}
@@ -88,6 +92,6 @@ export function buildOfflineBriefing(state: SupervisorState, userPrompt: string)
       ? urgentMail.map((m) => `- **${m.subject}** (${m.pillarTag}): ${m.actionRequired}`)
       : ['- No urgent unhandled emails in your digest.']),
     '',
-    '*Tip: Add your API key in the AI Hub (Claude & Gemini are pre-selected as dual defaults) to run live LLM reasoning.*',
+    '*Tip: Connect an AI provider or local LLM in the AI Hub (defaults to none until enabled) to run live reasoning.*',
   ].join('\n');
 }

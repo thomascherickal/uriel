@@ -22,7 +22,7 @@ export function createExtraAiProviders(): AiProviderConfig[] {
       id: 'deepseek', name: 'DeepSeek', vendor: 'DeepSeek AI', defaultModel: 'deepseek-v4-pro',
       availableModels: ['deepseek-v4-pro', 'deepseek-v4-flash', 'deepseek-v4.1-flash'],
       modelsEndpointUrl: 'https://api.deepseek.com/v1/models', endpointUrl: 'https://api.deepseek.com/v1/chat/completions',
-      permissionGranted: true, customSystemDirective: 'Deep reasoning, Rust systems architecture, and high-throughput coding.',
+      customSystemDirective: 'Deep reasoning, Rust systems architecture, and high-throughput coding.',
     }),
     buildProvider({
       id: 'mistral', name: 'Mistral', vendor: 'Mistral AI', defaultModel: 'mistral-large-latest',

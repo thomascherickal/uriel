@@ -18,7 +18,7 @@ describe('aiClient Ollama & OpenAI-compatible providers', () => {
 
   it('calls OpenAI-compatible APIs (ChatGPT/Grok) and handles empty & HTTP errors', async () => {
     const state = createThomasDefaultState();
-    const chatgpt = { ...state.aiProviders.find((p) => p.id === 'chatgpt')!, apiKey: 'sk-test' };
+    const chatgpt = { ...state.aiProviders.find((p) => p.id === 'chatgpt')!, permissionGranted: true, apiKey: 'sk-test' };
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ choices: [{ message: { content: 'GPT!' } }] }) }));
     expect((await runSupervisorBriefing(chatgpt, state, 'Go')).summary).toBe('GPT!');
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) }));

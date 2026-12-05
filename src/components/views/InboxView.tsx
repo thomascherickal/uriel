@@ -5,13 +5,16 @@ import type { GmailDigestItem } from '../../types';
 interface InboxViewProps {
   email: string;
   items: GmailDigestItem[];
+  title?: string;
+  priorityKeywords?: string[];
   onToggleHandled: (id: string) => void;
   onAdd: (input: { subject: string; from: string; actionRequired: string }) => void;
 }
 
 const PRIORITY_RANK: Record<GmailDigestItem['priority'], number> = { urgent: 0, high: 1, normal: 2 };
+const EMPTY_KEYWORDS: string[] = [];
 
-export const InboxView: React.FC<InboxViewProps> = ({ email, items, onToggleHandled, onAdd }) => {
+export const InboxView: React.FC<InboxViewProps> = ({ email, items, title, priorityKeywords = EMPTY_KEYWORDS, onToggleHandled, onAdd }) => {
   const [subject, setSubject] = useState('');
   const [from, setFrom] = useState('');
   const [action, setAction] = useState('');
@@ -31,9 +34,15 @@ export const InboxView: React.FC<InboxViewProps> = ({ email, items, onToggleHand
   return (
     <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div className="card-header" style={{ marginBottom: 0 }}>
-        <div><div className="eyebrow">Connected Account: {email}</div><h2 style={{ fontSize: '1.25rem', marginTop: 2 }}>Daily Email Digest by Priority ({items.length})</h2></div>
+        <div><div className="eyebrow">Connected Account: {email}</div><h2 style={{ fontSize: '1.25rem', marginTop: 2 }}>{title ?? 'Daily Email Digest by Priority'} ({items.length})</h2></div>
         <span className="pill pill-cobalt font-mono">{items.filter((m) => !m.handled).length} Actionable</span>
       </div>
+      {priorityKeywords.length > 0 && (
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+          <span className="eyebrow">Role Priority Signals:</span>
+          {priorityKeywords.map((kw) => <span key={kw} className="pill pill-brass font-mono">{kw}</span>)}
+        </div>
+      )}
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
         <button type="button" className={`btn btn-sm ${filter === 'all' ? 'btn-primary' : ''}`} onClick={() => setFilter('all')}>All ({items.length})</button>
         <button type="button" className={`btn btn-sm ${filter === 'urgent' ? 'btn-primary' : ''}`} onClick={() => setFilter('urgent')}>Urgent ({counts.urgent})</button>

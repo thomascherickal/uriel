@@ -2,6 +2,7 @@ import type { SupervisorState } from '../../types';
 import { createDefaultMcpConnectors } from '../mcpCatalog';
 import { createDefaultDailySchedule } from '../../services/scheduler';
 import { createDefaultSleepTimer } from '../../services/sleepTimer';
+import { detectSystemTimezone } from '../../services/autoPopulate';
 import { syncMcpPermissionsForConnectedAi } from '../../services/mcpPermissions';
 import { createDefaultAiProviders } from './aiDefaults';
 import { THOMAS_PROJECTS, THOMAS_WEEKLY_QUOTAS } from './defaultCore';
@@ -24,7 +25,7 @@ export function createThomasDefaultState(): SupervisorState {
       roleTitle: 'Creator · Software Engineer · Strategist',
       presetId: 'polymath-creator',
       selectedPresetIds: ['polymath-creator'],
-      timezone: 'UTC',
+      timezone: detectSystemTimezone(),
       workStart: '06:30',
       workEnd: '20:30',
       coachingPersona: 'conductor',

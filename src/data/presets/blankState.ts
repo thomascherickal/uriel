@@ -2,13 +2,15 @@ import type { SupervisorState } from '../../types';
 import { createDefaultMcpConnectors } from '../mcpCatalog';
 import { createDefaultDailySchedule } from '../../services/scheduler';
 import { createDefaultSleepTimer } from '../../services/sleepTimer';
+import { detectDesktopNotificationsEnabled, detectPreferredTheme, detectSystemTimezone } from '../../services/autoPopulate';
 import { createDefaultAiProviders } from './aiDefaults';
 
-export function createBlankSupervisorState(timezone = Intl.DateTimeFormat().resolvedOptions().timeZone): SupervisorState {
+export function createBlankSupervisorState(timezone = detectSystemTimezone()): SupervisorState {
+  const dailySchedule = { ...createDefaultDailySchedule(), desktopNotifications: detectDesktopNotificationsEnabled() };
   return {
     version: 3,
     updatedAt: new Date().toISOString(),
-    theme: 'dark',
+    theme: detectPreferredTheme(),
     profile: {
       name: '',
       email: '',
@@ -38,7 +40,7 @@ export function createBlankSupervisorState(timezone = Intl.DateTimeFormat().reso
     mcpConnectors: createDefaultMcpConnectors(),
     aiProviders: createDefaultAiProviders(),
     saturdayReviews: [],
-    dailySchedule: createDefaultDailySchedule(),
+    dailySchedule,
     sleepTimer: createDefaultSleepTimer(),
     focusSessions: [],
     gistSync: { gistId: '', githubToken: '', lastSyncedAt: null },

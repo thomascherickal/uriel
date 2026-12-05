@@ -31,16 +31,18 @@ describe('slices, reports, presets, and mcpCatalog', () => {
     expect(JSON.parse(buildProgressReportJson(state, { Book: 80 }, 80)).avgScore).toBe(80);
 
     const providers = createDefaultAiProviders();
-    expect(getDefaultAiSummary(providers)).toBe('Claude + Gemini');
-    expect(getDefaultAiSummary(providers.map((p) => ({ ...p, isDefault: false })))).toBe('Claude + Gemini');
-    const one = toggleDefaultAiProvider(providers, 'gemini');
-    expect(getDefaultAiSummary(one)).toBe('Claude');
-    expect(getDefaultAiSummary(toggleDefaultAiProvider(one, 'claude'))).toBe('Claude');
-    expect(getDefaultAiSummary(toggleDefaultAiProvider(one, 'gemini'))).toBe('Claude + Gemini');
+    expect(getDefaultAiSummary(providers)).toBe('None');
+    const withClaude = toggleDefaultAiProvider(providers, 'claude');
+    expect(getDefaultAiSummary(withClaude)).toBe('Claude');
+    const withBoth = toggleDefaultAiProvider(withClaude, 'gemini');
+    expect(getDefaultAiSummary(withBoth)).toBe('Claude + Gemini');
+    const backToClaude = toggleDefaultAiProvider(withBoth, 'gemini');
+    expect(getDefaultAiSummary(backToClaude)).toBe('Claude');
+    expect(getDefaultAiSummary(toggleDefaultAiProvider(backToClaude, 'claude'))).toBe('None');
   });
 
-  it('ships 100 role presets across 10 categories, merges multi-select roles, and exports 108 MCP tools bridge JSON', () => {
-    expect(ROLE_PRESETS).toHaveLength(100);
+  it('ships 250 role presets across 25 categories, merges multi-select roles, and exports 108 MCP tools bridge JSON', () => {
+    expect(ROLE_PRESETS).toHaveLength(250);
     expect(mergeRolePresets([]).projects).toEqual([]);
     expect(mergeRolePresets(['custom']).projects).toEqual([]);
     expect(mergeRolePresets(['nonexistent' as never]).roleTitle).toBe('Personal Uriel');

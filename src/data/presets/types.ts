@@ -1,4 +1,4 @@
-import type { AiProviderId, AnchorProject, DailyHabit, McpConnector, PresetId, ThemeMode, TimeBlock, UserProfile, WeeklyQuota } from '../../types';
+import type { AiProviderId, AnchorProject, DailyHabit, McpConnector, PresetId, ScreenKey, SleepReminderStyle, ThemeMode, TimeBlock, UserProfile, WeeklyQuota, WorkspaceCustomization } from '../../types';
 
 export const PRESET_CATEGORIES = [
   'Creators & Media',
@@ -11,6 +11,21 @@ export const PRESET_CATEGORIES = [
   'Finance & Investing',
   'Musicians',
   'Operations & Makers',
+  'Sales & Revenue',
+  'Marketing & Brand',
+  'Design & Visual Arts',
+  'Product & Project Mgmt',
+  'Science & Biotech',
+  'Education & Coaching',
+  'Sports & Performance',
+  'Trades & Field Craft',
+  'Aviation, Marine & Logistics',
+  'Hospitality, Culinary & Travel',
+  'Legal',
+  'Freelance',
+  'Consultant',
+  'Nonprofit & Civic Impact',
+  'HR, Recruiting & People Ops',
 ] as const;
 
 export type PresetCategory = (typeof PRESET_CATEGORIES)[number];
@@ -22,11 +37,19 @@ export interface PresetAppCustomization {
   workEnd: string;
   dailyCheckInTime: string;
   dailyReviewTime: string;
+  checkInDaysOfWeek: number[];
   bedtimeStart: string;
   bedtimeEnd: string;
+  sleepReminderStyle: SleepReminderStyle;
+  dimUiDuringSleep: boolean;
+  windDownChecklist: string[];
+  focusSprintMinutes: number;
+  defaultLandingView: ScreenKey;
+  saturdayPillars: string[];
   recommendedAiIds: AiProviderId[];
   recommendedMcpCategories: McpConnector['category'][];
   customWidgets: UserProfile['customWidgets'];
+  workspace: WorkspaceCustomization;
 }
 
 export interface RolePresetTemplate {

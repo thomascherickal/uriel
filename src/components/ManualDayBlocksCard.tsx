@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Clock, Lock, Plus, Trash2 } from 'lucide-react';
 import type { TimeBlock } from '../types';
+import { suggestNextBlockWindow } from '../services/autoPopulate';
 import { TreeNodeCard } from './common/TreeNodeCard';
 
 interface ManualDayBlocksCardProps {
@@ -13,14 +14,18 @@ interface ManualDayBlocksCardProps {
 export const ManualDayBlocksCard: React.FC<ManualDayBlocksCardProps> = ({
   blocks, onAdd, onUpdate, onDelete,
 }) => {
+  const suggested = suggestNextBlockWindow(blocks);
   const [title, setTitle] = useState('');
-  const [start, setStart] = useState('10:30');
-  const [end, setEnd] = useState('11:30');
+  const [start, setStart] = useState(suggested.start);
+  const [end, setEnd] = useState(suggested.end);
   const [pillar, setPillar] = useState('Deep Work');
 
   const handleAdd = () => {
     if (!title.trim()) return;
+    const nextBlocks = [...blocks, { id: 'tmp', title: title.trim(), start, end, pillar }];
     onAdd({ title: title.trim(), start, end, pillar, locked: false, done: false, frequency: 'daily' });
+    const nextSlot = suggestNextBlockWindow(nextBlocks);
+    setStart(nextSlot.start); setEnd(nextSlot.end);
     setTitle('');
   };
 

@@ -57,18 +57,16 @@ export function buildProgressReportJson(
 
 export function getDefaultAiSummary(providers: AiProviderConfig[]): string {
   const defaults = providers.filter((p) => p.isDefault).map((p) => p.name);
-  return defaults.length > 0 ? defaults.join(' + ') : 'Claude + Gemini';
+  return defaults.length > 0 ? defaults.join(' + ') : 'None';
 }
 
 export function toggleDefaultAiProvider(
   providers: AiProviderConfig[],
   targetId: AiProviderId
 ): AiProviderConfig[] {
-  const activeDefaults = providers.filter((p) => p.isDefault);
   return providers.map((p) => {
     if (p.id !== targetId) return p;
     const nextDefault = !p.isDefault;
-    if (!nextDefault && activeDefaults.length <= 1) return p;
     return { ...p, isDefault: nextDefault, permissionGranted: nextDefault ? true : p.permissionGranted };
   });
 }

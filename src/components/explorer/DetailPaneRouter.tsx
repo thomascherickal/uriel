@@ -9,6 +9,7 @@ import {
 import { createDefaultDailySchedule } from '../../services/scheduler';
 import { createDefaultSleepTimer } from '../../services/sleepTimer';
 import { syncMcpPermissionsForConnectedAi } from '../../services/mcpPermissions';
+import { resolveWorkspaceCustomization } from '../../services/customization/mutators';
 import type { ExplorerNodeTarget } from '../../services/explorerTree';
 import { CommandRail } from '../CommandRail';
 import { GoalProjectCard } from '../views/GoalProjectCard';
@@ -23,6 +24,7 @@ import { ManualDayBlocksCard } from '../ManualDayBlocksCard';
 import { SetupWizard } from '../SetupWizard';
 import { EncryptedSyncCard } from '../sync/EncryptedSyncCard';
 import { StandaloneBuilderCard } from '../StandaloneBuilderCard';
+import { CustomizationStudio } from '../customization/CustomizationStudio';
 import { OverviewSingleCard } from './OverviewSingleCard';
 import { SingleAiProviderCard } from './SingleAiProviderCard';
 import { SingleMcpCategoryCard } from './SingleMcpCategoryCard';
@@ -35,6 +37,7 @@ interface DetailPaneRouterProps {
   canInstallPwa: boolean;
   onSelectTarget: (t: ExplorerNodeTarget) => void;
   onChangeState: React.Dispatch<React.SetStateAction<SupervisorState>>;
+  onAskAi?: (prompt: string) => void;
   onRunCheckInNow: () => void;
   onInstallPwa: () => void;
   onWizardDone: () => void;
@@ -44,9 +47,10 @@ interface DetailPaneRouterProps {
 }
 
 export const DetailPaneRouter: React.FC<DetailPaneRouterProps> = (props) => {
-  const { target, state, focusMinutes, canInstallPwa, onSelectTarget, onChangeState, onRunCheckInNow, onInstallPwa, onWizardDone, onPushGist, onPullAndMergeGist, onMergeLocalDiskFile } = props;
+  const { target, state, focusMinutes, canInstallPwa, onSelectTarget, onChangeState, onAskAi, onRunCheckInNow, onInstallPwa, onWizardDone, onPushGist, onPullAndMergeGist, onMergeLocalDiskFile } = props;
+  const custom = resolveWorkspaceCustomization(state);
   switch (target.kind) {
-    case 'overview': return <OverviewSingleCard state={state} onSelectTarget={onSelectTarget} />;
+    case 'overview': return <OverviewSingleCard state={state} onSelectTarget={onSelectTarget} onAskAi={onAskAi} />;
     case 'rail': return <CommandRail state={state} onToggleTimeBlock={(id) => onChangeState((s) => toggleTimeBlockInState(s, id))} onToggleMilestone={(pid, mid) => onChangeState((s) => toggleMilestoneInState(s, pid, mid))} onUpdateTimeBlock={(id, p) => onChangeState((s) => updateTimeBlockInState(s, id, p))} onUpdateMilestone={(pid, mid, p) => onChangeState((s) => updateMilestoneInState(s, pid, mid, p))} />;
     case 'focus': return <FocusCockpit state={state} initialMinutes={focusMinutes} onChangeState={(next) => onChangeState(next)} />;
     case 'project': {
@@ -62,8 +66,9 @@ export const DetailPaneRouter: React.FC<DetailPaneRouterProps> = (props) => {
     case 'ai-provider': return <SingleAiProviderCard state={state} providerId={target.providerId} onChangeProviders={(aiProviders) => onChangeState((s) => ({ ...s, aiProviders, mcpConnectors: syncMcpPermissionsForConnectedAi(aiProviders, s.mcpConnectors) }))} />;
     case 'mcp-permissions': return <McpPermissionsSingleCard providers={state.aiProviders} connectors={state.mcpConnectors} onChange={(mcpConnectors) => onChangeState((s) => ({ ...s, mcpConnectors }))} />;
     case 'mcp-category': return <SingleMcpCategoryCard key={target.category} category={target.category} connectors={state.mcpConnectors} onChange={(mcpConnectors) => onChangeState((s) => ({ ...s, mcpConnectors }))} />;
-    case 'inbox': return <InboxView email={state.profile.email} items={state.gmailDigest} onToggleHandled={(id) => onChangeState((s) => toggleGmailHandledInState(s, id))} onAdd={(i) => onChangeState((s) => addGmailDigestItemInState(s, i))} />;
+    case 'inbox': return <InboxView email={state.profile.email} items={state.gmailDigest} title={custom.labels.inboxLabel} priorityKeywords={custom.inboxPriorityKeywords} onToggleHandled={(id) => onChangeState((s) => toggleGmailHandledInState(s, id))} onAdd={(i) => onChangeState((s) => addGmailDigestItemInState(s, i))} />;
     case 'wizard': return <SetupWizard state={state} onApplyWizard={(patch) => onChangeState((s) => ({ ...s, ...patch }))} onFinish={onWizardDone} />;
+    case 'customization': return <CustomizationStudio state={state} onChangeState={(next) => onChangeState(next)} />;
     case 'standalone': return <StandaloneBuilderCard state={state} canInstallPwa={canInstallPwa} onTriggerPwaInstall={onInstallPwa} />;
     case 'settings': return <EncryptedSyncCard config={state.gistSync ?? { gistId: '', githubToken: '', lastSyncedAt: null }} onChangeConfig={(gistSync) => onChangeState((s) => ({ ...s, gistSync }))} onPushGist={onPushGist} onPullAndMergeGist={onPullAndMergeGist} onMergeLocalDiskFile={onMergeLocalDiskFile} />;
   }

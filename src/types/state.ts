@@ -1,4 +1,5 @@
 import type { ThemeMode, UserProfile } from './core';
+import type { WorkspaceCustomization } from './customization';
 import type { SleepTimerConfig } from './sleep';
 import type {
   AnchorProject,
@@ -71,6 +72,7 @@ export interface SupervisorState {
   sleepTimer?: SleepTimerConfig;
   focusSessions?: FocusSession[];
   gistSync?: GistSyncConfig;
+  customization?: WorkspaceCustomization;
   paypalConfig: PayPalConfig;
 }
 

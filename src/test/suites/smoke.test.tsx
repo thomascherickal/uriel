@@ -9,7 +9,7 @@ describe('Smoke Tests — Critical Boot & Default Invariants', () => {
     const state = createThomasDefaultState();
     expect(state.theme).toBe('dark');
     expect(state.aiProviders.length).toBeGreaterThanOrEqual(13);
-    expect(state.aiProviders.filter((p) => p.isDefault).map((p) => p.id)).toEqual(['claude', 'gemini']);
+    expect(state.aiProviders.filter((p) => p.isDefault).map((p) => p.id)).toEqual([]);
     expect(state.mcpConnectors.length).toBeGreaterThanOrEqual(108);
     expect(state.dailySchedule.timeOfDay).toBe('10:00');
     expect(state.dailySchedule.reviewTimeOfDay).toBe('16:00');

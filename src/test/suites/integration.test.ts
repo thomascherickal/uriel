@@ -53,7 +53,10 @@ describe('Integration Tests — Cross-Module Pipelines', () => {
 
   it('flows Connected AI Providers -> MCP Permissions -> Exported MCP Bridge JSON', () => {
     const state = createThomasDefaultState();
-    const synced = syncMcpPermissionsForConnectedAi(state.aiProviders, state.mcpConnectors);
+    const enabledAi = state.aiProviders.map((p) =>
+      p.id === 'claude' || p.id === 'gemini' ? { ...p, isDefault: true, permissionGranted: true } : p
+    );
+    const synced = syncMcpPermissionsForConnectedAi(enabledAi, state.mcpConnectors);
     const bridge = JSON.parse(buildAntigravityMcpBridgeJson(synced));
     const activeIds = bridge.activeServers.map((s: { id: string }) => s.id);
     expect(activeIds).toContain('claude-code');

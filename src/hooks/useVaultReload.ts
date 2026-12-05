@@ -3,6 +3,7 @@ import type { AuthRecord, ScreenKey, SupervisorState } from '../types';
 import { createBlankSupervisorState } from '../data/presets';
 import { DEFAULT_OWNER_AUTH, decryptVault, loadEncryptedVaultFromIndexedDB, loadVaultFromDisk } from '../lib/crypto';
 import { ensureDefaultPersistentVault, readDefaultStoreVault } from '../lib/vaultStore';
+import { autoPopulateSupervisorState } from '../services/autoPopulate';
 
 const IS_VITE_DEV = import.meta.env.MODE === 'development';
 
@@ -25,7 +26,8 @@ export function useVaultReload(
   useEffect(() => {
     if (!IS_VITE_DEV || devBootedRef.current) return;
     devBootedRef.current = true;
-    void ensureDefaultPersistentVault(createBlankSupervisorState(), 'dev-creator-session', DEFAULT_OWNER_AUTH.email)
+    const devBlank = autoPopulateSupervisorState(createBlankSupervisorState(), { account: DEFAULT_OWNER_AUTH });
+    void ensureDefaultPersistentVault(devBlank, 'dev-creator-session', DEFAULT_OWNER_AUTH.email)
       .then((init) => { if (init.created) { setLastSavedAt(init.savedAt); flashStatus('Initialized minimal store/vault.dsv for 6-Phase Setup'); } })
       .catch(() => undefined);
   }, [setLastSavedAt, flashStatus]);
@@ -33,8 +35,8 @@ export function useVaultReload(
   const handleAuthenticated = async (auth: AuthRecord, rawPwd: string, isNewUser: boolean) => {
     setAccount(auth); setSessionPassword(rawPwd);
     if (isNewUser) {
-      const fresh = createBlankSupervisorState();
-      fresh.profile = { ...fresh.profile, name: auth.displayName, email: auth.email, setupCompleted: false };
+      const fresh = autoPopulateSupervisorState(createBlankSupervisorState(), { account: auth });
+      fresh.profile = { ...fresh.profile, setupCompleted: false };
       setState(fresh); setScreen('wizard'); setShowReloadModal(false);
       const init = await ensureDefaultPersistentVault(fresh, rawPwd, auth.email).catch(() => null);
       if (init?.created) { setLastSavedAt(init.savedAt); flashStatus('Created minimal store/vault.dsv for 6-Phase Setup'); }
@@ -60,7 +62,7 @@ export function useVaultReload(
         : source === 'idb' ? await loadEncryptedVaultFromIndexedDB(account.email)
         : await loadVaultFromDisk();
       if (!env) { setShowReloadModal(false); return; }
-      setState(await decryptVault(env, sessionPassword));
+      setState(autoPopulateSupervisorState(await decryptVault(env, sessionPassword), { account }));
       setLastSavedAt(env.savedAt); setShowReloadModal(false);
       flashStatus(`Decrypted vault restored (${source})`);
     } catch (err) {
@@ -72,8 +74,8 @@ export function useVaultReload(
     if (!account || !sessionPassword) return;
     setReloadBusy(true); setReloadError(null);
     try {
-      const fresh = createBlankSupervisorState();
-      fresh.profile = { ...fresh.profile, name: account.displayName, email: account.email, setupCompleted: false };
+      const fresh = autoPopulateSupervisorState(createBlankSupervisorState(), { account });
+      fresh.profile = { ...fresh.profile, setupCompleted: false };
       const init = await ensureDefaultPersistentVault(fresh, sessionPassword, account.email);
       setState(fresh); setScreen('wizard'); setLastSavedAt(init.savedAt); setShowReloadModal(false);
       flashStatus('Created minimal store/vault.dsv for 6-Phase Setup');

@@ -16,6 +16,7 @@ export type ExplorerNodeTarget =
   | { kind: 'mcp-category'; category: McpConnector['category'] }
   | { kind: 'inbox' }
   | { kind: 'wizard' }
+  | { kind: 'customization' }
   | { kind: 'settings' }
   | { kind: 'standalone' };
 
@@ -55,6 +56,7 @@ export function getSliceKeyForTarget(target: ExplorerNodeTarget): ScreenKey {
     case 'mcp-category': return 'mcp';
     case 'inbox': return 'inbox';
     case 'wizard': return 'wizard';
+    case 'customization':
     case 'settings':
     case 'standalone': return 'settings';
     default: return 'command';

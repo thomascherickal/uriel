@@ -45,7 +45,7 @@ export const PhaseMcpAndAi: React.FC<PhaseMcpAndAiProps> = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div className="grid-2">
         <div className="field">
-          <label>Default AI Engines (Claude &amp; Gemini Pre-Selected)</label>
+          <label>Default AI Engines (Opt-In — None Pre-Selected)</label>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {aiProviders.map((p) => {
               const active = defaultAiIds.includes(p.id);

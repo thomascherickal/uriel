@@ -10,7 +10,7 @@ interface UseAssistantAndVoiceArgs {
   activeScreen: ScreenKey;
   setState: React.Dispatch<React.SetStateAction<SupervisorState>>;
   setTarget: React.Dispatch<React.SetStateAction<ExplorerNodeTarget>>;
-  setFocusMinutes: React.Dispatch<React.SetStateAction<number>>;
+  setFocusMinutes: (minutes: number) => void;
   saveSlice: (screen: ScreenKey) => Promise<void>;
   flashStatus: (msg: string) => void;
 }

@@ -49,8 +49,9 @@ describe('Regression Tests — Guarding Fixed Defects & Invariants', () => {
     }
     const gcal = state.mcpConnectors.find((c) => c.id === 'gcalendar');
     expect(gcal?.connected).toBe(false);
-    expect(countVendorProducts(state.mcpConnectors, 'claude').enabled).toBe(countVendorProducts(state.mcpConnectors, 'claude').total);
-    expect(countVendorProducts(state.mcpConnectors, 'gemini').enabled).toBe(countVendorProducts(state.mcpConnectors, 'gemini').total);
+    expect(state.aiProviders.filter((p) => p.isDefault)).toHaveLength(0);
+    expect(countVendorProducts(state.mcpConnectors, 'claude').total).toBeGreaterThanOrEqual(3);
+    expect(countVendorProducts(state.mcpConnectors, 'gemini').total).toBeGreaterThanOrEqual(9);
   });
 
   it('guards light mode base light-grey (#d9dde3) and ensures all other light-theme hex colors are darker or equal', () => {

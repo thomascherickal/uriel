@@ -19,28 +19,34 @@ describe('Multi-Category Preset Selection & Musicians Category UI', () => {
       />
     );
 
-    expect(screen.getByText(/0 Selected · 100 Shown/i)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Legal, Policy & Civic/i })).not.toBeInTheDocument();
+    expect(screen.getByText(/0 Selected · 250 Shown/i)).toBeInTheDocument();
 
+    const legalBtn = screen.getByRole('button', { name: /^Legal$/i });
+    const freelanceBtn = screen.getByRole('button', { name: /^Freelance$/i });
+    const consultantBtn = screen.getByRole('button', { name: /^Consultant$/i });
     const musiciansBtn = screen.getByRole('button', { name: /^Musicians$/i });
-    const engBtn = screen.getByRole('button', { name: /^Engineering & Security$/i });
+
+    await user.click(legalBtn);
+    expect(legalBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/0 Selected · 10 Shown/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Corporate & M&A Attorney/i })).toBeInTheDocument();
+
+    await user.click(freelanceBtn);
+    await user.click(consultantBtn);
+    expect(screen.getByText(/0 Selected · 30 Shown/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Freelance Full-Stack Developer/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Cybersecurity & vCISO Consultant/i })).toBeInTheDocument();
 
     await user.click(musiciansBtn);
     expect(musiciansBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/0 Selected · 10 Shown/i)).toBeInTheDocument();
+    expect(screen.getByText(/0 Selected · 40 Shown/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Classical Violinist/i })).toBeInTheDocument();
 
-    await user.click(engBtn);
-    expect(engBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/0 Selected · 20 Shown/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Classical Violinist/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Rust Systems Engineer/i })).toBeInTheDocument();
-
-    await user.click(musiciansBtn);
-    expect(musiciansBtn).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.getByText(/0 Selected · 10 Shown/i)).toBeInTheDocument();
+    await user.click(legalBtn);
+    expect(legalBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByText(/0 Selected · 30 Shown/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /^All$/i }));
-    expect(screen.getByText(/0 Selected · 100 Shown/i)).toBeInTheDocument();
+    expect(screen.getByText(/0 Selected · 250 Shown/i)).toBeInTheDocument();
   });
 });

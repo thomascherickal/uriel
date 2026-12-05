@@ -25,9 +25,10 @@ describe('100% branch coverage for Trial, Local AI, Assistant, and Speech', () =
 
   it('covers pickAssistantProvider, CLI error/empty branches, and askAiAssistant live + fallback', async () => {
     const state = createThomasDefaultState();
+    const withDefaults = state.aiProviders.map((p) => (p.id === 'claude' ? { ...p, isDefault: true, permissionGranted: true } : p));
     expect(pickAssistantProvider([], 'auto')).toBeNull();
-    expect(pickAssistantProvider(state.aiProviders, 'auto')?.isDefault).toBe(true);
-    const noDefault = state.aiProviders.map((p) => ({ ...p, isDefault: false }));
+    expect(pickAssistantProvider(withDefaults, 'auto')?.isDefault).toBe(true);
+    const noDefault = withDefaults.map((p) => ({ ...p, isDefault: false }));
     expect(pickAssistantProvider(noDefault, 'auto')?.permissionGranted).toBe(true);
     const nonePermitted = state.aiProviders.map((p) => ({ ...p, permissionGranted: false, isDefault: false }));
     expect(pickAssistantProvider(nonePermitted, 'auto')?.id).toBe(state.aiProviders[0].id);
@@ -43,7 +44,7 @@ describe('100% branch coverage for Trial, Local AI, Assistant, and Speech', () =
     const unpermitted = await askAiAssistant({ ...state, aiProviders: nonePermitted }, 'Overview', 'status', 'auto');
     expect(unpermitted.providerName).toBe('Uriel Offline Supervisor');
 
-    const ok = await askAiAssistant(state, 'Overview', 'status', 'auto');
+    const ok = await askAiAssistant({ ...state, aiProviders: withDefaults }, 'Overview', 'status', 'auto');
     expect(ok.summary.length).toBeGreaterThan(0);
 
     const enabledLlama = state.aiProviders.map((p) => (p.id === 'llamacpp' ? { ...p, permissionGranted: true } : p));

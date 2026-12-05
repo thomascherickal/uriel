@@ -7,7 +7,7 @@ describe('aiClient core & Claude/Gemini', () => {
 
   it('rejects without permission and runs offline engine when key is blank', async () => {
     const state = createThomasDefaultState();
-    const claude = state.aiProviders.find((p) => p.id === 'claude')!;
+    const claude = { ...state.aiProviders.find((p) => p.id === 'claude')!, permissionGranted: true };
     await expect(runSupervisorBriefing({ ...claude, permissionGranted: false }, state, 'Hi')).rejects.toThrow(/Permission/i);
 
     const res = await runSupervisorBriefing(claude, state, 'Plan today');
@@ -22,7 +22,7 @@ describe('aiClient core & Claude/Gemini', () => {
 
   it('calls Claude and Gemini live APIs including empty & error branches', async () => {
     const state = createThomasDefaultState();
-    const claude = { ...state.aiProviders.find((p) => p.id === 'claude')!, apiKey: 'sk-ant' };
+    const claude = { ...state.aiProviders.find((p) => p.id === 'claude')!, permissionGranted: true, apiKey: 'sk-ant' };
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ content: [{ text: 'Claude!' }, {}] }) }));
     expect((await runSupervisorBriefing(claude, state, 'Go')).summary).toContain('Claude!');
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) }));
@@ -30,7 +30,7 @@ describe('aiClient core & Claude/Gemini', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 401 }));
     await expect(runSupervisorBriefing(claude, state, 'Go')).rejects.toThrow(/HTTP 401/);
 
-    const gemini = { ...state.aiProviders.find((p) => p.id === 'gemini')!, apiKey: 'AIza' };
+    const gemini = { ...state.aiProviders.find((p) => p.id === 'gemini')!, permissionGranted: true, apiKey: 'AIza' };
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: 'Gemini!' }, {}] } }] }) }));
     expect((await runSupervisorBriefing(gemini, state, 'Go')).summary).toContain('Gemini!');
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) }));

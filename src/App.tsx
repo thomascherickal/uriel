@@ -4,6 +4,7 @@ import { createBlankSupervisorState, createThomasDefaultState } from './data/pre
 import { createDefaultDailySchedule, recordCheckInCompletion, recordDailyReviewCompletion, snoozeSchedule } from './services/scheduler';
 import { acknowledgeSleepReminder, createDefaultSleepTimer, snoozeSleepReminder } from './services/sleepTimer';
 import { syncGlobalTimings } from './services/timingSync';
+import { resolveWorkspaceCustomization } from './services/customization/mutators';
 import { getLabelForTarget, getSliceKeyForTarget, resolveTargetForScreen, type ExplorerNodeTarget } from './services/explorerTree';
 import { createVaultActionHandlers } from './hooks/useVaultActions';
 import { useVaultReload } from './hooks/useVaultReload';
@@ -26,18 +27,16 @@ interface BeforeInstallPromptEvent extends Event { prompt: () => Promise<void>; 
 
 export const App: React.FC = () => {
   const [state, setRawState] = useState<SupervisorState>(() => (import.meta.env.MODE === 'test' ? createThomasDefaultState() : createBlankSupervisorState()));
-  const setState: React.Dispatch<React.SetStateAction<SupervisorState>> = useCallback(
-    (updater) => setRawState((prev) => syncGlobalTimings(prev, typeof updater === 'function' ? updater(prev) : updater)),
-    []
-  );
+  const setState: React.Dispatch<React.SetStateAction<SupervisorState>> = useCallback((u) => setRawState((p) => syncGlobalTimings(p, typeof u === 'function' ? u(p) : u)), []);
   const [target, setTarget] = useState<ExplorerNodeTarget>(() => (import.meta.env.MODE === 'test' ? { kind: 'overview' } : { kind: 'wizard' }));
-  const [focusMinutes, setFocusMinutes] = useState(25);
+  const [focusOverride, setFocusMinutes] = useState<number | null>(null);
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
   const [checkInMode, setCheckInMode] = useState<'checkin' | 'review' | null>(null);
   const activeSchedule = state.dailySchedule ?? createDefaultDailySchedule();
   const activeSleep = state.sleepTimer ?? createDefaultSleepTimer();
+  const custom = resolveWorkspaceCustomization(state);
   const activeScreen = getSliceKeyForTarget(target);
 
   const flashStatus = (msg: string) => { setStatusMessage(msg); window.setTimeout(() => setStatusMessage((c) => (c === msg ? null : c)), 4000); };
@@ -49,15 +48,15 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     document.documentElement.dataset.theme = state.theme;
+    document.documentElement.dataset.accent = custom.accentPalette;
+    document.documentElement.dataset.density = custom.layoutDensity;
     const iconHref = state.theme === 'light' ? '/icons/icon-light.svg' : '/icons/icon-dark.svg';
     document.querySelectorAll<HTMLLinkElement>('link[rel="icon"], link[rel="apple-touch-icon"]').forEach((el) => { el.href = iconHref; });
-  }, [state.theme]);
-
+  }, [state.theme, custom.accentPalette, custom.layoutDensity]);
   useEffect(() => {
     const onInstall = (e: Event) => { e.preventDefault(); setInstallEvent(e as BeforeInstallPromptEvent); };
     const onKey = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ai.setShowPalette((v) => !v); } };
-    window.addEventListener('beforeinstallprompt', onInstall);
-    window.addEventListener('keydown', onKey);
+    window.addEventListener('beforeinstallprompt', onInstall); window.addEventListener('keydown', onKey);
     return () => { window.removeEventListener('beforeinstallprompt', onInstall); window.removeEventListener('keydown', onKey); };
   }, [ai]);
 
@@ -87,7 +86,7 @@ export const App: React.FC = () => {
         <div className="stage-body">
           {showSleepBanner && <SleepReminderBanner config={activeSleep} onSnooze={() => setState((s) => ({ ...s, sleepTimer: snoozeSleepReminder(s.sleepTimer ?? createDefaultSleepTimer()) }))} onAcknowledge={() => { setState((s) => ({ ...s, sleepTimer: acknowledgeSleepReminder(s.sleepTimer ?? createDefaultSleepTimer()) })); flashStatus('Good night — sleep wind-down acknowledged.'); }} onOpenSettings={() => setTarget({ kind: 'sleep' })} />}
           <ScreenPersistenceBar screenKey={activeScreen} screenLabel={activeLabel} lastSavedAt={lastSavedAt} statusMessage={statusMessage} onSaveSlice={actions.saveSlice} onLoadSlice={actions.loadSlice} onResetSlice={actions.resetSlice} onExportDiskVault={actions.exportDisk} onImportDiskVault={() => void actions.importDisk(false)} />
-          <DetailPaneRouter target={target} state={state} focusMinutes={focusMinutes} canInstallPwa={Boolean(installEvent)} onSelectTarget={setTarget} onChangeState={setState} onRunCheckInNow={() => setCheckInMode('checkin')} onInstallPwa={promptInstall} onWizardDone={() => { setTarget({ kind: 'overview' }); flashStatus('6-Phase Setup applied!'); }} onPushGist={actions.pushGist} onPullAndMergeGist={actions.pullAndMergeGist} onMergeLocalDiskFile={() => actions.importDisk(true)} />
+          <DetailPaneRouter target={target} state={state} focusMinutes={focusOverride ?? custom.focusSprintMinutes} canInstallPwa={Boolean(installEvent)} onSelectTarget={setTarget} onChangeState={setState} onAskAi={ai.openAiWith} onRunCheckInNow={() => setCheckInMode('checkin')} onInstallPwa={promptInstall} onWizardDone={() => { setTarget({ kind: 'overview' }); flashStatus('6-Phase Setup applied!'); }} onPushGist={actions.pushGist} onPullAndMergeGist={actions.pullAndMergeGist} onMergeLocalDiskFile={() => actions.importDisk(true)} />
         </div>
       </main>
       {ai.showAssistant && <AiAssistantDrawer state={state} activeLabel={activeLabel} initialPrompt={ai.assistantPrompt} onClose={ai.closeAssistant} />}

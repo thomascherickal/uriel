@@ -2,14 +2,13 @@ import React, { useMemo, useState } from 'react';
 import { CalendarCheck, Download, FileText, Printer, Save } from 'lucide-react';
 import type { SaturdayReview, SupervisorState } from '../types';
 import { buildProgressReportJson, buildProgressReportMarkdown, computeCompositeScore } from '../services/supervisorState';
+import { resolveWorkspaceCustomization } from '../services/customization/mutators';
 import { SaturdayLedgerCard } from './SaturdayLedgerCard';
 
 interface SaturdayReportProps {
   state: SupervisorState;
   onAddReview: (review: SaturdayReview) => void;
 }
-
-const DEFAULT_PILLARS = ['Book (Dec 31)', 'Sentinel-RAG (Dec 15)', 'Apps & Articles (2+2)', 'Rust Systems Track', 'Fitness (600 Skips + 4pm)', 'Violin (2h/day)', 'Gmail & Comms'];
 
 function downloadFile(content: string, filename: string, mime: string) {
   const blob = new Blob([content], { type: mime });
@@ -19,11 +18,12 @@ function downloadFile(content: string, filename: string, mime: string) {
 }
 
 export const SaturdayReport: React.FC<SaturdayReportProps> = ({ state, onAddReview }) => {
+  const custom = resolveWorkspaceCustomization(state);
   const [mountDate] = useState(() => new Date());
   const todayIso = mountDate.toISOString().slice(0, 10);
   const isSaturday = mountDate.getDay() === 6;
   const [scores, setScores] = useState<Record<string, number>>(() =>
-    state.saturdayReviews[0] ? { ...state.saturdayReviews[0].pillarScores } : Object.fromEntries(DEFAULT_PILLARS.map((p) => [p, 70]))
+    state.saturdayReviews[0] ? { ...state.saturdayReviews[0].pillarScores } : Object.fromEntries(custom.saturdayPillars.map((p) => [p, 70]))
   );
   const [wins, setWins] = useState('');
   const [blockers, setBlockers] = useState('');
@@ -49,7 +49,7 @@ export const SaturdayReport: React.FC<SaturdayReportProps> = ({ state, onAddRevi
           <div>
             <div className="eyebrow">Weekly Governance · {isSaturday ? 'TODAY IS SATURDAY' : 'Auto-highlighted every Saturday'}</div>
             <h2 style={{ fontSize: '1.3rem', marginTop: 2, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <CalendarCheck size={20} style={{ color: 'var(--accent-brass)' }} /> Saturday Goal-Setting &amp; Progress Reports
+              <CalendarCheck size={20} style={{ color: 'var(--accent-brass)' }} /> {custom.labels.reviewLabel}
             </h2>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }} className="no-print">

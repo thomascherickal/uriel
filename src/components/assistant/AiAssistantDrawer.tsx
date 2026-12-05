@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Bot, Send, Sparkles, X } from 'lucide-react';
 import type { SupervisorState } from '../../types';
 import { askAiAssistant, type AssistantMessage, type AssistantTarget } from '../../lib/ai/assistant';
+import { resolveWorkspaceCustomization } from '../../services/customization/mutators';
 import { VoiceDictationButton } from '../voice/VoiceDictationButton';
 
 interface AiAssistantDrawerProps {
@@ -18,6 +19,7 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
   const [input, setInput] = useState(initialPrompt ?? '');
   const [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<AssistantMessage[]>([]);
+  const custom = resolveWorkspaceCustomization(state);
 
   const submitQuestion = async (raw: string) => {
     const q = raw.trim();
@@ -74,9 +76,10 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
       </div>
       <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 10, padding: '6px 2px' }}>
         {messages.length === 0 && (
-          <p style={{ color: 'var(--ink-muted)', fontSize: '0.84rem', margin: 0 }}>
-            Full Uriel context active for <strong>{activeLabel}</strong>. Ask anything using your AI subscription, local server (Ollama, llama.cpp, LM Studio, Unsloth Studio), or local CLI.
-          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <p style={{ color: 'var(--ink-muted)', fontSize: '0.82rem', margin: 0 }}>Context active for <strong>{activeLabel}</strong> ({state.profile.roleTitle}). Try a role prompt:</p>
+            {custom.aiQuickPrompts.map((p) => <button key={p} type="button" className="btn btn-sm" style={{ textAlign: 'left', justifyContent: 'flex-start', whiteSpace: 'normal' }} onClick={() => void submitQuestion(p)}>{p}</button>)}
+          </div>
         )}
         {messages.map((m) => (
           <div key={m.id} style={{ padding: 10, borderRadius: 10, background: m.role === 'user' ? 'var(--bg-elevated)' : 'var(--bg-canvas)', border: '1px solid var(--border-hairline)', fontSize: '0.84rem', whiteSpace: 'pre-wrap' }}>

@@ -1,5 +1,7 @@
-import type { AiProviderId, AnchorProject, DailyHabit, McpConnector, ThemeMode, UserProfile } from '../../../types';
+import type { AiProviderId, AnchorProject, DailyHabit, McpConnector, ScreenKey, SleepReminderStyle, ThemeMode, UserProfile } from '../../../types';
 import type { PresetAppCustomization, PresetCategory, RolePresetTemplate } from '../types';
+import { buildRoleWorkspaceCustomization } from '../../../services/customization/roleBuilder';
+import { formatLocalDateOffset } from '../../../services/autoPopulate';
 
 export interface RoleSeed {
   id: string;
@@ -16,32 +18,47 @@ export interface RoleSeed {
   ai: AiProviderId[];
   mcp: McpConnector['category'][];
   widgets?: Partial<UserProfile['customWidgets']>;
+  sprintMins?: number;
+  landing?: ScreenKey;
   blankCanvas?: boolean;
 }
+
+const SPRINT_BY_PERSONA: Record<UserProfile['coachingPersona'], number> = { commander: 45, conductor: 60, strategist: 50, 'calm-coach': 25 };
+const SLEEP_STYLE: Record<UserProfile['coachingPersona'], SleepReminderStyle> = { commander: 'amber-chime', conductor: 'calm-banner', strategist: 'calm-banner', 'calm-coach': 'breathing-cue' };
+const LANDING_BY_CAT: Record<AnchorProject['category'], ScreenKey> = { book: 'goals', engineering: 'focus', career: 'command', publishing: 'goals', creative: 'focus', custom: 'habits' };
 
 export function buildRolePreset(category: PresetCategory, s: RoleSeed): RolePresetTemplate {
   const [aName, aCat, m1, m2, m3] = s.anchor;
   const [[q1Lbl, q1N, q1U], [q2Lbl, q2N, q2U]] = s.quotas;
   const [[h1Lbl, h1C, h1N, h1U], [h2Lbl, h2C, h2N, h2U]] = s.habits;
   const [workStart, workEnd, dailyCheckInTime, dailyReviewTime, bedtimeStart, bedtimeEnd] = s.work;
-  const theme = s.theme;
-  const coachingPersona = s.persona;
-  const recommendedAiIds = s.ai;
-  const recommendedMcpCategories = s.mcp;
+  const focusSprintMinutes = s.sprintMins ?? SPRINT_BY_PERSONA[s.persona];
+  const sleepReminderStyle = SLEEP_STYLE[s.persona];
+  const defaultLandingView = s.landing ?? LANDING_BY_CAT[aCat];
+  const checkInDaysOfWeek = s.persona === 'calm-coach' ? [1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6];
+  const windDownChecklist = [
+    `Close ${aName} notes and log next step`,
+    `Review tomorrow's ${workStart} first block`,
+    `Complete ${h2Lbl} wind-down`,
+  ];
+  const saturdayPillars = [aName, q1Lbl, q2Lbl, h1Lbl, h2Lbl];
   const customWidgets: UserProfile['customWidgets'] = {
     showCommandRail: true, showGmailDigest: true, showViolinTimer: false,
     showSkipCounter: false, showRustTrack: false, showWeeklyQuotas: true, ...s.widgets,
   };
+  const workspace = buildRoleWorkspaceCustomization(category, s, focusSprintMinutes, defaultLandingView, saturdayPillars);
   const appCustomization: PresetAppCustomization = {
-    theme, coachingPersona, workStart, workEnd, dailyCheckInTime, dailyReviewTime,
-    bedtimeStart, bedtimeEnd, recommendedAiIds, recommendedMcpCategories, customWidgets,
+    theme: s.theme, coachingPersona: s.persona, workStart, workEnd, dailyCheckInTime, dailyReviewTime,
+    checkInDaysOfWeek, bedtimeStart, bedtimeEnd, sleepReminderStyle, dimUiDuringSleep: s.theme === 'dark',
+    windDownChecklist, focusSprintMinutes, defaultLandingView, saturdayPillars,
+    recommendedAiIds: s.ai, recommendedMcpCategories: s.mcp, customWidgets, workspace,
   };
   const detailedBrief = [
     `${s.label} (${s.roleTitle}) — ${s.mission}`,
     `- Flagship Anchor: Deliver ${aName} through verifiable milestones including ${m1}, ${m2}, and ${m3} with live slippage protection.`,
-    `- Weekly Quotas: Sustain measurable shipping velocity via ${q1N} ${q1U}/week (${q1Lbl}) and ${q2N} ${q2U}/week (${q2Lbl}) audited every Saturday.`,
-    `- Daily Rhythm: Protect non-negotiable habits (${h1Lbl} at ${h1N} ${h1U}; ${h2Lbl} at ${h2N} ${h2U}) across your ${workStart}–${workEnd} schedule.`,
-    `- App Customization: Activates ${theme} theme, ${coachingPersona} coaching, ${dailyCheckInTime}/${dailyReviewTime} governance runs, ${bedtimeStart}–${bedtimeEnd} sleep timer, ${recommendedAiIds.join(' + ')} AI defaults, and ${recommendedMcpCategories.join(' + ')} MCP connectors.`,
+    `- Weekly Quotas: Sustain measurable output via ${q1N} ${q1U}/week (${q1Lbl}) and ${q2N} ${q2U}/week (${q2Lbl}) audited across Saturday pillars.`,
+    `- Daily Rhythm: Protect habits (${h1Lbl}: ${h1N} ${h1U}; ${h2Lbl}: ${h2N} ${h2U}) with ${focusSprintMinutes}m focus sprints across ${workStart}–${workEnd}.`,
+    `- App Customization: Configures ${s.theme} theme (${workspace.accentPalette}/${workspace.layoutDensity}), ${s.persona} coaching, ${workspace.labels.commandTitle}, ${dailyCheckInTime}/${dailyReviewTime} check-ins, ${bedtimeStart}–${bedtimeEnd} ${sleepReminderStyle} sleep timer, and ${s.mcp.join(' + ')} MCP tools.`,
   ].join('\n');
 
   if (s.blankCanvas) {
@@ -54,10 +71,10 @@ export function buildRolePreset(category: PresetCategory, s: RoleSeed): RolePres
     id: s.id, category, label: s.label, tagline: s.tagline, roleTitle: s.roleTitle,
     detailedBrief, appCustomization,
     projects: [{
-      id: `preset-${s.id}-1`, name: aName, category: aCat, deadline: '2026-12-31',
+      id: `preset-${s.id}-1`, name: aName, category: aCat, deadline: formatLocalDateOffset(30),
       progressPct: 30, currentMetricLabel: `${m1} in progress`, statusNote: s.mission,
       milestones: [m1, m2, m3].map((title, i) => ({
-        id: `${s.id}-m${i + 1}`, title, dueDate: i === 0 ? '2026-12-12' : i === 1 ? '2026-12-20' : '2026-12-30',
+        id: `${s.id}-m${i + 1}`, title, dueDate: formatLocalDateOffset(i === 0 ? 7 : i === 1 ? 14 : 28),
         done: false, priority: i === 0 ? 'critical' : 'high',
       })),
     }],
@@ -70,7 +87,7 @@ export function buildRolePreset(category: PresetCategory, s: RoleSeed): RolePres
       { id: `h-${s.id}-2`, label: h2Lbl, category: h2C, targetValue: h2N, currentValue: 0, unit: h2U, blockedTime: dailyReviewTime },
     ],
     timeBlocks: [
-      { id: `tb-${s.id}-1`, start: workStart, end: dailyCheckInTime, title: `Deep Work: ${aName}`, pillar: category, locked: true },
+      { id: `tb-${s.id}-1`, start: workStart, end: dailyCheckInTime, title: `Deep Work (${focusSprintMinutes}m): ${aName}`, pillar: category, locked: true },
       { id: `tb-${s.id}-2`, start: dailyCheckInTime, end: dailyReviewTime, title: `Execution: ${q1Lbl}`, pillar: 'Quotas' },
       { id: `tb-${s.id}-3`, start: dailyReviewTime, end: workEnd, title: `Review & Habit: ${h2Lbl}`, pillar: 'Rhythm' },
     ],

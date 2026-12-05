@@ -45,7 +45,7 @@ describe('2-Level Project Explorer, Single-Card Detail Pane, and Modular HTML Pa
       { kind: 'habits' }, { kind: 'sleep' }, { kind: 'scheduler' },
       { kind: 'day-blocks' }, { kind: 'saturday' }, { kind: 'ai-provider', providerId: 'openrouter' },
       { kind: 'mcp-permissions' }, { kind: 'mcp-category', category: 'Data & Cloud' },
-      { kind: 'inbox' }, { kind: 'wizard' }, { kind: 'settings' }, { kind: 'standalone' },
+      { kind: 'inbox' }, { kind: 'wizard' }, { kind: 'customization' }, { kind: 'settings' }, { kind: 'standalone' },
     ];
     for (const t of targets) {
       expect(targetToId(t)).toBeTruthy();
@@ -58,7 +58,9 @@ describe('2-Level Project Explorer, Single-Card Detail Pane, and Modular HTML Pa
     for (const s of screens) expect(resolveTargetForScreen(s, state)).toBeTruthy();
     expect(resolveTargetForScreen('goals', { ...state, projects: [] }).kind).toBe('quotas');
     expect(resolveTargetForScreen('ai', { ...state, aiProviders: [] })).toEqual({ kind: 'ai-provider', providerId: 'claude' });
-    expect(buildExplorerSections({ ...state, sleepTimer: undefined, gmailDigest: state.gmailDigest.map((m) => ({ ...m, handled: true })) })).toHaveLength(6);
+    const custom = buildExplorerSections({ ...state, sleepTimer: undefined, gmailDigest: state.gmailDigest.map((m) => ({ ...m, handled: true })), aiProviders: state.aiProviders.map((p) => (p.id === 'claude' ? { ...p, isDefault: true } : p)) });
+    expect(custom).toHaveLength(6);
+    expect(custom.find((s) => s.id === 'ai')?.items.find((i) => i.id === 'ai:claude')?.badge).toBe('DEFAULT');
   });
 
   it('filters left Project Explorer labels and shows only one detail card at a time on the right', async () => {

@@ -53,7 +53,11 @@ describe('Functional Tests — Feature Workflows', () => {
     await user.type(screen.getByPlaceholderText(/Search 108 MCP connectors/i), 'Snowflake');
     expect(screen.getAllByText(/Snowflake/i).length).toBeGreaterThanOrEqual(1);
 
-    render(<AiHub state={state} onChangeProviders={vi.fn()} />);
+    const withOpenRouter = {
+      ...state,
+      aiProviders: state.aiProviders.map((p) => (p.id === 'openrouter' ? { ...p, permissionGranted: true } : p)),
+    };
+    render(<AiHub state={withOpenRouter} onChangeProviders={vi.fn()} />);
     await user.click(screen.getByRole('button', { name: /OpenRouter/i }));
     await user.selectOptions(screen.getByRole('combobox', { name: /Latest Model/i }), 'deepseek/deepseek-v4-pro');
     await user.click(screen.getByRole('button', { name: /Run Briefing with OpenRouter/i }));
