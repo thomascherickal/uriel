@@ -70,7 +70,7 @@ export const AiHub: React.FC<AiHubProps> = ({ state, onChangeProviders }) => {
           <div className="eyebrow">Multi-AI Customization · {state.aiProviders.length} Providers · Auto-Populated Latest Models</div>
           <h2 style={{ fontSize: '1.3rem', marginTop: 2 }}>AI Supervisor Engine</h2>
         </div>
-        <span className="pill pill-brass">Defaults: {defaultProviders.map((p) => p.name).join(' + ') || 'Claude + Gemini'}</span>
+        <span className="pill pill-brass">Defaults: {defaultProviders.map((p) => p.name).join(' + ') || 'None (opt-in)'}</span>
       </div>
       <div className="grid-4">
         {state.aiProviders.map((ai) => (
@@ -81,7 +81,7 @@ export const AiHub: React.FC<AiHubProps> = ({ state, onChangeProviders }) => {
         ))}
       </div>
       <div className="grid-2" style={{ alignItems: 'start' }}>
-        <AiConfigPane selected={selected} canDisableDefault={defaultProviders.length > 1} refreshingModels={refreshingModels} onRefreshModels={() => void handleRefreshSelectedModels()} onToggleDefault={() => onChangeProviders(toggleDefaultAiProvider(state.aiProviders, selected.id))} onPatch={(patch) => patchProvider(selected.id, patch)} />
+        <AiConfigPane selected={selected} refreshingModels={refreshingModels} onRefreshModels={() => void handleRefreshSelectedModels()} onToggleDefault={() => onChangeProviders(toggleDefaultAiProvider(state.aiProviders, selected.id))} onPatch={(patch) => patchProvider(selected.id, patch)} />
         <div style={{ padding: 16, borderRadius: 12, background: 'var(--bg-canvas)', border: '1px solid var(--border-hairline)', display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><h3 style={{ fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: 7 }}><Sparkles size={16} style={{ color: 'var(--accent-brass)' }} /> Live Supervisor Briefing</h3><span className="pill pill-cobalt">{selected.name}</span></div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{QUICK_PROMPTS.map((qp, idx) => <button key={qp} type="button" className="btn btn-sm" onClick={() => { setPrompt(qp); void handleRun(qp); }}>Preset #{idx + 1}</button>)}</div>

@@ -47,7 +47,7 @@ export const NAV_GROUPS: NavGroupDef[] = [
     id: 'intel',
     label: 'Intelligence & MCP',
     items: [
-      { key: 'ai', label: 'AI Hub (Claude + Gemini)', icon: <Bot size={15} /> },
+      { key: 'ai', label: 'AI Hub', icon: <Bot size={15} /> },
       { key: 'mcp', label: 'MCP Tools & Permissions', icon: <Wrench size={15} /> },
       { key: 'inbox', label: 'Gmail Digest', icon: <Mail size={15} /> },
     ],

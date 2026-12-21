@@ -38,4 +38,5 @@ if (violations.length > 0) {
   process.exit(1);
 }
 
-console.log(`OK: All ${files.length} JS/TS/TSX/CSS files are <= ${MAX_LINES} lines.`);
+const testFilesCount = files.filter((f) => /[\\/]src[\\/]test[\\/]|\.(test|spec)\.[cm]?[jt]sx?$/.test(f)).length;
+console.log(`OK: All ${files.length} JS/TS/TSX/CSS files (including ${testFilesCount} test files) are <= ${MAX_LINES} lines.`);

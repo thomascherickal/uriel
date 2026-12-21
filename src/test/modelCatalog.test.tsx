@@ -16,8 +16,8 @@ describe('13 AI providers & auto-populated latest model dropdowns', () => {
     expect(providers.length).toBeGreaterThanOrEqual(13);
     const byId = Object.fromEntries(providers.map((p) => [p.id, p]));
     expect(byId.claude.defaultModel).toBe('claude-sonnet-5-5');
-    expect(byId.gemini.defaultModel).toBe('gemini-4-carbon');
-    expect(byId.chatgpt.defaultModel).toBe('gpt-6.2-astra');
+    expect(byId.gemini.defaultModel).toBe('gemini-4-argon');
+    expect(byId.chatgpt.defaultModel).toBe('gpt-6.3-astra');
     expect(byId.openrouter.defaultModel).toBe('anthropic/claude-sonnet-5-5');
     expect(byId.opencode.defaultModel).toBe('opencode/claude-sonnet-5-5');
     expect(byId.grok.defaultModel).toBe('grok-4.7');

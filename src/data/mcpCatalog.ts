@@ -23,7 +23,7 @@ export function createDefaultMcpConnectors(): McpConnector[] {
     description: seed.description,
     mcpServerId: seed.mcpServerId,
     aiVendor: seed.aiVendor,
-    grantedAiServices: seed.connected ? ['claude', 'gemini'] : [],
+    grantedAiServices: [], // AIs are opt-in: grants are added by syncMcpPermissionsForConnectedAi
     connected: Boolean(seed.connected),
     permissionGranted: Boolean(seed.connected),
     crudPermissions: { create: true, read: true, update: true, delete: false },

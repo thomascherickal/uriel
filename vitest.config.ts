@@ -14,6 +14,7 @@ export default defineConfig({
         'src/lib/**/*.ts',
         'src/services/**/*.ts',
         'src/data/**/*.ts',
+        'cloud/**/*.ts',
         'vite-vault-plugin.ts',
         'vite-vault-handlers.ts',
         'vite-html-partials.ts',
