@@ -15,7 +15,6 @@ export const SingleAiProviderCard: React.FC<SingleAiProviderCardProps> = ({
   state, providerId, onChangeProviders,
 }) => {
   const selected = state.aiProviders.find((p) => p.id === providerId) ?? state.aiProviders[0];
-  const defaultCount = state.aiProviders.filter((p) => p.isDefault).length;
   const [prompt, setPrompt] = useState('Give me my top 3 non-negotiable milestones today and protect 4:00 PM workout + 2h violin.');
   const [refreshing, setRefreshing] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -66,7 +65,7 @@ export const SingleAiProviderCard: React.FC<SingleAiProviderCardProps> = ({
         <span className="pill pill-brass font-mono">{selected.defaultModel}</span>
       </div>
       <div className="grid-2" style={{ alignItems: 'start' }}>
-        <AiConfigPane selected={selected} canDisableDefault={defaultCount > 1} refreshingModels={refreshing} onRefreshModels={() => void handleRefresh()} onToggleDefault={() => onChangeProviders(toggleDefaultAiProvider(state.aiProviders, selected.id))} onPatch={patchProvider} />
+        <AiConfigPane selected={selected} refreshingModels={refreshing} onRefreshModels={() => void handleRefresh()} onToggleDefault={() => onChangeProviders(toggleDefaultAiProvider(state.aiProviders, selected.id))} onPatch={patchProvider} />
         <div style={{ padding: 16, borderRadius: 12, background: 'var(--bg-canvas)', border: '1px solid var(--border-hairline)', display: 'flex', flexDirection: 'column', gap: 10 }}>
           <h3 style={{ fontSize: '1rem', display: 'flex', alignItems: 'center', gap: 7 }}><Sparkles size={15} style={{ color: 'var(--accent-brass)' }} /> Live Briefing with {selected.name}</h3>
           <textarea className="textarea" value={prompt} onChange={(e) => setPrompt(e.target.value)} />

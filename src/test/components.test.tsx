@@ -33,7 +33,7 @@ describe('Core UI Components', () => {
     expect(onSave).toHaveBeenCalledWith('command');
   });
 
-  it('supports multi-role SetupWizard, Claude+Gemini AiHub, and 32-tool McpHub', async () => {
+  it('supports multi-role SetupWizard, opt-in AiHub, and 32-tool McpHub', async () => {
     const user = userEvent.setup();
     const state = createThomasDefaultState();
     render(<SetupWizard state={state} onApplyWizard={vi.fn()} onFinish={vi.fn()} />);
@@ -42,7 +42,7 @@ describe('Core UI Components', () => {
     expect(screen.getByText(/3 Selected/i)).toBeInTheDocument();
 
     render(<AiHub state={state} onChangeProviders={vi.fn()} />);
-    expect(screen.getByText(/Defaults: Claude \+ Gemini/i)).toBeInTheDocument();
+    expect(screen.getByText(/Defaults: None \(opt-in\)/i)).toBeInTheDocument();
 
     render(<McpHub connectors={state.mcpConnectors} aiProviders={state.aiProviders} onChange={vi.fn()} />);
     expect(screen.getByText(/108 Tools Registered/i)).toBeInTheDocument();

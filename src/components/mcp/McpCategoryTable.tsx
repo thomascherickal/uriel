@@ -4,7 +4,7 @@ import type { McpConnector } from '../../types';
 
 interface McpCategoryTableProps {
   items: McpConnector[];
-  selectedId: string;
+  selectedId?: string;
   onSelect: (id: string) => void;
   onToggleConnect: (tool: McpConnector) => void;
 }

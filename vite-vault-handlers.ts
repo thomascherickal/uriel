@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { isSkeletonVault, seedVaultFromSkeleton } from './vite-vault-skeleton';
 
 export const DEFAULT_VAULT_RELATIVE_PATH = 'store/vault.dsv';
 
@@ -14,23 +15,21 @@ function readBody(req: IncomingMessage): Promise<string> {
 }
 
 export function ensureDefaultVaultFile(storeDir: string, vaultFile: string): boolean {
-  fs.mkdirSync(storeDir, { recursive: true });
-  if (fs.existsSync(vaultFile)) return false;
-  fs.writeFileSync(vaultFile, '', 'utf8');
-  return true;
+  return seedVaultFromSkeleton(storeDir, vaultFile);
 }
 
 export function handleVaultGet(storeDir: string, vaultFile: string, res: ServerResponse): void {
   try {
     const createdDefault = ensureDefaultVaultFile(storeDir, vaultFile);
     const raw = fs.readFileSync(vaultFile, 'utf8').trim();
-    if (!raw) {
+    const parsed: unknown = raw ? JSON.parse(raw) : null;
+    if (!raw || isSkeletonVault(parsed)) {
       res.statusCode = 200;
       res.end(JSON.stringify({ exists: true, empty: true, createdDefault, path: DEFAULT_VAULT_RELATIVE_PATH, envelope: null }));
       return;
     }
     res.statusCode = 200;
-    res.end(JSON.stringify({ exists: true, empty: false, createdDefault: false, path: DEFAULT_VAULT_RELATIVE_PATH, envelope: JSON.parse(raw) }));
+    res.end(JSON.stringify({ exists: true, empty: false, createdDefault: false, path: DEFAULT_VAULT_RELATIVE_PATH, envelope: parsed }));
   } catch {
     res.statusCode = 422;
     res.end(JSON.stringify({ error: 'store/vault.dsv contains invalid JSON. Save a fresh vault to repair it.' }));

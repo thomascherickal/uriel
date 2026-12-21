@@ -1,0 +1,6 @@
+{
+  "format": "DSV-VAULT-V1",
+  "version": 1,
+  "skeleton": true,
+  "note": "Fresh-start skeleton for new users. Your personalized, encrypted vault is saved to store/vault.dsv, which is never committed."
+}

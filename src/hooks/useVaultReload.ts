@@ -61,10 +61,12 @@ export function useVaultReload(
       const env = source === 'store' ? (await readDefaultStoreVault())?.envelope
         : source === 'idb' ? await loadEncryptedVaultFromIndexedDB(account.email)
         : await loadVaultFromDisk();
-      if (!env) { setShowReloadModal(false); return; }
-      setState(autoPopulateSupervisorState(await decryptVault(env, sessionPassword), { account }));
-      setLastSavedAt(env.savedAt); setShowReloadModal(false);
-      flashStatus(`Decrypted vault restored (${source})`);
+      const restored = env ? await decryptVault(env, sessionPassword) : null;
+      if (env && restored) {
+        setState(autoPopulateSupervisorState(restored, { account }));
+        setLastSavedAt(env.savedAt); flashStatus(`Decrypted vault restored (${source})`);
+      }
+      setShowReloadModal(false);
     } catch (err) {
       setReloadError(err instanceof Error ? err.message : 'Decryption failed.');
     } finally { setReloadBusy(false); }

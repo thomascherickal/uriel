@@ -6,7 +6,6 @@ import {
   toggleMilestoneInState, toggleTimeBlockInState, updateMilestoneInState, updateProjectInState,
   updateQuotaInState, updateTimeBlockInState,
 } from '../../services/supervisorState';
-import { createDefaultDailySchedule } from '../../services/scheduler';
 import { createDefaultSleepTimer } from '../../services/sleepTimer';
 import { syncMcpPermissionsForConnectedAi } from '../../services/mcpPermissions';
 import { CommandRail } from '../CommandRail';
@@ -71,7 +70,7 @@ export const AppScreenRouter: React.FC<AppScreenRouterProps> = (props) => {
   if (screen === 'scheduler') {
     return (
       <SchedulerView
-        schedule={state.dailySchedule ?? createDefaultDailySchedule()}
+        schedule={state.dailySchedule}
         timeBlocks={state.timeBlocks}
         onChange={(dailySchedule) => onChangeState((s) => ({ ...s, dailySchedule }))}
         onAddTimeBlock={(b) => onChangeState((s) => addTimeBlockInState(s, b))}

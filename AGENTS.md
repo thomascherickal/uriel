@@ -11,16 +11,17 @@ This document codifies all mandatory engineering, architecture, security, UX, an
 
 ---
 
-## 2. Strict `<= 100`-Line Module Ceiling (ADR-0002)
-- Every `.js`, `.mjs`, `.ts`, `.tsx`, and `.css` file in the repository MUST be **at most 100 lines**.
+## 2. Strict `<= 100`-Line Module Ceiling — Source & Test Files (ADR-0002)
+- Every `.js`, `.mjs`, `.ts`, `.tsx`, and `.css` file in the repository — **including all test files** (`src/test/**/*.ts`, `src/test/**/*.tsx`, `*.test.*`, `*.spec.*`) — MUST be **at most 100 lines (`< 101` LOC)**.
 - Exempt file types: `.md`, `.html`, `.svg`, `.json`, `.webmanifest`.
 - Enforced automatically by `scripts/check-line-limits.mjs` inside `npm run check:lines`, `npm run lint`, and `npm run build`.
-- Split responsibilities into cohesive single-purpose modules and barrel re-exports whenever a file approaches 100 lines.
+- Split responsibilities into cohesive single-purpose source or test modules (and barrel re-exports) whenever any file approaches 100 lines.
 
 ---
 
-## 3. 100% Test Coverage & Zero-Warning Lint Mandate
+## 3. 100% Test Coverage, `<= 100`-Line Test Files & Zero-Warning Lint Mandate
 - **Coverage**: `npm run test:coverage` MUST pass with **100% Statements, 100% Branches, 100% Functions, and 100% Lines** across all covered modules.
+- **Test File Size Ceiling**: Every test file in `src/test/` MUST be **at most 100 lines (`< 101` LOC)**. Split broad suites into focused per-feature test files instead of growing monolithic test files.
 - **Test-with-Feature**: Every new feature, service, or UI workflow MUST include unit/component tests in `src/test/`. Never disable coverage thresholds or skip failing tests.
 - **Oxc Lint**: `npm run lint` (`check-line-limits.mjs` + `oxlint --deny-warnings`) MUST pass with **0 warnings and 0 errors**.
 
@@ -36,8 +37,8 @@ This document codifies all mandatory engineering, architecture, security, UX, an
 ---
 
 ## 5. AI Engines, Current Model Catalog & Auto-Populated Dropdowns
-- **Dual Defaults**: Both **Claude** and **Gemini** are enabled as default AI engines (`isDefault: true`).
-- **12+ AI Providers**: Maintain at least 12 AI providers (`13` currently, including **OpenRouter** and **OpenCode** alongside Claude, Gemini, ChatGPT, Grok, DeepSeek, Mistral, Perplexity, Groq, Together AI, Cohere, and Ollama).
+- **Default AIs to None (Opt-In)**: All AI providers start disconnected (`isDefault: false`, `permissionGranted: false`). Never auto-connect or default-enable Claude, Gemini, or any other provider on fresh state or preset application.
+- **16 AI Providers**: Maintain all 16 cloud and local AI providers (Claude, Gemini, ChatGPT, OpenRouter, OpenCode, Grok, DeepSeek, Mistral, Perplexity, Groq, Together AI, Cohere, Ollama, llama.cpp, LM Studio, and Unsloth Studio).
 - **Always Use Current Model Names**: Retrieve and reference the latest official model IDs via search — never leave retired/legacy model IDs as defaults.
 - **Auto-Populated Model Dropdowns**: Model selection in the AI Hub MUST use `<select>` dropdowns that auto-populate on every load from live provider model endpoints with graceful merge/fallback to the verified latest catalog (`src/lib/ai/modelCatalog.ts`).
 
@@ -71,7 +72,7 @@ This document codifies all mandatory engineering, architecture, security, UX, an
 ---
 
 ## 9. Documentation, Naming & Ubiquitous Language
-- **Markdown Naming**: Name all `.md` files in lowercase `kebab-case` (e.g., `readme.md`, `0001-encrypted-gist-sync-and-monotonic-vault-merge.md`), except tool-required uppercase filenames (`AGENTS.md`, `CONTEXT.md`, `GEMINI.md`, `CLAUDE.md`, `SKILL.md`).
+- **Markdown Naming**: Name all `.md` files in lowercase `kebab-case` (e.g., `readme.md`, `0001-encrypted-gist-sync-and-monotonic-vault-merge.md`), except tool-required uppercase filenames (`AGENTS.md`, `CONTEXT.md`, `GEMINI.md`, `CLAUDE.md`, `SKILL.md`) and the two generated gap-loop reports (`Next_Steps.md`, `Last_Commit_Report.md`).
 - **Domain Vocabulary**: Use the canonical terms defined in `CONTEXT.md` (*Anchor Project*, *Milestone*, *Weekly Quota*, *Daily Habit*, *Time Block*, *Focus Session*, *Slippage*, *Command Action*, *Vault*, *Sync Target*, *Vault Merge*).
 - **ADRs**: Record significant architectural decisions under `docs/adr/`.
 
@@ -84,3 +85,8 @@ npm run lint
 npm run test:coverage
 npm run build
 ```
+
+## 11. Gap Loop & Commit Report
+- `npm run gaps` scans the repository against these rules and rewrites `Next_Steps.md` with every open gap, most important first.
+- `npm run report:commit` runs all three gates and writes `Last_Commit_Report.md` (changed files, gate results, open gaps). Run it before every commit and commit the report with the change.
+- Work the loop: run `npm run gaps`, fix the top item, run `npm run report:commit`, commit, repeat until `Next_Steps.md` is empty.

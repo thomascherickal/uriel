@@ -10,14 +10,9 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
-      include: [
-        'src/lib/**/*.ts',
-        'src/services/**/*.ts',
-        'src/data/**/*.ts',
-        'vite-vault-plugin.ts',
-        'vite-vault-handlers.ts',
-        'vite-html-partials.ts',
-      ],
+      // Every source file is gated: the app, the cloud worker and the Vite server plugins.
+      include: ['src/**/*.{ts,tsx}', 'cloud/**/*.ts', 'vite-*.ts'],
+      exclude: ['src/test/**', 'src/**/*.d.ts'],
       thresholds: {
         lines: 100,
         functions: 100,

@@ -6,11 +6,11 @@
   "engines": {
     "node": ">=20.19.0"
   },
-  "description": "Uriel — My Digital Assistant PWA: encrypted vault, 2-level Project Explorer, 108 MCP connectors, 13 AI providers, manual scheduling, and Sleep Timer.",
+  "description": "Uriel \u2014 My Digital Assistant PWA: encrypted vault, 2-level Project Explorer, 108 MCP connectors, 16 opt-in AI providers, 250 role presets, manual scheduling, and Sleep Timer.",
   "scripts": {
     "dev": "vite",
     "check:lines": "node scripts/check-line-limits.mjs",
-    "lint": "node scripts/check-line-limits.mjs && oxlint --deny-warnings src vite.config.ts vitest.config.ts vite-vault-plugin.ts vite-vault-handlers.ts vite-html-partials.ts",
+    "lint": "node scripts/check-line-limits.mjs && oxlint --deny-warnings src cloud scripts vite.config.ts vitest.config.ts vite-vault-plugin.ts vite-vault-handlers.ts vite-html-partials.ts vite-vault-skeleton.ts vite-ai-cli.ts",
     "build": "npm run lint && tsc && vite build",
     "preview": "vite preview --port 4173 --host",
     "test": "vitest run",
@@ -20,7 +20,10 @@
     "test:integration": "vitest run src/test/suites/integration.test.ts",
     "test:functional": "vitest run src/test/suites/functional.test.tsx",
     "test:e2e": "vitest run src/test/suites/e2e.test.tsx",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "gaps": "node scripts/find-gaps.mjs",
+    "gaps:watch": "node scripts/find-gaps.mjs --watch",
+    "report:commit": "node scripts/commit-report.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.85.0",

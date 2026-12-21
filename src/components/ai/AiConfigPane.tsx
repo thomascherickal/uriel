@@ -5,7 +5,6 @@ import { mergeModelOptions } from '../../lib/aiClient';
 
 interface AiConfigPaneProps {
   selected: AiProviderConfig;
-  canDisableDefault: boolean;
   refreshingModels?: boolean;
   onToggleDefault: () => void;
   onRefreshModels?: () => void;
@@ -13,7 +12,7 @@ interface AiConfigPaneProps {
 }
 
 export const AiConfigPane: React.FC<AiConfigPaneProps> = ({
-  selected, canDisableDefault, refreshingModels = false, onToggleDefault, onRefreshModels, onPatch,
+  selected, refreshingModels = false, onToggleDefault, onRefreshModels, onPatch,
 }) => {
   const modelOptions = mergeModelOptions(selected.defaultModel, [], selected.availableModels ?? []);
 
@@ -21,7 +20,7 @@ export const AiConfigPane: React.FC<AiConfigPaneProps> = ({
     <div style={{ padding: 16, borderRadius: 12, background: 'var(--bg-canvas)', border: '1px solid var(--border-hairline)', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
         <h3 style={{ fontSize: '1.05rem' }}>{selected.name} Configuration</h3>
-        <button type="button" className={`btn btn-sm ${selected.isDefault ? 'btn-primary' : ''}`} disabled={selected.isDefault && !canDisableDefault} onClick={onToggleDefault}>
+        <button type="button" className={`btn btn-sm ${selected.isDefault ? 'btn-primary' : ''}`} onClick={onToggleDefault}>
           <CheckCircle2 size={14} /> {selected.isDefault ? 'Default Engine (On)' : 'Add as Default'}
         </button>
       </div>

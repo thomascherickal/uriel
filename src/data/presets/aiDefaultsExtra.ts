@@ -32,7 +32,7 @@ export function createExtraAiProviders(): AiProviderConfig[] {
     }),
     buildProvider({
       id: 'perplexity', name: 'Perplexity', vendor: 'Perplexity AI', defaultModel: 'sonar-pro',
-      availableModels: ['sonar-pro', 'sonar', 'anthropic/claude-sonnet-5-5', 'google/gemini-4-neon', 'openai/gpt-6.1-sol'],
+      availableModels: ['sonar-pro', 'sonar', 'anthropic/claude-sonnet-5-5', 'google/gemini-4-argon', 'openai/gpt-6.2-sol'],
       modelsEndpointUrl: 'https://api.perplexity.ai/orchestrator/v1/models', endpointUrl: 'https://api.perplexity.ai/orchestrator/v1/chat/completions',
       customSystemDirective: 'Live search-grounded citations for technical articles and market research.',
     }),

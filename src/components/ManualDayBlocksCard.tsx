@@ -43,7 +43,7 @@ export const ManualDayBlocksCard: React.FC<ManualDayBlocksCardProps> = ({
         <div className="field"><label>Start</label><input type="time" className="input font-mono" value={start} onChange={(e) => setStart(e.target.value)} /></div>
         <div className="field"><label>End</label><input type="time" className="input font-mono" value={end} onChange={(e) => setEnd(e.target.value)} /></div>
         <div className="field"><label>Block Title</label><input className="input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g., Book Editing Sprint" /></div>
-        <div className="field"><label>Pillar</label><div style={{ display: 'flex', gap: 6 }}><input className="input" value={pillar} onChange={(e) => setPillar(e.target.value)} /><button type="button" className="btn btn-primary btn-sm" onClick={handleAdd}><Plus size={14} /></button></div></div>
+        <div className="field"><label>Pillar</label><div style={{ display: 'flex', gap: 6 }}><input className="input" value={pillar} onChange={(e) => setPillar(e.target.value)} /><button type="button" className="btn btn-primary btn-sm" aria-label="Add time block" onClick={handleAdd}><Plus size={14} /></button></div></div>
       </div>
 
       {blocks.map((tb) => (
