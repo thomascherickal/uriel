@@ -1,5 +1,6 @@
-import type { EncryptedVaultEnvelope, SupervisorState } from '../types';
-import { encryptVault, saveEncryptedVaultToIndexedDB } from './crypto';
+import type { EncryptedVaultEnvelope, SupervisorState, VaultEnvelope } from '../types';
+import { saveEncryptedVaultToIndexedDB } from './crypto';
+import { packVault, VAULT_FORMAT } from './vaultFormat';
 
 export const DEFAULT_VAULT_PATH = 'store/vault.dsv';
 
@@ -8,10 +9,10 @@ export interface StoreVaultReadResult {
   empty: boolean;
   createdDefault?: boolean;
   path: string;
-  envelope: EncryptedVaultEnvelope | null;
+  envelope: VaultEnvelope | null;
 }
 
-export function parseVaultEnvelope(rawText: string): EncryptedVaultEnvelope {
+export function parseVaultEnvelope(rawText: string): VaultEnvelope {
   const trimmed = rawText.trim();
   if (!trimmed) {
     throw new Error(
@@ -26,6 +27,13 @@ export function parseVaultEnvelope(rawText: string): EncryptedVaultEnvelope {
       'Vault file is not valid JSON. Choose a valid .dsv file or start with clean defaults.'
     );
   }
+  const plain = parsed as { format?: unknown; state?: unknown; savedAt?: unknown } | null;
+  if (plain?.format === VAULT_FORMAT) {
+    if (!plain.state || typeof plain.state !== 'object' || typeof plain.savedAt !== 'string') {
+      throw new Error('Vault file has an incomplete URIEL-VAULT-V2 schema.');
+    }
+    return parsed as VaultEnvelope;
+  }
   const env = parsed as Partial<EncryptedVaultEnvelope>;
   if (
     !env ||
@@ -35,7 +43,7 @@ export function parseVaultEnvelope(rawText: string): EncryptedVaultEnvelope {
     typeof env.ciphertext !== 'string' ||
     typeof env.iterations !== 'number'
   ) {
-    throw new Error('Vault file has an unsupported or incomplete DSV-VAULT-V1 schema.');
+    throw new Error('Vault file is not a Uriel vault (URIEL-VAULT-V2, or legacy DSV-VAULT-V1).');
   }
   return env as EncryptedVaultEnvelope;
 }
@@ -52,7 +60,7 @@ export async function readDefaultStoreVault(): Promise<StoreVaultReadResult | nu
 }
 
 export async function writeDefaultStoreVault(
-  envelope: EncryptedVaultEnvelope
+  envelope: VaultEnvelope
 ): Promise<boolean> {
   try {
     const res = await fetch('/api/vault', {
@@ -68,14 +76,13 @@ export async function writeDefaultStoreVault(
 
 export async function ensureDefaultPersistentVault(
   initialState: SupervisorState,
-  rawPassword: string,
   ownerEmail: string,
 ): Promise<{ created: boolean; savedAt: string }> {
   const existing = await readDefaultStoreVault();
   if (existing && !existing.empty && existing.envelope) {
     return { created: false, savedAt: existing.envelope.savedAt };
   }
-  const envelope = await encryptVault(initialState, rawPassword, ownerEmail);
+  const envelope = packVault(initialState, ownerEmail);
   await writeDefaultStoreVault(envelope);
   await saveEncryptedVaultToIndexedDB(ownerEmail, envelope).catch(() => undefined);
   return { created: true, savedAt: envelope.savedAt };

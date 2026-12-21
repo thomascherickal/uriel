@@ -10,7 +10,7 @@ import { createVaultActionHandlers } from './hooks/useVaultActions';
 import { useVaultReload } from './hooks/useVaultReload';
 import { useRhythmTimers } from './hooks/useRhythmTimers';
 import { useAssistantAndVoice } from './hooks/useAssistantAndVoice';
-import { AuthScreen } from './components/AuthScreen';
+import { SplashScreen } from './components/SplashScreen';
 import { VaultReloadModal } from './components/VaultReloadModal';
 import { ScreenPersistenceBar } from './components/ScreenPersistenceBar';
 import { DailyCheckInModal } from './components/DailyCheckInModal';
@@ -42,7 +42,7 @@ export const App: React.FC = () => {
   const flashStatus = (msg: string) => { setStatusMessage(msg); window.setTimeout(() => setStatusMessage((c) => (c === msg ? null : c)), 4000); };
   const setScreen = useCallback((s: ScreenKey) => setTarget(resolveTargetForScreen(s, state)), [state]);
   const auth = useVaultReload(setState, setScreen, setLastSavedAt, flashStatus);
-  const actions = createVaultActionHandlers({ account: auth.account, sessionPassword: auth.sessionPassword, state, setState, setLastSavedAt, flashStatus });
+  const actions = createVaultActionHandlers({ account: auth.account, legacyPassword: auth.legacyPassword, state, setState, setLastSavedAt, flashStatus });
   const ai = useAssistantAndVoice({ state, activeScreen, setState, setTarget, setFocusMinutes, saveSlice: actions.saveSlice, flashStatus });
   const toggleTheme = () => setState((s) => ({ ...s, theme: s.theme === 'dark' ? 'light' : 'dark' }));
 
@@ -61,9 +61,9 @@ export const App: React.FC = () => {
   const { showShortcuts, setShowShortcuts } = useGlobalShortcuts(ai.setShowPalette, ai.setShowAssistant);
 
   const handleTrigger = useCallback((mode: 'checkin' | 'review') => setCheckInMode((cur) => cur ?? mode), []);
-  const { showSleepBanner, inSleepWindow } = useRhythmTimers({ active: Boolean(auth.account && !auth.showReloadModal), schedule: activeSchedule, sleepTimer: activeSleep, onTriggerCheckIn: handleTrigger });
+  const { showSleepBanner, inSleepWindow } = useRhythmTimers({ active: auth.started && !auth.showReloadModal, schedule: activeSchedule, sleepTimer: activeSleep, onTriggerCheckIn: handleTrigger });
 
-  if (!auth.account || !auth.sessionPassword) return <AuthScreen theme={state.theme} onToggleTheme={toggleTheme} onAuthenticated={auth.handleAuthenticated} />;
+  if (!auth.started) return <SplashScreen theme={state.theme} onToggleTheme={toggleTheme} onContinue={() => void auth.start()} />;
 
   const activeLabel = getLabelForTarget(target, state);
   const promptInstall = async () => { if (!installEvent) return; await installEvent.prompt(); setInstallEvent(null); };
@@ -71,11 +71,11 @@ export const App: React.FC = () => {
 
   return (
     <div className={`app-shell ${dimClass}`}>
-      {auth.showReloadModal && <VaultReloadModal ownerEmail={auth.account.email} hasStoreVaultFile={auth.hasStoreVault} hasIndexedDbSnapshot={auth.hasIdbVault} savedAt={auth.storedSavedAt} busy={auth.reloadBusy} error={auth.reloadError} onApproveStoreVault={() => void auth.approveReload('store')} onApproveIndexedDb={() => void auth.approveReload('idb')} onApproveDiskFile={() => void auth.approveReload('disk')} onApproveCreateVault={() => void auth.approveCreateVault()} onDeclineStartFresh={() => auth.setShowReloadModal(false)} />}
+      {auth.showReloadModal && <VaultReloadModal ownerEmail={auth.account.email} hasStoreVaultFile={auth.hasStoreVault} hasIndexedDbSnapshot={auth.hasIdbVault} savedAt={auth.storedSavedAt} busy={auth.reloadBusy} error={auth.reloadError} needsLegacyPassword={auth.needsLegacyPassword} onApproveStoreVault={(p) => void auth.approveReload('store', p)} onApproveIndexedDb={(p) => void auth.approveReload('idb', p)} onApproveDiskFile={(p) => void auth.approveReload('disk', p)} onApproveCreateVault={() => void auth.approveCreateVault()} onDeclineStartFresh={() => auth.setShowReloadModal(false)} />}
       {checkInMode && <DailyCheckInModal scheduledTime={checkInMode === 'review' ? (activeSchedule.reviewTimeOfDay ?? '16:00') : activeSchedule.timeOfDay} snoozeMinutes={activeSchedule.snoozeMinutes} projects={state.projects} quotas={state.weeklyQuotas} habits={state.habits} onComplete={({ projects, quotas, habits, summary, goalsUpdatedCount }) => { setState((s) => ({ ...s, projects, weeklyQuotas: quotas, habits, dailySchedule: checkInMode === 'review' ? recordDailyReviewCompletion(s.dailySchedule, summary, goalsUpdatedCount) : recordCheckInCompletion(s.dailySchedule, summary, goalsUpdatedCount) })); setCheckInMode(null); flashStatus(checkInMode === 'review' ? '4:00 PM Daily Review saved!' : '10:00 AM Daily Check-In saved!'); }} onSnooze={() => { setState((s) => ({ ...s, dailySchedule: snoozeSchedule(s.dailySchedule) })); setCheckInMode(null); }} onDismiss={() => setCheckInMode(null)} />}
       {showShortcuts && <ShortcutsModal onClose={() => setShowShortcuts(false)} />}
       {ai.showPalette && <CommandPaletteModal onClose={() => ai.setShowPalette(false)} onExecute={ai.runCmd} onAskAi={ai.openAiWith} />}
-      <ProjectExplorer state={state} selectedTarget={target} canInstallPwa={Boolean(installEvent)} onSelectTarget={setTarget} onInstallPwa={promptInstall} onToggleTheme={toggleTheme} onLockVault={auth.lockVault} />
+      <ProjectExplorer state={state} selectedTarget={target} canInstallPwa={Boolean(installEvent)} onSelectTarget={setTarget} onInstallPwa={promptInstall} onToggleTheme={toggleTheme} onLockVault={auth.showSplash} />
       <main className="main-stage">
         <header className="topbar no-print">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

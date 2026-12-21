@@ -12,17 +12,17 @@ export const rhythm = { value: { showSleepBanner: false, inSleepWindow: false } 
 export function resetHarness(over: Record<string, unknown> = {}) {
   for (const k of Object.keys(props)) delete props[k];
   reload.value = {
-    account: { email: 'me@uriel.app' }, sessionPassword: 'pw', showReloadModal: false,
+    account: { email: 'me@uriel.app' }, legacyPassword: null, started: true, showReloadModal: false,
     hasStoreVault: true, hasIdbVault: false, storedSavedAt: null, reloadBusy: false, reloadError: null,
-    setShowReloadModal: vi.fn(), handleAuthenticated: vi.fn(), approveReload: vi.fn(),
-    approveCreateVault: vi.fn(), lockVault: vi.fn(), ...over,
+    needsLegacyPassword: false, setShowReloadModal: vi.fn(), start: vi.fn(), approveReload: vi.fn(),
+    approveCreateVault: vi.fn(), showSplash: vi.fn(), ...over,
   };
   rhythm.value = { showSleepBanner: false, inSleepWindow: false };
 }
 
 vi.mock('../../hooks/useVaultReload', () => ({ useVaultReload: (...a: unknown[]) => { props.useVaultReload = { args: a } as unknown as AnyProps; return reload.value; } }));
 vi.mock('../../hooks/useRhythmTimers', () => ({ useRhythmTimers: (p: AnyProps) => { props.useRhythmTimers = p; return rhythm.value; } }));
-vi.mock('../../components/AuthScreen', () => ({ AuthScreen: stub('AuthScreen') }));
+vi.mock('../../components/SplashScreen', () => ({ SplashScreen: stub('SplashScreen') }));
 vi.mock('../../components/VaultReloadModal', () => ({ VaultReloadModal: stub('VaultReloadModal') }));
 vi.mock('../../components/ScreenPersistenceBar', () => ({ ScreenPersistenceBar: stub('ScreenPersistenceBar') }));
 vi.mock('../../components/DailyCheckInModal', () => ({ DailyCheckInModal: stub('DailyCheckInModal') }));

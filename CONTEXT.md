@@ -1,6 +1,6 @@
 # Uriel — My Digital Assistant (`uriel-my-digital-assistant`)
 
-Personal and universal goal-supervision domain that tracks hard deadlines, recurring commitments, daily execution blocks, encrypted vaults, and AI/MCP orchestration.
+Personal and universal goal-supervision domain that tracks hard deadlines, recurring commitments, daily execution blocks, local vaults, and AI/MCP orchestration.
 
 ## Language
 
@@ -49,11 +49,11 @@ _Avoid_: Voice macro, speech shortcut, voice assistant
 ### Persistence & Sync
 
 **Vault**:
-An AES-256-GCM encrypted `DSV-VAULT-V1` snapshot of a user's complete supervisor state, persisted to `store/vault.dsv`, browser IndexedDB, or a disk `.dsv` file.
+A plain JSON `URIEL-VAULT-V2` snapshot of a user's complete supervisor state, persisted to a git-ignored `store/vault.dsv`, browser IndexedDB, or a disk `.dsv` file. Older vaults are AES-256-GCM `DSV-VAULT-V1` files that open once with their old password.
 _Avoid_: Backup, dump, database
 
 **Sync Target**:
-A remote zero-knowledge storage endpoint (such as a private GitHub Gist) that stores only the encrypted Vault ciphertext, never plaintext data or encryption keys.
+A remote copy of the Vault (such as a private GitHub Gist). It never receives API keys or tokens, which are removed before upload.
 _Avoid_: Cloud database, remote server
 
 **Vault Merge**:
@@ -67,7 +67,7 @@ Uriel is MIT-licensed and every feature is free, with no trials, licence keys or
 _Avoid_: Free tier, Pro, paywall, trial
 
 **Local Profile**:
-A name, email and salted password hash created and kept on one device, used to unlock that device's Vault. It is never sent to a server.
+The single profile Uriel uses on a device. There is no sign-in or password; Uriel opens on a splash screen.
 _Avoid_: Account, licence, subscription
 
 

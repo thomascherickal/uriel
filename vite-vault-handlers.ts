@@ -4,6 +4,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { isSkeletonVault, seedVaultFromSkeleton } from './vite-vault-skeleton';
 
 export const DEFAULT_VAULT_RELATIVE_PATH = 'store/vault.dsv';
+const VAULT_FORMATS = new Set<unknown>(['URIEL-VAULT-V2', 'DSV-VAULT-V1']);
 
 function readBody(req: IncomingMessage): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -45,9 +46,9 @@ export async function handleVaultPut(
   try {
     const body = (await readBody(req)).trim();
     const parsed = JSON.parse(body);
-    if (!parsed || parsed.format !== 'DSV-VAULT-V1') {
+    if (!parsed || !VAULT_FORMATS.has(parsed.format)) {
       res.statusCode = 400;
-      res.end(JSON.stringify({ error: 'Invalid DSV-VAULT-V1 envelope.' }));
+      res.end(JSON.stringify({ error: 'Invalid vault: expected URIEL-VAULT-V2 (or legacy DSV-VAULT-V1).' }));
       return;
     }
     fs.mkdirSync(storeDir, { recursive: true });

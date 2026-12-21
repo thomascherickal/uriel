@@ -2,7 +2,7 @@
   {
     "priority": 1,
     "area": "Cloud Sync",
-    "text": "No client code calls `cloud/worker.ts` yet. Add a Sync Target that derives a separate auth key from the Vault password (for example HKDF with a distinct label) and calls `/v1/register`, `/v1/account` and `/v1/vault`."
+    "text": "No client code calls `cloud/worker.ts` yet. Add a Sync Target that asks for a sync passphrase, encrypts the Vault with it as `DSV-VAULT-V1` before upload, uses a separate random auth key, and calls `/v1/register`, `/v1/account` and `/v1/vault`."
   },
   {
     "priority": 1,

@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
-import type { AuthRecord, ScreenKey, SupervisorState } from '../types';
+import { useState } from 'react';
+import type { ScreenKey, SupervisorState, VaultEnvelope } from '../types';
 import { createBlankSupervisorState } from '../data/presets';
-import { DEV_PROFILE, DEV_SESSION_PASSWORD, decryptVault, loadEncryptedVaultFromIndexedDB, loadVaultFromDisk } from '../lib/crypto';
-import { ensureDefaultPersistentVault, readDefaultStoreVault } from '../lib/vaultStore';
+import { DEV_PROFILE, DEV_SESSION_PASSWORD, LOCAL_PROFILE, loadVaultFromDisk, saveEncryptedVaultToIndexedDB } from '../lib/crypto';
+import { ensureDefaultPersistentVault, writeDefaultStoreVault } from '../lib/vaultStore';
+import { isLegacyVault, LEGACY_PASSWORD_NEEDED, LEGACY_PASSWORD_WRONG, openVault, packVault } from '../lib/vaultFormat';
 import { autoPopulateSupervisorState } from '../services/autoPopulate';
+import { discoverVaults, type VaultDiscovery } from './vaultDiscovery';
 
-const IS_VITE_DEV = import.meta.env.MODE === 'development';
+const isViteDev = () => import.meta.env.MODE === 'development';
+const EMPTY: VaultDiscovery = { storeEnvelope: null, idbEnvelope: null, idbEmail: null };
 
 export function useVaultReload(
   setState: (s: SupervisorState) => void,
@@ -13,84 +16,69 @@ export function useVaultReload(
   setLastSavedAt: (v: string | null) => void,
   flashStatus: (msg: string) => void
 ) {
-  const [account, setAccount] = useState<AuthRecord | null>(() => (IS_VITE_DEV ? DEV_PROFILE : null));
-  const [sessionPassword, setSessionPassword] = useState<string | null>(() => (IS_VITE_DEV ? DEV_SESSION_PASSWORD : null));
+  const [account] = useState(() => (isViteDev() ? DEV_PROFILE : LOCAL_PROFILE));
+  const [legacyPassword, setLegacyPassword] = useState<string | null>(() => (isViteDev() ? DEV_SESSION_PASSWORD : null));
+  const [started, setStarted] = useState(false);
+  const [found, setFound] = useState<VaultDiscovery>(EMPTY);
   const [showReloadModal, setShowReloadModal] = useState(false);
-  const [hasStoreVault, setHasStoreVault] = useState(false);
-  const [hasIdbVault, setHasIdbVault] = useState(false);
-  const [storedSavedAt, setStoredSavedAt] = useState<string | null>(null);
   const [reloadBusy, setReloadBusy] = useState(false);
   const [reloadError, setReloadError] = useState<string | null>(null);
-  const devBootedRef = useRef(false);
 
-  useEffect(() => {
-    if (!IS_VITE_DEV || devBootedRef.current) return;
-    devBootedRef.current = true;
-    const devBlank = autoPopulateSupervisorState(createBlankSupervisorState(), { account: DEV_PROFILE });
-    void ensureDefaultPersistentVault(devBlank, DEV_SESSION_PASSWORD, DEV_PROFILE.email)
-      .then((init) => { if (init.created) { setLastSavedAt(init.savedAt); flashStatus('Initialized minimal store/vault.dsv for 6-Phase Setup'); } })
-      .catch(() => undefined);
-  }, [setLastSavedAt, flashStatus]);
-
-  const handleAuthenticated = async (auth: AuthRecord, rawPwd: string, isNewUser: boolean) => {
-    setAccount(auth); setSessionPassword(rawPwd);
-    if (isNewUser) {
-      const fresh = autoPopulateSupervisorState(createBlankSupervisorState(), { account: auth });
-      fresh.profile = { ...fresh.profile, setupCompleted: false };
-      setState(fresh); setScreen('wizard'); setShowReloadModal(false);
-      const init = await ensureDefaultPersistentVault(fresh, rawPwd, auth.email).catch(() => null);
-      if (init?.created) { setLastSavedAt(init.savedAt); flashStatus('Created minimal store/vault.dsv for 6-Phase Setup'); }
-      return;
-    }
-    const storeRes = await readDefaultStoreVault().catch(() => null);
-    const idbEnv = await loadEncryptedVaultFromIndexedDB(auth.email).catch(() => null);
-    const hasFile = Boolean(storeRes && !storeRes.empty && storeRes.envelope);
-    if (!hasFile && !idbEnv) {
-      setHasStoreVault(false); setHasIdbVault(false); setStoredSavedAt(null); setReloadError(null); setShowReloadModal(true);
-      return;
-    }
-    setHasStoreVault(hasFile); setHasIdbVault(Boolean(idbEnv));
-    setStoredSavedAt(storeRes?.envelope?.savedAt ?? idbEnv?.savedAt ?? null);
-    setReloadError(null); setShowReloadModal(true);
+  const startFresh = async () => {
+    const fresh = autoPopulateSupervisorState(createBlankSupervisorState(), { account });
+    fresh.profile = { ...fresh.profile, setupCompleted: false };
+    setState(fresh); setScreen('wizard'); setShowReloadModal(false);
+    const init = await ensureDefaultPersistentVault(fresh, account.email);
+    if (init.created) { setLastSavedAt(init.savedAt); flashStatus('Created store/vault.dsv for 6-Phase Setup'); }
   };
 
-  const approveReload = async (source: 'store' | 'idb' | 'disk') => {
-    if (!account || !sessionPassword) return;
+  /** Called when the splash screen ends: asks before reloading anything already saved. */
+  const start = async () => {
+    setStarted(true); setReloadError(null);
+    const next = await discoverVaults(account.email);
+    setFound(next);
+    if (next.storeEnvelope || next.idbEnvelope) { setShowReloadModal(true); return; }
+    await startFresh().catch(() => undefined);
+  };
+
+  const readSource = (source: 'store' | 'idb' | 'disk'): Promise<VaultEnvelope | null> =>
+    source === 'disk' ? loadVaultFromDisk() : Promise.resolve(source === 'store' ? found.storeEnvelope : found.idbEnvelope);
+
+  const restore = async (env: VaultEnvelope, source: string, password?: string) => {
+    const restored = autoPopulateSupervisorState(await openVault(env, password || legacyPassword), { account });
+    setState(restored); setLastSavedAt(env.savedAt);
+    if (!isLegacyVault(env)) { flashStatus(`Vault restored (${source})`); return; }
+    if (password) setLegacyPassword(password);
+    const plain = packVault(restored, account.email);
+    await writeDefaultStoreVault(plain); await saveEncryptedVaultToIndexedDB(account.email, plain).catch(() => undefined);
+    flashStatus(`Older vault opened and saved without a password (${source})`);
+  };
+
+  const approveReload = async (source: 'store' | 'idb' | 'disk', password?: string) => {
     setReloadBusy(true); setReloadError(null);
     try {
-      const env = source === 'store' ? (await readDefaultStoreVault())?.envelope
-        : source === 'idb' ? await loadEncryptedVaultFromIndexedDB(account.email)
-        : await loadVaultFromDisk();
-      const restored = env ? await decryptVault(env, sessionPassword) : null;
-      if (env && restored) {
-        setState(autoPopulateSupervisorState(restored, { account }));
-        setLastSavedAt(env.savedAt); flashStatus(`Decrypted vault restored (${source})`);
-      }
+      const env = await readSource(source);
+      if (env) await restore(env, source, password);
       setShowReloadModal(false);
     } catch (err) {
-      setReloadError(err instanceof Error ? err.message : 'Decryption failed.');
+      setReloadError(err instanceof Error ? err.message : 'Could not open that vault.');
     } finally { setReloadBusy(false); }
   };
 
   const approveCreateVault = async () => {
-    if (!account || !sessionPassword) return;
     setReloadBusy(true); setReloadError(null);
-    try {
-      const fresh = autoPopulateSupervisorState(createBlankSupervisorState(), { account });
-      fresh.profile = { ...fresh.profile, setupCompleted: false };
-      const init = await ensureDefaultPersistentVault(fresh, sessionPassword, account.email);
-      setState(fresh); setScreen('wizard'); setLastSavedAt(init.savedAt); setShowReloadModal(false);
-      flashStatus('Created minimal store/vault.dsv for 6-Phase Setup');
-    } catch (err) {
+    try { await startFresh(); } catch (err) {
       setReloadError(err instanceof Error ? err.message : 'Failed to create file vault.');
     } finally { setReloadBusy(false); }
   };
 
-  const lockVault = () => { setAccount(null); setSessionPassword(null); setShowReloadModal(false); };
+  const showSplash = () => { setStarted(false); setShowReloadModal(false); };
+  const needsLegacyPassword = reloadError === LEGACY_PASSWORD_NEEDED || reloadError === LEGACY_PASSWORD_WRONG;
 
   return {
-    account, sessionPassword, showReloadModal, hasStoreVault, hasIdbVault,
-    storedSavedAt, reloadBusy, reloadError, setShowReloadModal,
-    handleAuthenticated, approveReload, approveCreateVault, lockVault,
+    account, legacyPassword, started, showReloadModal, reloadBusy, reloadError, needsLegacyPassword,
+    hasStoreVault: Boolean(found.storeEnvelope), hasIdbVault: Boolean(found.idbEnvelope),
+    storedSavedAt: found.storeEnvelope?.savedAt ?? found.idbEnvelope?.savedAt ?? null,
+    setShowReloadModal, start, approveReload, approveCreateVault, showSplash,
   };
 }

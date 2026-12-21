@@ -6,7 +6,7 @@
   "engines": {
     "node": ">=20.19.0"
   },
-  "description": "Uriel: a free, open-source (MIT), local-first personal assistant PWA for deadlines, habits, focus sessions and weekly reviews, with an AES-256-GCM encrypted vault, 16 opt-in AI providers (cloud and local) and 108 MCP connectors.",
+  "description": "Uriel: a free, open-source (MIT), local-first personal assistant PWA for deadlines, habits, focus sessions and weekly reviews, with no sign-in, a local vault that stays on your device, 16 opt-in AI providers (cloud and local) and 108 MCP connectors.",
   "license": "MIT",
   "scripts": {
     "dev": "vite",

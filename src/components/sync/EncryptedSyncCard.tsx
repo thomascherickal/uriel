@@ -32,19 +32,19 @@ export const EncryptedSyncCard: React.FC<EncryptedSyncCardProps> = ({
     <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       <div className="card-header" style={{ marginBottom: 0, flexWrap: 'wrap' }}>
         <div>
-          <div className="eyebrow">ADR-0001 · Zero-Knowledge Ciphertext Sync &amp; Monotonic Merge</div>
+          <div className="eyebrow">ADR-0006 · Secret-Free Sync &amp; Monotonic Merge</div>
           <h2 style={{ fontSize: '1.15rem', marginTop: 2 }}>
-            Encrypted Cross-Device Sync (Private GitHub Gist + .dsv Merge)
+            Cross-Device Sync (Private GitHub Gist + .dsv Merge)
           </h2>
         </div>
         <span className="pill pill-emerald">
-          <ShieldCheck size={13} /> Ciphertext-Only Transport
+          <ShieldCheck size={13} /> Keys &amp; Tokens Never Uploaded
         </span>
       </div>
 
       <div className="grid-2">
         <div className="field">
-          <label htmlFor="gist-token">GitHub Token (gist scope, encrypted in vault)</label>
+          <label htmlFor="gist-token">GitHub Token (gist scope, stays on this device)</label>
           <input
             id="gist-token"
             type="password"
@@ -68,7 +68,7 @@ export const EncryptedSyncCard: React.FC<EncryptedSyncCardProps> = ({
 
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={() => void run(onPushGist)}>
-          <CloudUpload size={14} /> Push Encrypted Vault to Private Gist
+          <CloudUpload size={14} /> Push Vault to Private Gist
         </button>
         <button type="button" className="btn btn-cobalt btn-sm" disabled={busy} onClick={() => void run(onPullAndMergeGist)}>
           <CloudDownload size={14} /> Pull &amp; Monotonic Merge from Gist

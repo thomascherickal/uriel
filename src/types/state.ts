@@ -76,3 +76,14 @@ export interface EncryptedVaultEnvelope {
   savedAt: string;
   ownerEmail: string;
 }
+
+/** Plain local vault (ADR-0006): readable JSON, kept out of Git. */
+export interface PlainVaultEnvelope {
+  format: 'URIEL-VAULT-V2';
+  savedAt: string;
+  ownerEmail: string;
+  state: SupervisorState;
+}
+
+/** Any vault Uriel can open: the current plain format or a legacy password-encrypted one. */
+export type VaultEnvelope = PlainVaultEnvelope | EncryptedVaultEnvelope;

@@ -3,6 +3,7 @@
 - **Status**: Accepted
 - **Date**: 2026-12-21
 - **Supersedes**: [ADR-0004](0004-open-core-local-free-paid-cloud-sync.md)
+- **Amended by**: [ADR-0006](0006-splash-screen-and-plain-local-vault.md), which removes the local profile password
 
 ## Context
 

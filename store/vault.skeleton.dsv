@@ -1,6 +1,6 @@
 {
-  "format": "DSV-VAULT-V1",
+  "format": "URIEL-VAULT-V2",
   "version": 1,
   "skeleton": true,
-  "note": "Fresh-start skeleton for new users. Your personalized, encrypted vault is saved to store/vault.dsv, which is never committed."
+  "note": "Fresh-start skeleton for new users. Your personalized vault is saved to store/vault.dsv, which is never committed."
 }

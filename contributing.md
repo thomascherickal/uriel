@@ -12,7 +12,7 @@ Uriel is free and open source under the [MIT licence](LICENSE). Bug reports, ide
 
 ```bash
 npm install
-npm run dev            # opens the app with a dev-only profile, no sign-in needed
+npm run dev            # opens the app on the splash screen with a dev-only profile
 npm run gaps           # lists open gaps in Next_Steps.md, most important first
 ```
 

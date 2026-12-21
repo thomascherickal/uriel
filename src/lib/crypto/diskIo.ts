@@ -1,8 +1,8 @@
-import type { EncryptedVaultEnvelope } from '../../types';
+import type { VaultEnvelope } from '../../types';
 import { parseVaultEnvelope } from '../vaultStore';
 
 export async function saveVaultToDisk(
-  envelope: EncryptedVaultEnvelope,
+  envelope: VaultEnvelope,
   suggestedName = 'digital-supervisor-vault.dsv'
 ): Promise<{ method: 'fs-access' | 'download'; fileName: string }> {
   const serialized = JSON.stringify(envelope, null, 2);
@@ -15,7 +15,7 @@ export async function saveVaultToDisk(
   if (typeof win.showSaveFilePicker === 'function') {
     const handle = await win.showSaveFilePicker({
       suggestedName,
-      types: [{ description: 'Uriel Encrypted Vault (.dsv)', accept: { 'application/json': ['.dsv'] } }],
+      types: [{ description: 'Uriel Vault (.dsv)', accept: { 'application/json': ['.dsv'] } }],
     });
     const writable = await handle.createWritable();
     await writable.write(serialized);
@@ -34,14 +34,14 @@ export async function saveVaultToDisk(
   return { method: 'download', fileName: suggestedName };
 }
 
-export async function loadVaultFromDisk(): Promise<EncryptedVaultEnvelope> {
+export async function loadVaultFromDisk(): Promise<VaultEnvelope> {
   const win = window as unknown as {
     showOpenFilePicker?: (opts: unknown) => Promise<Array<{ getFile: () => Promise<File> }>>;
   };
   if (typeof win.showOpenFilePicker === 'function') {
     const [handle] = await win.showOpenFilePicker({
       multiple: false,
-      types: [{ description: 'Uriel Encrypted Vault (.dsv)', accept: { 'application/json': ['.dsv', '.json'] } }],
+      types: [{ description: 'Uriel Vault (.dsv)', accept: { 'application/json': ['.dsv', '.json'] } }],
     });
     const file = await handle.getFile();
     return parseVaultEnvelope(await file.text());

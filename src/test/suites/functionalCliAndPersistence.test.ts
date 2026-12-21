@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createAiCliMiddleware } from '../../../vite-ai-cli';
 import { createThomasDefaultState } from '../../data/presets';
 import { createVaultActionHandlers } from '../../hooks/useVaultActions';
+import type { AuthRecord } from '../../types';
 
 function mockReq(method: string, url: string, body = ''): IncomingMessage {
   const s = Readable.from(body ? [Buffer.from(body)] : []) as unknown as IncomingMessage;
@@ -55,7 +56,7 @@ describe('Functional Tests — Local AI CLI Bridge & Reset Persistence', () => {
     });
     const flashStatus = vi.fn();
     const handlers = createVaultActionHandlers({
-      account: null, sessionPassword: null, state: mutated, setState, setLastSavedAt: vi.fn(), flashStatus,
+      account: { email: 'me@uriel.local' } as AuthRecord, legacyPassword: null, state: mutated, setState, setLastSavedAt: vi.fn(), flashStatus,
     });
     await handlers.resetSlice('focus');
     expect(latest.focusSessions).toHaveLength(0);

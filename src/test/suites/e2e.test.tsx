@@ -10,7 +10,7 @@ describe('E2E User Journey — Full App Lifecycle', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 404, json: async () => ({}) }));
   });
 
-  it('activates account, navigates hierarchical sidebar, runs Cmd+K capture, toggles theme, and locks vault', async () => {
+  it('opens past the splash, navigates hierarchical sidebar, runs Cmd+K capture, toggles theme, and returns to the splash', async () => {
     const user = userEvent.setup();
     const iconLink = document.createElement('link');
     iconLink.rel = 'icon';
@@ -18,11 +18,8 @@ describe('E2E User Journey — Full App Lifecycle', () => {
     document.head.appendChild(iconLink);
 
     render(<App />);
-    await user.type(screen.getByPlaceholderText(/Your Full Name/i), 'E2E Pilot');
-    await user.type(screen.getByPlaceholderText(/Your Email/i), 'pilot@example.com');
-    await user.type(screen.getByPlaceholderText(/Create Vault Password/i), 'StrongVaultPass#2026');
-    await user.type(screen.getByPlaceholderText(/Confirm Vault Password/i), 'StrongVaultPass#2026');
-    await user.click(screen.getByRole('button', { name: /Create Profile & Launch Setup/i }));
+    expect(screen.queryByLabelText(/password/i)).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Open Uriel' }));
 
     expect(await screen.findByRole('heading', { name: /6-Phase Setup/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Sleep Timer/i }));
@@ -40,8 +37,8 @@ describe('E2E User Journey — Full App Lifecycle', () => {
     expect(document.documentElement.dataset.theme).toBe('light');
     expect(iconLink.getAttribute('href')).toBe('/icons/icon-light.svg');
 
-    await user.click(screen.getByRole('button', { name: /Lock Vault/i }));
-    expect(screen.getByRole('heading', { name: /Unlock Encrypted Vault/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Show Splash Screen/i }));
+    expect(screen.getByAltText(/dawn sky/i)).toBeInTheDocument();
     iconLink.remove();
   }, 15_000);
 });

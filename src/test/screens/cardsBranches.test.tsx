@@ -46,10 +46,10 @@ describe('VaultReloadModal', () => {
   it('offers only the browser vault when no store file exists', () => {
     const onIdb = vi.fn();
     render(<VaultReloadModal {...base} hasStoreVaultFile={false} hasIndexedDbSnapshot savedAt={null} error="Wrong password" onApproveIndexedDb={onIdb} />);
-    expect(screen.getByText('Encrypted Local Vault Detected')).toBeInTheDocument();
+    expect(screen.getByText('Browser Vault Found')).toBeInTheDocument();
     expect(screen.getByText(/Unknown/)).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent('Wrong password');
-    const idb = screen.getByText(/Browser Encrypted Vault/).closest('button')!;
+    const idb = screen.getByText(/Reload Browser Vault/).closest('button')!;
     expect(idb).toHaveClass('btn-primary');
     fireEvent.click(idb);
     expect(onIdb).toHaveBeenCalled();
@@ -57,7 +57,7 @@ describe('VaultReloadModal', () => {
 
   it('demotes the browser vault when the store file is also present', () => {
     render(<VaultReloadModal {...base} hasStoreVaultFile hasIndexedDbSnapshot savedAt="2026-12-20T09:00:00Z" error={null} onApproveIndexedDb={vi.fn()} />);
-    expect(screen.getByText(/Browser Encrypted Vault/).closest('button')).not.toHaveClass('btn-primary');
+    expect(screen.getByText(/Reload Browser Vault/).closest('button')).not.toHaveClass('btn-primary');
     expect(screen.queryByRole('alert')).toBeNull();
   });
 });

@@ -3,7 +3,7 @@ import { HeartHandshake } from 'lucide-react';
 
 const POINTS = [
   'Every feature is free. There are no trials, licence keys or payments.',
-  'Your profile, password hash and encrypted vault stay on your devices.',
+  'No sign-in or password. Your vault stays on your device and out of Git.',
   'No telemetry. Uriel talks to an AI provider or MCP tool only after you connect it.',
   'Licensed under MIT: use, change and share it freely, and contributions are welcome.',
 ];
