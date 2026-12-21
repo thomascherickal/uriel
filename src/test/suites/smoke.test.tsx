@@ -5,10 +5,10 @@ import { App } from '../../App';
 import { createThomasDefaultState } from '../../data/presets';
 
 describe('Smoke Tests — Critical Boot & Default Invariants', () => {
-  it('boots default state with 13 AI providers, 108 MCP connectors, 10am/4pm schedule, and sleep timer', () => {
+  it('boots default state with 16 opt-in AI providers, 108 MCP connectors, 10am/4pm schedule, and sleep timer', () => {
     const state = createThomasDefaultState();
     expect(state.theme).toBe('dark');
-    expect(state.aiProviders.length).toBeGreaterThanOrEqual(13);
+    expect(state.aiProviders).toHaveLength(16);
     expect(state.aiProviders.filter((p) => p.isDefault).map((p) => p.id)).toEqual([]);
     expect(state.mcpConnectors.length).toBeGreaterThanOrEqual(108);
     expect(state.dailySchedule.timeOfDay).toBe('10:00');

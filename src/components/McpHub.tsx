@@ -78,7 +78,7 @@ export const McpHub: React.FC<McpHubProps> = ({ connectors, aiProviders = EMPTY_
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {grouped.map(([catName, items], idx) => (
           <TreeNodeCard key={`${catName}-${Boolean(search.trim())}`} level={1} defaultOpen={idx === 0 || Boolean(search.trim())} icon={<FolderTree size={15} />} title={catName} subtitle={`${items.filter((i) => i.connected).length} active of ${items.length} connectors — expand rows for nested record sub-tables`} badge={`${items.length} Tools`} badgeTone="cobalt">
-            <McpCategoryTable items={items} selectedId={selected?.id ?? ''} onSelect={setSelectedId} onToggleConnect={(t) => patchTool(t.id, { connected: !t.connected, permissionGranted: !t.connected })} />
+            <McpCategoryTable items={items} selectedId={selected?.id} onSelect={setSelectedId} onToggleConnect={(t) => patchTool(t.id, { connected: !t.connected, permissionGranted: !t.connected })} />
           </TreeNodeCard>
         ))}
       </div>

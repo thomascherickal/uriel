@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import type { AiProviderId, PresetId, SupervisorState } from '../types';
 import { applyPresetCustomization, mergeRolePresets } from '../data/presets';
-import { createDefaultDailySchedule } from '../services/scheduler';
 import { createDefaultSleepTimer } from '../services/sleepTimer';
 import { detectSystemTimezone } from '../services/autoPopulate';
 import { PhaseIdentity } from './wizard/PhaseIdentity';
@@ -25,7 +24,7 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({ state, onApplyWizard, 
   const [quotas, setQuotas] = useState(state.weeklyQuotas);
   const [habits, setHabits] = useState(state.habits);
   const [timeBlocks, setTimeBlocks] = useState(state.timeBlocks);
-  const [dailySchedule, setDailySchedule] = useState(() => state.dailySchedule ?? createDefaultDailySchedule());
+  const [dailySchedule, setDailySchedule] = useState(state.dailySchedule);
   const [sleepTimer, setSleepTimer] = useState(() => state.sleepTimer ?? createDefaultSleepTimer());
   const [mcpIds, setMcpIds] = useState<string[]>(state.mcpConnectors.filter((c) => c.connected).map((c) => c.id));
   const [defaultAiIds, setDefaultAiIds] = useState<AiProviderId[]>(() => state.aiProviders.filter((a) => a.isDefault).map((a) => a.id));

@@ -32,7 +32,7 @@ function downloadTextFile(content: string, filename: string, mime: string) {
 export const StandaloneBuilderCard: React.FC<StandaloneBuilderCardProps> = ({
   state, canInstallPwa, onTriggerPwaInstall,
 }) => {
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:4173';
+  const origin = window.location.origin;
   const [config, setConfig] = useState<StandaloneAppConfig>(() => createDefaultStandaloneConfig(state, origin));
   const [status, setStatus] = useState<string | null>(null);
   const slug = useMemo(() => slugifyAppName(config.appName), [config.appName]);

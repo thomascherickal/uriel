@@ -9,7 +9,7 @@ export function measureFullCoverage(root) {
   const args = [
     'vitest', 'run', '--coverage', '--coverage.reporter=json-summary', `--coverage.reportsDirectory=${dir}`,
     '--coverage.include=src/**/*.{ts,tsx}', '--coverage.include=cloud/**/*.ts', '--coverage.include=vite-*.ts',
-    '--coverage.exclude=src/test/**', '--coverage.exclude=src/types/**', '--coverage.exclude=src/main.tsx',
+    '--coverage.exclude=src/test/**', '--coverage.exclude=src/**/*.d.ts',
     '--coverage.thresholds.lines=0', '--coverage.thresholds.functions=0',
     '--coverage.thresholds.branches=0', '--coverage.thresholds.statements=0',
   ];
