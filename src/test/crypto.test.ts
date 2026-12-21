@@ -1,7 +1,6 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import {
-  decryptVault, DEFAULT_OWNER_AUTH, encryptVault, generatePayPalLicenseKey,
-  hashPassword, loadAuthAccounts, saveAuthAccount, validateLicenseKey, verifyPassword,
+  decryptVault, DEV_PROFILE, encryptVault, hashPassword, loadAuthAccounts, saveAuthAccount, verifyPassword,
 } from '../lib/crypto';
 import { createThomasDefaultState } from '../data/presets';
 import type { AuthRecord } from '../types';
@@ -14,7 +13,7 @@ describe('crypto auth & AES-256-GCM vault', () => {
 
   it('hashes and verifies passwords with PBKDF2-SHA256', async () => {
     const hashed = await hashPassword('SuperSecret!99', undefined, 1000);
-    const rec: AuthRecord = { ...DEFAULT_OWNER_AUTH, salt: hashed.salt, hash: hashed.hash, iterations: 1000 };
+    const rec: AuthRecord = { ...DEV_PROFILE, salt: hashed.salt, hash: hashed.hash, iterations: 1000 };
     expect(await verifyPassword('SuperSecret!99', rec)).toBe(true);
     expect(await verifyPassword('WrongPass', rec)).toBe(false);
     expect(await verifyPassword('SuperSecret!99', { ...rec, hash: 'AAAA' })).toBe(false);
@@ -28,19 +27,23 @@ describe('crypto auth & AES-256-GCM vault', () => {
     await expect(decryptVault({ ...env, format: 'BAD' as 'DSV-VAULT-V1' }, 'VaultPass#2026')).rejects.toThrow(/Unsupported/i);
   }, 15000);
 
-  it('validates & generates PayPal license keys and manages local auth accounts', () => {
-    expect(validateLicenseKey(generatePayPalLicenseKey('pro'))).toEqual({ valid: true, tier: 'pro' });
-    expect(validateLicenseKey(generatePayPalLicenseKey('enterprise'))).toEqual({ valid: true, tier: 'enterprise' });
-    expect(validateLicenseKey(generatePayPalLicenseKey())).toEqual({ valid: true, tier: 'pro' });
-    expect(validateLicenseKey('INVALID')).toEqual({ valid: false, tier: 'pro' });
-
-    expect(loadAuthAccounts()).toEqual([DEFAULT_OWNER_AUTH]);
-    const user: AuthRecord = { ...DEFAULT_OWNER_AUTH, email: 'alice@example.com', displayName: 'Alice', tier: 'pro' };
-    expect(saveAuthAccount(user)).toHaveLength(2);
-    expect(saveAuthAccount({ ...user, displayName: 'Alice 2' }).find((a) => a.email === 'alice@example.com')?.displayName).toBe('Alice 2');
-    localStorage.setItem('ds_auth_accounts_v1', JSON.stringify([user]));
-    expect(loadAuthAccounts()[0].email).toBe(DEFAULT_OWNER_AUTH.email);
+  it('starts with no local profiles and keeps only valid saved ones', () => {
+    expect(loadAuthAccounts()).toEqual([]);
+    const user: AuthRecord = { ...DEV_PROFILE, email: 'alice@example.com', displayName: 'Alice', hash: 'h' };
+    expect(saveAuthAccount(user)).toHaveLength(1);
+    expect(saveAuthAccount({ ...user, email: 'bob@example.com' })).toHaveLength(2);
+    const updated = saveAuthAccount({ ...user, displayName: 'Alice 2' });
+    expect(updated.map((a) => a.displayName)).toEqual(['Alice 2', 'Alice']);
+    localStorage.setItem('ds_auth_accounts_v1', JSON.stringify([user, { ...user, hash: '' }, null, { email: '' }]));
+    expect(loadAuthAccounts()).toEqual([user]);
+    localStorage.setItem('ds_auth_accounts_v1', '{"not":"a list"}');
+    expect(loadAuthAccounts()).toEqual([]);
     localStorage.setItem('ds_auth_accounts_v1', '{broken');
-    expect(loadAuthAccounts()).toEqual([DEFAULT_OWNER_AUTH]);
+    expect(loadAuthAccounts()).toEqual([]);
+  });
+
+  it('never stores the dev-only profile or a password hash for it', () => {
+    expect(DEV_PROFILE.hash).toBe('');
+    expect(loadAuthAccounts()).toEqual([]);
   });
 });

@@ -22,7 +22,7 @@ export function resetHarness(over: Record<string, unknown> = {}) {
 
 vi.mock('../../hooks/useVaultReload', () => ({ useVaultReload: (...a: unknown[]) => { props.useVaultReload = { args: a } as unknown as AnyProps; return reload.value; } }));
 vi.mock('../../hooks/useRhythmTimers', () => ({ useRhythmTimers: (p: AnyProps) => { props.useRhythmTimers = p; return rhythm.value; } }));
-vi.mock('../../components/PaywallLogin', () => ({ PaywallLogin: stub('PaywallLogin') }));
+vi.mock('../../components/AuthScreen', () => ({ AuthScreen: stub('AuthScreen') }));
 vi.mock('../../components/VaultReloadModal', () => ({ VaultReloadModal: stub('VaultReloadModal') }));
 vi.mock('../../components/ScreenPersistenceBar', () => ({ ScreenPersistenceBar: stub('ScreenPersistenceBar') }));
 vi.mock('../../components/DailyCheckInModal', () => ({ DailyCheckInModal: stub('DailyCheckInModal') }));

@@ -3,49 +3,42 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createThomasDefaultState } from '../../data/presets';
 import { hashPassword, saveAuthAccount } from '../../lib/crypto';
-import { PaywallLogin } from '../../components/PaywallLogin';
+import { AuthScreen } from '../../components/AuthScreen';
+import type { AuthRecord } from '../../types';
 import { TopbarActions } from '../../components/shell/TopbarActions';
 import { CommandPaletteModal } from '../../components/command/CommandPaletteModal';
 
-describe('Functional Tests — Auth, 30-Day Trial, Pricing, Voice Guard & Cmd+K AI Fallback', () => {
+describe('Functional Tests — Free Local Profiles, Voice Guard & Cmd+K AI Fallback', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     localStorage.clear();
   });
 
-  it('switches PayPal pricing ($5/$50/$250), starts 30-day demo, and denies expired Day 31 login', async () => {
+  it('creates a free local profile, then signs back in, including with a profile saved by an older version', async () => {
     const user = userEvent.setup();
-    const state = createThomasDefaultState();
     const onAuth = vi.fn();
-    render(<PaywallLogin theme="dark" onToggleTheme={vi.fn()} paypalConfig={state.paypalConfig} onAuthenticated={onAuth} />);
-
-    await user.click(screen.getByRole('tab', { name: /PayPal Unlock & Setup/i }));
-    const payLink = screen.getByRole('link', { name: /Pay with PayPal/i });
-    expect(payLink).toHaveAttribute('href', 'https://paypal.me/9884452724/50');
-
-    await user.click(screen.getByRole('button', { name: /Monthly — \$5/i }));
-    expect(payLink).toHaveAttribute('href', 'https://paypal.me/9884452724/5');
-    await user.click(screen.getByRole('button', { name: /Permanent — \$250/i }));
-    expect(payLink).toHaveAttribute('href', 'https://paypal.me/9884452724/250');
+    const first = render(<AuthScreen theme="dark" onToggleTheme={vi.fn()} onAuthenticated={onAuth} />);
+    expect(screen.getByRole('tab', { name: 'Create Profile' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.queryByText(/PayPal|licen[cs]e key|30-day|upgrade|\$/i)).toBeNull();
 
     await user.type(screen.getByPlaceholderText(/Your Full Name/i), 'Demo User');
     await user.type(screen.getByPlaceholderText(/Your Email/i), 'demo@uriel.app');
     await user.type(screen.getByPlaceholderText(/Create Vault Password/i), 'StrongPass123!');
-    await user.click(screen.getByRole('button', { name: /Start 30-Day Demo/i }));
-    await waitFor(() => expect(onAuth).toHaveBeenCalledWith(expect.objectContaining({ tier: 'trial', email: 'demo@uriel.app' }), 'StrongPass123!', true));
+    await user.type(screen.getByPlaceholderText(/Confirm Vault Password/i), 'StrongPass123!');
+    await user.click(screen.getByRole('button', { name: /Create Profile & Launch Setup/i }));
+    await waitFor(() => expect(onAuth).toHaveBeenCalledWith(expect.objectContaining({ email: 'demo@uriel.app' }), 'StrongPass123!', true));
+    first.unmount();
 
-    const hashed = await hashPassword('ExpiredPass123!');
-    saveAuthAccount({
-      email: 'expired@uriel.app', displayName: 'Expired', tier: 'trial', licenseKey: 'DS-TRIAL-30D',
-      ...hashed, createdAt: '2026-10-01T00:00:00.000Z', trialStartedAt: '2026-10-01T00:00:00.000Z',
-    });
-    await user.click(screen.getByRole('tab', { name: /Licensed Sign In/i }));
-    const emailInput = screen.getByLabelText(/Account Email/i);
+    const hashed = await hashPassword('LegacyPass123!');
+    saveAuthAccount({ email: 'legacy@uriel.app', displayName: 'Legacy', ...hashed, createdAt: '2026-10-01T00:00:00.000Z', tier: 'trial', licenseKey: 'DS-TRIAL-30D' } as AuthRecord);
+    render(<AuthScreen theme="dark" onToggleTheme={vi.fn()} onAuthenticated={onAuth} />);
+    expect(screen.getByRole('tab', { name: 'Sign In' })).toHaveAttribute('aria-selected', 'true');
+    const emailInput = screen.getByLabelText(/Profile Email/i);
     await user.clear(emailInput);
-    await user.type(emailInput, 'expired@uriel.app');
-    await user.type(screen.getByLabelText(/Vault Password/i), 'ExpiredPass123!');
+    await user.type(emailInput, 'legacy@uriel.app');
+    await user.type(screen.getByLabelText(/Vault Password/i), 'LegacyPass123!');
     await user.click(screen.getByRole('button', { name: /Unlock Uriel/i }));
-    await waitFor(() => expect(onAuth).toHaveBeenCalledWith(expect.objectContaining({ email: 'expired@uriel.app', tier: 'trial' }), 'ExpiredPass123!', false));
+    await waitFor(() => expect(onAuth).toHaveBeenCalledWith(expect.objectContaining({ email: 'legacy@uriel.app' }), 'LegacyPass123!', false));
   });
 
   it('confirms/cancels guarded voice mutation and routes unmatched Cmd+K query to AI Assistant', async () => {

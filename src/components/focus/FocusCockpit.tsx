@@ -4,6 +4,7 @@ import type { SupervisorState } from '../../types';
 import { completeFocusSession } from '../../services/focusEngine';
 import { SlippageRadarCard } from './SlippageRadarCard';
 import { FocusTimerCard } from './FocusTimerCard';
+import { FocusInsightsCard } from './FocusInsightsCard';
 
 interface FocusCockpitProps {
   state: SupervisorState;
@@ -43,6 +44,8 @@ export const FocusCockpit: React.FC<FocusCockpitProps> = ({
           onStartFocusForProject={(id) => setTargetKey(`project:${id}`)}
         />
       </div>
+
+      <FocusInsightsCard sessions={sessions} />
 
       <div className="card">
         <div className="card-header">

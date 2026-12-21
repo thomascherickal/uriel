@@ -1,6 +1,6 @@
 # ADR-0003: AI Assistant Routing, Local AI Providers, and Guarded Voice Commands
 
-- **Status**: Accepted
+- **Status**: Accepted (the trial window and licence activation parts are superseded by [ADR-0005](0005-free-and-open-source.md))
 - **Date**: 2026-12-02
 
 ## Context

@@ -18,12 +18,11 @@ describe('E2E User Journey — Full App Lifecycle', () => {
     document.head.appendChild(iconLink);
 
     render(<App />);
-    await user.click(screen.getByRole('tab', { name: /PayPal Unlock & Setup/i }));
     await user.type(screen.getByPlaceholderText(/Your Full Name/i), 'E2E Pilot');
     await user.type(screen.getByPlaceholderText(/Your Email/i), 'pilot@example.com');
     await user.type(screen.getByPlaceholderText(/Create Vault Password/i), 'StrongVaultPass#2026');
-    await user.click(screen.getByRole('button', { name: /Demo Key/i }));
-    await user.click(screen.getByRole('button', { name: /Activate & Launch Setup/i }));
+    await user.type(screen.getByPlaceholderText(/Confirm Vault Password/i), 'StrongVaultPass#2026');
+    await user.click(screen.getByRole('button', { name: /Create Profile & Launch Setup/i }));
 
     expect(await screen.findByRole('heading', { name: /6-Phase Setup/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Sleep Timer/i }));

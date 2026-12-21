@@ -3,16 +3,19 @@ import { fromBase64, PBKDF2_ITERATIONS, timingSafeEqual, toBase64 } from './enco
 
 const AUTH_STORAGE_KEY = 'ds_auth_accounts_v1';
 
-export const DEFAULT_OWNER_AUTH: AuthRecord = {
+/**
+ * Profile used only by `npm run dev` so contributors land straight in the app.
+ * It is never saved and has no password hash; production builds always show sign-in.
+ */
+export const DEV_PROFILE: AuthRecord = {
   email: 'owner@uriel.local',
-  displayName: 'Uriel Owner',
-  tier: 'owner',
-  licenseKey: 'DS-OWNER-2026-PRO',
-  salt: '5UaXIii7kB0WRAhA4KPsqg==',
-  hash: 'F2Qh4RNCQJ1neDhVkEqo0Jqo97eYCoXBSWm2ps7Y6P4=',
-  iterations: 310000,
+  displayName: 'Uriel Developer',
+  salt: '',
+  hash: '',
+  iterations: 0,
   createdAt: '2026-12-01T00:00:00.000Z',
 };
+export const DEV_SESSION_PASSWORD = 'dev-creator-session';
 
 export async function hashPassword(
   password: string,
@@ -40,32 +43,13 @@ export async function verifyPassword(password: string, record: AuthRecord): Prom
   return timingSafeEqual(fromBase64(derived.hash), fromBase64(record.hash));
 }
 
-export function validateLicenseKey(key: string): { valid: boolean; tier: 'pro' | 'enterprise' } {
-  const normalized = key.trim().toUpperCase();
-  if (/^DS-PRO-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(normalized)) return { valid: true, tier: 'pro' };
-  if (/^DS-ENT-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(normalized)) return { valid: true, tier: 'enterprise' };
-  return { valid: false, tier: 'pro' };
-}
-
-export function generatePayPalLicenseKey(tier: 'pro' | 'enterprise' = 'pro'): string {
-  const prefix = tier === 'enterprise' ? 'DS-ENT' : 'DS-PRO';
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  const block = () =>
-    Array.from(crypto.getRandomValues(new Uint8Array(4)))
-      .map((b) => chars[b % chars.length])
-      .join('');
-  return `${prefix}-${block()}-${block()}`;
-}
-
 export function loadAuthAccounts(): AuthRecord[] {
   try {
     const raw = localStorage.getItem(AUTH_STORAGE_KEY);
-    if (!raw) return [DEFAULT_OWNER_AUTH];
-    const parsed = JSON.parse(raw) as AuthRecord[];
-    const hasOwner = parsed.some((a) => a.email.toLowerCase() === DEFAULT_OWNER_AUTH.email.toLowerCase());
-    return hasOwner ? parsed : [DEFAULT_OWNER_AUTH, ...parsed];
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? (parsed as AuthRecord[]).filter((a) => a?.email && a.hash) : [];
   } catch {
-    return [DEFAULT_OWNER_AUTH];
+    return [];
   }
 }
 

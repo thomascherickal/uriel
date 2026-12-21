@@ -3,7 +3,7 @@ import { act, renderHook } from '@testing-library/react';
 
 const m = vi.hoisted(() => ({ decrypt: vi.fn(), loadIdb: vi.fn(), loadDisk: vi.fn(), ensure: vi.fn(), readStore: vi.fn() }));
 vi.mock('../../lib/crypto', () => ({
-  DEFAULT_OWNER_AUTH: { email: 'owner@uriel.local', tier: 'owner' },
+  DEV_PROFILE: { email: 'owner@uriel.local' }, DEV_SESSION_PASSWORD: 'dev-creator-session',
   decryptVault: m.decrypt, loadEncryptedVaultFromIndexedDB: m.loadIdb, loadVaultFromDisk: m.loadDisk,
 }));
 vi.mock('../../lib/vaultStore', () => ({ ensureDefaultPersistentVault: m.ensure, readDefaultStoreVault: m.readStore }));
@@ -12,7 +12,7 @@ import { useVaultReload } from '../../hooks/useVaultReload';
 import { createBlankSupervisorState } from '../../data/presets';
 import type { AuthRecord } from '../../types';
 
-const auth = { email: 'a@x.io', tier: 'pro' } as AuthRecord;
+const auth = { email: 'a@x.io' } as AuthRecord;
 function setup() {
   const fns = { setState: vi.fn(), setScreen: vi.fn(), setSaved: vi.fn(), flash: vi.fn() };
   const hook = renderHook(() => useVaultReload(fns.setState, fns.setScreen, fns.setSaved, fns.flash));

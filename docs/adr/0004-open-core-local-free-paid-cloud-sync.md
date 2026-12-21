@@ -1,6 +1,6 @@
 # ADR-0004: Open-Core Model — Free Local Core & Server-Enforced Cloud Sync
 
-- **Status**: Accepted
+- **Status**: Superseded by [ADR-0005](0005-free-and-open-source.md)
 - **Date**: 2026-12-02
 
 ## Context

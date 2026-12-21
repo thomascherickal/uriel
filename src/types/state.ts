@@ -47,14 +47,6 @@ export interface DailyScheduleConfig {
   history: DailyCheckInLog[];
 }
 
-export interface PayPalConfig {
-  paymentLink: string;
-  monthlyPriceUsd: number;
-  annualPriceUsd: number;
-  lifetimePriceUsd?: number;
-  merchantLabel: string;
-}
-
 export interface SupervisorState {
   version: number;
   updatedAt: string;
@@ -73,7 +65,6 @@ export interface SupervisorState {
   focusSessions?: FocusSession[];
   gistSync?: GistSyncConfig;
   customization?: WorkspaceCustomization;
-  paypalConfig: PayPalConfig;
 }
 
 export interface EncryptedVaultEnvelope {

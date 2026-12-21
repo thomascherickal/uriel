@@ -8,8 +8,8 @@ import { createVaultActionHandlers } from '../../hooks/useVaultActions';
 import { createThomasDefaultState } from '../../data/presets';
 import type { AuthRecord } from '../../types';
 
-const owner = { email: 'o@x.io', tier: 'owner' } as AuthRecord;
-const expired = { email: 'e@x.io', tier: 'trial', trialStartedAt: '2000-01-01T00:00:00Z', createdAt: '2000-01-01T00:00:00Z' } as AuthRecord;
+const owner = { email: 'o@x.io' } as AuthRecord;
+const oldProfile = { email: 'e@x.io', createdAt: '2000-01-01T00:00:00Z' } as AuthRecord;
 
 function setup(account: AuthRecord | null, gist?: boolean) {
   const state = { ...createThomasDefaultState(), gistSync: gist ? { gistId: 'g1', githubToken: 't', lastSyncedAt: null } : undefined };
@@ -45,10 +45,13 @@ describe('Gist sync handlers', () => {
     const b = setup(owner); await b.h.pullAndMergeGist(); expect(b.flash).toHaveBeenCalledWith(expect.stringContaining('Pulled'));
   });
 
-  it('blocks cloud actions when the trial expired', async () => {
-    const a = setup(expired); await a.h.pushGist(); await a.h.pullAndMergeGist();
+  it('syncs for every profile however old, and needs a profile only to push', async () => {
+    const a = setup(oldProfile); await a.h.pushGist(); await a.h.pullAndMergeGist();
+    expect(m.push).toHaveBeenCalled();
+    expect(a.flash).not.toHaveBeenCalledWith(expect.stringMatching(/trial|upgrade|paypal/i));
+    m.push.mockClear();
+    const b = setup(null); await b.h.pushGist(); await b.h.pullAndMergeGist();
     expect(m.push).not.toHaveBeenCalled();
-    expect(a.flash).toHaveBeenCalledWith(expect.stringContaining('Trial expired'));
-    const b = setup(null); await b.h.pullAndMergeGist(); expect(m.pull).toHaveBeenCalled();
+    expect(m.pull).toHaveBeenCalled();
   });
 });

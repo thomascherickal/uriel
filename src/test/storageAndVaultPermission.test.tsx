@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { DEFAULT_OWNER_AUTH, loadAuthAccounts, saveAuthAccount } from '../lib/crypto';
+import { DEV_PROFILE, loadAuthAccounts, saveAuthAccount } from '../lib/crypto';
 import { VaultReloadModal } from '../components/VaultReloadModal';
 
 describe('localStorage error checking & file vault creation permission', () => {
@@ -14,17 +14,17 @@ describe('localStorage error checking & file vault creation permission', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementationOnce(() => {
       throw new DOMException('Storage disabled', 'SecurityError');
     });
-    expect(loadAuthAccounts()).toEqual([DEFAULT_OWNER_AUTH]);
+    expect(loadAuthAccounts()).toEqual([]);
 
     localStorage.setItem('ds_auth_accounts_v1', '{not-valid-json');
-    expect(loadAuthAccounts()).toEqual([DEFAULT_OWNER_AUTH]);
+    expect(loadAuthAccounts()).toEqual([]);
   });
 
   it('propagates QuotaExceededError when localStorage.setItem fails', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
       throw new DOMException('Quota exceeded', 'QuotaExceededError');
     });
-    expect(() => saveAuthAccount(DEFAULT_OWNER_AUTH)).toThrow(/Quota exceeded/i);
+    expect(() => saveAuthAccount(DEV_PROFILE)).toThrow(/Quota exceeded/i);
   });
 
   it('prompts for explicit permission to create a new file vault when none exists', async () => {

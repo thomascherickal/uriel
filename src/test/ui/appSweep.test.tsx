@@ -28,12 +28,11 @@ describe('App shell, wizard and auth sweeps', () => {
   it('activates an account then sweeps the whole shell', async () => {
     const user = userEvent.setup();
     const { container } = render(<App />);
-    await user.click(screen.getByRole('tab', { name: /PayPal Unlock & Setup/i }));
     await user.type(screen.getByPlaceholderText(/Your Full Name/i), 'Sweep Pilot');
     await user.type(screen.getByPlaceholderText(/Your Email/i), 'sweep@example.com');
     await user.type(screen.getByPlaceholderText(/Create Vault Password/i), 'StrongVaultPass#2026');
-    await user.click(screen.getByRole('button', { name: /Demo Key/i }));
-    await user.click(screen.getByRole('button', { name: /Activate & Launch Setup/i }));
+    await user.type(screen.getByPlaceholderText(/Confirm Vault Password/i), 'StrongVaultPass#2026');
+    await user.click(screen.getByRole('button', { name: /Create Profile & Launch Setup/i }));
     await screen.findByRole('heading', { name: /6-Phase Setup/i });
     exerciseAll(container, 3);
     expect(container.isConnected).toBe(true);

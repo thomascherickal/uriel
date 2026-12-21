@@ -26,20 +26,22 @@ describe('cloud worker — registration and auth keys', () => {
     expect((await call(env, authed('/v1/vault'))).status).toBe(200);
   });
 
-  it('reports entitlement and blocks expired trials with 402', async () => {
+  it('reports the account without any plan or trial fields', async () => {
     const { env } = makeEnv();
-    vi.useFakeTimers();
+    vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-01-01T00:00:00Z'));
     await call(env, authed('/v1/register', { method: 'POST' }));
-    expect((await call(env, authed('/v1/entitlement'))).body).toMatchObject({ tier: 'trial', cloudSyncAllowed: true });
-    vi.setSystemTime(new Date('2026-03-01T00:00:00Z'));
-    expect((await call(env, authed('/v1/entitlement'))).body.cloudSyncAllowed).toBe(false);
-    expect((await call(env, authed('/v1/vault'))).status).toBe(402);
+    vi.setSystemTime(new Date('2028-01-01T00:00:00Z'));
+    const account = await call(env, authed('/v1/account'));
+    expect(account.body).toMatchObject({ email: 'me@uriel.app', createdAtMs: Date.parse('2026-01-01T00:00:00Z') });
+    expect(account.body).not.toHaveProperty('tier');
+    expect((await call(env, authed('/v1/vault'))).status).toBe(200);
   });
 
   it('returns 404 for unknown routes', async () => {
     const { env } = makeEnv();
     expect((await call(env, new Request(`${BASE}/nope`))).status).toBe(404);
-    expect((await call(env, new Request(`${BASE}/webhook/paypal`))).status).toBe(404);
+    expect((await call(env, new Request(`${BASE}/webhook/paypal`, { method: 'POST' }))).status).toBe(404);
+    expect((await call(env, new Request(`${BASE}/v1/entitlement`))).status).toBe(404);
   });
 });

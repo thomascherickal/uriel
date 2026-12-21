@@ -6,7 +6,8 @@
   "engines": {
     "node": ">=20.19.0"
   },
-  "description": "Uriel \u2014 My Digital Assistant PWA: encrypted vault, 2-level Project Explorer, 108 MCP connectors, 16 opt-in AI providers, 250 role presets, manual scheduling, and Sleep Timer.",
+  "description": "Uriel: a free, open-source (MIT), local-first personal assistant PWA for deadlines, habits, focus sessions and weekly reviews, with an AES-256-GCM encrypted vault, 16 opt-in AI providers (cloud and local) and 108 MCP connectors.",
+  "license": "MIT",
   "scripts": {
     "dev": "vite",
     "check:lines": "node scripts/check-line-limits.mjs",

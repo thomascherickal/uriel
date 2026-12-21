@@ -62,17 +62,13 @@ _Avoid_: Overwrite, sync conflict, diff
 
 ### Licensing & Access
 
-**Local Core**:
-The full local-first Uriel application (encrypted Vault, Planning, Habits, Sleep Timer, Local AI, Voice Commands, and AI Assistant), permanently free with zero lockout.
-_Avoid_: Free tier, limited version
+**Free & Open Source**:
+Uriel is MIT-licensed and every feature is free, with no trials, licence keys or payments (ADR-0005).
+_Avoid_: Free tier, Pro, paywall, trial
 
-**Cloud Sync License**:
-An optional paid add-on (\$5/mo, \$50/yr, or \$250 lifetime via PayPal, with a 30-day Cloud Trial Window) that unlocks server-enforced encrypted multi-device Vault sync, live OAuth connectors, and scheduled notifications.
-_Avoid_: Paywall, app license
-
-**Trial Window**:
-A 30-day evaluation period for Cloud Sync features starting on account creation, after which Cloud Sync endpoints require PayPal license activation while Local Core remains permanently unlocked.
-_Avoid_: Local lockout, hard lock
+**Local Profile**:
+A name, email and salted password hash created and kept on one device, used to unlock that device's Vault. It is never sent to a server.
+_Avoid_: Account, licence, subscription
 
 
 

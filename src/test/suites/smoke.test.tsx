@@ -17,7 +17,7 @@ describe('Smoke Tests — Critical Boot & Default Invariants', () => {
     expect(state.sleepTimer?.bedtimeEnd).toBe('06:30');
   });
 
-  it('mounts App on PaywallLogin with dark compass icon default and toggles theme cleanly', async () => {
+  it('mounts App on the free sign-in screen with dark compass icon default and toggles theme cleanly', async () => {
     const user = userEvent.setup();
     render(<App />);
     expect(screen.getByRole('heading', { name: /Uriel — My Digital Assistant/i })).toBeInTheDocument();

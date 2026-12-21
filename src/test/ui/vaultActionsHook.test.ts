@@ -17,7 +17,7 @@ import { createVaultActionHandlers } from '../../hooks/useVaultActions';
 import { createThomasDefaultState } from '../../data/presets';
 import type { AuthRecord } from '../../types';
 
-const owner = { email: 'o@x.io', tier: 'owner' } as AuthRecord;
+const owner = { email: 'o@x.io' } as AuthRecord;
 const env = { savedAt: 'T0' };
 
 function setup(account: AuthRecord | null = owner, pwd: string | null = 'pw') {

@@ -29,7 +29,8 @@ This document codifies all mandatory engineering, architecture, security, UX, an
 
 ## 4. Zero-Knowledge Security & Vault Persistence (ADR-0001)
 - **Zero Plaintext Secrets**: NEVER commit or store plaintext passwords, API keys, GitHub tokens, or secrets in any source file, fixture, test, or Git history.
-- **Authentication**: Owner password verification uses salted PBKDF2-SHA256 (`310,000` rounds) hash comparison only (`src/lib/crypto/auth.ts`). Commercial licensing uses **PayPal** (not Stripe).
+- **Free & Open Source (ADR-0005)**: Uriel is MIT-licensed and completely free. NEVER add paywalls, trials, licence keys, payment providers, telemetry or a built-in owner account.
+- **Authentication**: Local profile password verification uses salted PBKDF2-SHA256 (`310,000` rounds) hash comparison only (`src/lib/crypto/auth.ts`). Profiles stay on the device.
 - **Encrypted Vault**: Default persistence targets `store/vault.dsv` (`DSV-VAULT-V1`, AES-256-GCM) via `/api/vault`, with IndexedDB and local `.dsv` disk file fallbacks.
 - **Explicit Reload Permission**: On load, always prompt the user for explicit permission before decrypting and restoring persisted vault state.
 - **Monotonic Vault Merge**: Cross-device encrypted private GitHub Gist sync and local `.dsv` merges MUST use conflict-free monotonic union-by-ID merging (`src/services/vaultMerge.ts`) — never silently overwrite completed milestones, higher habit progress, focus sessions, or Saturday reviews.

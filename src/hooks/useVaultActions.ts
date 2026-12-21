@@ -6,7 +6,6 @@ import { readDefaultStoreVault, writeDefaultStoreVault } from '../lib/vaultStore
 import { applySliceFromSnapshot, resetSliceToDefaults } from '../services/supervisorState';
 import { mergeVaultStates } from '../services/vaultMerge';
 import { pullVaultFromGist, pushVaultToGist } from '../services/gistSync';
-import { getEntitlements } from '../services/entitlements';
 
 export function createVaultActionHandlers(params: {
   account: AuthRecord | null;
@@ -72,10 +71,8 @@ export function createVaultActionHandlers(params: {
     } catch (err) { flashStatus(err instanceof Error ? err.message : 'Disk import failed'); }
   };
 
-  const cloudAllowed = () => (!account || getEntitlements(account).cloudSyncAllowed ? true : (flashStatus('Cloud Sync Trial expired. Upgrade via PayPal ($5/mo, $50/yr, $250 lifetime). Local Core stays free.'), false));
-
   const pushGist = async () => {
-    if (!account || !sessionPassword || !cloudAllowed()) return;
+    if (!account || !sessionPassword) return;
     try {
       const cfg = state.gistSync ?? { gistId: '', githubToken: '', lastSyncedAt: null };
       const env = await encryptVault(state, sessionPassword, account.email);
@@ -85,7 +82,7 @@ export function createVaultActionHandlers(params: {
     } catch (err) { flashStatus(err instanceof Error ? err.message : 'Gist push failed'); }
   };
   const pullAndMergeGist = async () => {
-    if (!sessionPassword || !cloudAllowed()) return;
+    if (!sessionPassword) return;
     try {
       const cfg = state.gistSync ?? { gistId: '', githubToken: '', lastSyncedAt: null };
       const env = await pullVaultFromGist(cfg.githubToken, cfg.gistId); const remote = await decryptVault(env, sessionPassword);

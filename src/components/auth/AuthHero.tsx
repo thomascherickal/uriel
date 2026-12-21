@@ -1,23 +1,22 @@
 import React from 'react';
-import { CheckCircle2, Moon, ShieldCheck, Sun } from 'lucide-react';
-import type { PayPalConfig, ThemeMode } from '../../types';
+import { CheckCircle2, HeartHandshake, Moon, ShieldCheck, Sun } from 'lucide-react';
+import type { ThemeMode } from '../../types';
 import { BrandCompassIcon } from '../common/BrandCompassIcon';
 
-interface PaywallHeroProps {
+interface AuthHeroProps {
   theme: ThemeMode;
-  paypalConfig: PayPalConfig;
   onToggleTheme: () => void;
 }
 
 const FEATURES = [
-  'Salted PBKDF2-SHA256 (310,000 rounds) password gate — zero plaintext storage',
-  'AES-256-GCM encrypted store/vault.dsv with explicit reload-with-permission',
-  '6-Phase Universal Setup Wizard + 30 Multi-Select Role Presets',
-  '32 Antigravity MCP Tools CRUD Hub + Claude & Gemini Dual Defaults',
-  'Focus Cockpit, Slippage Radar, Cmd+K Quick Capture & Private Gist Sync',
+  'Your password never leaves this device: salted PBKDF2-SHA256 (310,000 rounds)',
+  'AES-256-GCM encrypted vault, reloaded only with your explicit permission',
+  '6-phase setup wizard with 250 multi-select role presets',
+  '108 MCP connectors and 16 opt-in AI providers, including local models',
+  'Focus cockpit, slippage radar, Cmd+K capture, streaks and private Gist sync',
 ];
 
-export const PaywallHero: React.FC<PaywallHeroProps> = ({ theme, paypalConfig, onToggleTheme }) => (
+export const AuthHero: React.FC<AuthHeroProps> = ({ theme, onToggleTheme }) => (
   <div className="auth-hero">
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -31,7 +30,7 @@ export const PaywallHero: React.FC<PaywallHeroProps> = ({ theme, paypalConfig, o
         <div>
           <h1 style={{ fontSize: '1.85rem', lineHeight: 1.12, marginBottom: 6 }}>Uriel — My Digital Assistant</h1>
           <p style={{ color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.5, fontSize: '0.9rem' }}>
-            Your personal horological command center for hard deadlines, daily non-negotiables, 32 MCP tools, AI supervision, and Saturday reports.
+            Your personal command center for hard deadlines, daily non-negotiables, MCP tools, AI supervision and Saturday reviews.
           </p>
         </div>
       </div>
@@ -44,14 +43,12 @@ export const PaywallHero: React.FC<PaywallHeroProps> = ({ theme, paypalConfig, o
         ))}
       </div>
     </div>
-    <div style={{ padding: 14, borderRadius: 12, background: 'var(--bg-surface)', border: '1px solid var(--border-hairline)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+    <div style={{ padding: 14, borderRadius: 12, background: 'var(--bg-surface)', border: '1px solid var(--border-hairline)', display: 'flex', alignItems: 'center', gap: 12 }}>
+      <HeartHandshake size={22} style={{ color: 'var(--accent-emerald)', flexShrink: 0 }} />
       <div>
-        <div className="eyebrow">Local Core Free Forever · Cloud Sync (30-Day Trial)</div>
-        <div className="font-mono" style={{ fontSize: '1.05rem', fontWeight: 700, marginTop: 2 }}>
-          ${paypalConfig.monthlyPriceUsd}/mo · ${paypalConfig.annualPriceUsd}/yr · ${paypalConfig.lifetimePriceUsd ?? 250} lifetime
-        </div>
+        <div className="eyebrow">Free and open source · MIT licence</div>
+        <div style={{ fontSize: '0.86rem', marginTop: 2 }}>Every feature is free, with no accounts on our servers, no trials and no payments.</div>
       </div>
-      <span className="pill pill-emerald">Owner Pre-Unlocked</span>
     </div>
   </div>
 );

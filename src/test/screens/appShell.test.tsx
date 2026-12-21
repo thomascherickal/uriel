@@ -10,8 +10,8 @@ describe('App shell wiring', () => {
   it('shows the login gate until there is an account and a session password', () => {
     resetHarness({ account: null });
     const { rerender } = render(<App />);
-    expect(props.PaywallLogin).toBeDefined();
-    call('PaywallLogin', 'onToggleTheme');
+    expect(props.AuthScreen).toBeDefined();
+    call('AuthScreen', 'onToggleTheme');
     reload.value = { ...reload.value, account: { email: 'a@b.co' }, sessionPassword: null };
     rerender(<App />);
     expect(props.ProjectExplorer).toBeUndefined();
@@ -48,6 +48,9 @@ describe('App shell wiring', () => {
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
     fireEvent.keyDown(window, { key: 'k' });
     fireEvent.keyDown(window, { key: 'x', ctrlKey: true });
+    fireEvent.keyDown(window, { key: '?' });
+    fireEvent.click(screen.getByRole('button', { name: 'Close keyboard shortcuts' }));
+    expect(screen.queryByRole('dialog', { name: 'Keyboard shortcuts' })).toBeNull();
     for (const fn of ['onOpenPalette', 'onOpenAssistant', 'onCancelVoice', 'onToggleTheme']) call('TopbarActions', fn);
     expect(document.documentElement.dataset.theme).toBe('light');
     call('DetailPaneRouter', 'onWizardDone');

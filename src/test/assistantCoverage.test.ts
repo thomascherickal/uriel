@@ -1,19 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
-import { getTrialStatus } from '../lib/crypto/trial';
 import { askAiAssistant, callLocalCliBridge, pickAssistantProvider } from '../lib/ai/assistant';
 import { callOpenAiCompatibleProvider } from '../lib/ai/providers';
 import { createThomasDefaultState } from '../data/presets';
 import { startSpeechCapture, type SpeechWindowLike } from '../services/voice/speechRecognition';
-import type { AuthRecord } from '../types';
 
-describe('100% branch coverage for Trial, Local AI, Assistant, and Speech', () => {
-  it('covers trialStartedAt fallback and local OpenAI-compatible zero-key header', async () => {
-    const rec: AuthRecord = {
-      email: 'a@b.com', displayName: 'A', tier: 'trial', licenseKey: 'DS-TRIAL-14D',
-      salt: 's', hash: 'h', iterations: 310000, createdAt: '2026-12-01T00:00:00.000Z',
-    };
-    expect(getTrialStatus(rec, Date.parse('2026-12-02T00:00:00.000Z')).daysRemaining).toBe(29);
-
+describe('100% branch coverage for Local AI, Assistant, and Speech', () => {
+  it('covers the local OpenAI-compatible zero-key header', async () => {
     const state = createThomasDefaultState();
     const llama = state.aiProviders.find((p) => p.id === 'llamacpp')!;
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(

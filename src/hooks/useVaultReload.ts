@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { AuthRecord, ScreenKey, SupervisorState } from '../types';
 import { createBlankSupervisorState } from '../data/presets';
-import { DEFAULT_OWNER_AUTH, decryptVault, loadEncryptedVaultFromIndexedDB, loadVaultFromDisk } from '../lib/crypto';
+import { DEV_PROFILE, DEV_SESSION_PASSWORD, decryptVault, loadEncryptedVaultFromIndexedDB, loadVaultFromDisk } from '../lib/crypto';
 import { ensureDefaultPersistentVault, readDefaultStoreVault } from '../lib/vaultStore';
 import { autoPopulateSupervisorState } from '../services/autoPopulate';
 
@@ -13,8 +13,8 @@ export function useVaultReload(
   setLastSavedAt: (v: string | null) => void,
   flashStatus: (msg: string) => void
 ) {
-  const [account, setAccount] = useState<AuthRecord | null>(() => (IS_VITE_DEV ? DEFAULT_OWNER_AUTH : null));
-  const [sessionPassword, setSessionPassword] = useState<string | null>(() => (IS_VITE_DEV ? 'dev-creator-session' : null));
+  const [account, setAccount] = useState<AuthRecord | null>(() => (IS_VITE_DEV ? DEV_PROFILE : null));
+  const [sessionPassword, setSessionPassword] = useState<string | null>(() => (IS_VITE_DEV ? DEV_SESSION_PASSWORD : null));
   const [showReloadModal, setShowReloadModal] = useState(false);
   const [hasStoreVault, setHasStoreVault] = useState(false);
   const [hasIdbVault, setHasIdbVault] = useState(false);
@@ -26,8 +26,8 @@ export function useVaultReload(
   useEffect(() => {
     if (!IS_VITE_DEV || devBootedRef.current) return;
     devBootedRef.current = true;
-    const devBlank = autoPopulateSupervisorState(createBlankSupervisorState(), { account: DEFAULT_OWNER_AUTH });
-    void ensureDefaultPersistentVault(devBlank, 'dev-creator-session', DEFAULT_OWNER_AUTH.email)
+    const devBlank = autoPopulateSupervisorState(createBlankSupervisorState(), { account: DEV_PROFILE });
+    void ensureDefaultPersistentVault(devBlank, DEV_SESSION_PASSWORD, DEV_PROFILE.email)
       .then((init) => { if (init.created) { setLastSavedAt(init.savedAt); flashStatus('Initialized minimal store/vault.dsv for 6-Phase Setup'); } })
       .catch(() => undefined);
   }, [setLastSavedAt, flashStatus]);

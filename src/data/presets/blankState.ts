@@ -44,12 +44,5 @@ export function createBlankSupervisorState(timezone = detectSystemTimezone()): S
     sleepTimer: createDefaultSleepTimer(),
     focusSessions: [],
     gistSync: { gistId: '', githubToken: '', lastSyncedAt: null },
-    paypalConfig: {
-      paymentLink: 'https://paypal.me/9884452724',
-      monthlyPriceUsd: 5,
-      annualPriceUsd: 50,
-      lifetimePriceUsd: 250,
-      merchantLabel: 'Uriel Pro (PayPal Checkout)',
-    },
   };
 }
