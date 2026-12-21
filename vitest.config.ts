@@ -15,6 +15,13 @@ export default defineConfig({
         'src/services/**/*.ts',
         'src/data/**/*.ts',
         'cloud/**/*.ts',
+        'src/hooks/**/*.ts',
+        // UI components join the gate one by one as they reach 100% (see Next_Steps.md).
+        'src/components/StandaloneActions.tsx',
+        'src/components/common/{AppErrorBoundary,BrandCompassIcon,TreeNodeCard}.tsx',
+        'src/components/shell/{TopbarActions,navHierarchy}.tsx',
+        'src/components/sleep/SleepReminderBanner.tsx',
+        'src/components/wizard/PhaseGoalsQuotasHabits.tsx',
         'vite-vault-plugin.ts',
         'vite-vault-handlers.ts',
         'vite-html-partials.ts',
