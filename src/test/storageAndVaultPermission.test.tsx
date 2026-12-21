@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { DEFAULT_OWNER_AUTH, loadAuthAccounts, saveAuthAccount } from '../lib/crypto';
+import { loadLegacyProfileEmails } from '../lib/crypto';
 import { VaultReloadModal } from '../components/VaultReloadModal';
 
 describe('localStorage error checking & file vault creation permission', () => {
@@ -14,17 +14,25 @@ describe('localStorage error checking & file vault creation permission', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementationOnce(() => {
       throw new DOMException('Storage disabled', 'SecurityError');
     });
-    expect(loadAuthAccounts()).toEqual([DEFAULT_OWNER_AUTH]);
+    expect(loadLegacyProfileEmails()).toEqual([]);
 
     localStorage.setItem('ds_auth_accounts_v1', '{not-valid-json');
-    expect(loadAuthAccounts()).toEqual([DEFAULT_OWNER_AUTH]);
+    expect(loadLegacyProfileEmails()).toEqual([]);
   });
 
-  it('propagates QuotaExceededError when localStorage.setItem fails', () => {
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
-      throw new DOMException('Quota exceeded', 'QuotaExceededError');
-    });
-    expect(() => saveAuthAccount(DEFAULT_OWNER_AUTH)).toThrow(/Quota exceeded/i);
+  it('asks for an old vault password only when an older vault needs it', async () => {
+    const user = userEvent.setup();
+    const onStore = vi.fn(); const onIdb = vi.fn(); const onDisk = vi.fn();
+    render(<VaultReloadModal ownerEmail="me@uriel.local" hasStoreVaultFile hasIndexedDbSnapshot savedAt={null} busy={false} error="old" needsLegacyPassword onApproveStoreVault={onStore} onApproveIndexedDb={onIdb} onApproveDiskFile={onDisk} onDeclineStartFresh={vi.fn()} />);
+    await user.click(screen.getByRole('button', { name: /Reload store\/vault\.dsv/i }));
+    await user.click(screen.getByRole('button', { name: /Pick Another/i }));
+    expect(onStore).toHaveBeenCalledWith(undefined);
+    expect(onDisk).toHaveBeenCalledWith(undefined);
+    await user.type(screen.getByPlaceholderText(/older version of Uriel/i), 'old-pass');
+    await user.click(screen.getByRole('button', { name: /Reload Browser Vault/i }));
+    await user.click(screen.getByRole('button', { name: /Pick Another/i }));
+    expect(onIdb).toHaveBeenCalledWith('old-pass');
+    expect(onDisk).toHaveBeenCalledWith('old-pass');
   });
 
   it('prompts for explicit permission to create a new file vault when none exists', async () => {
@@ -47,7 +55,7 @@ describe('localStorage error checking & file vault creation permission', () => {
       />
     );
 
-    const createBtn = screen.getByRole('button', { name: /Grant Permission: Create New Encrypted store\/vault\.dsv/i });
+    const createBtn = screen.getByRole('button', { name: /Create a New store\/vault\.dsv/i });
     expect(createBtn).toBeInTheDocument();
     await user.click(createBtn);
     expect(onCreate).toHaveBeenCalledTimes(1);

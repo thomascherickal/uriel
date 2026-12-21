@@ -19,7 +19,7 @@ describe('Core UI Components', () => {
         onApproveStoreVault={onStore} onApproveIndexedDb={vi.fn()} onApproveDiskFile={vi.fn()} onDeclineStartFresh={vi.fn()}
       />
     );
-    await user.click(screen.getByRole('button', { name: /Decrypt & Reload store\/vault\.dsv/i }));
+    await user.click(screen.getByRole('button', { name: /Reload store\/vault\.dsv/i }));
     expect(onStore).toHaveBeenCalledTimes(1);
 
     const onSave = vi.fn();

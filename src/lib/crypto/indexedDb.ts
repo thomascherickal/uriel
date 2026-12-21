@@ -1,4 +1,4 @@
-import type { EncryptedVaultEnvelope } from '../../types';
+import type { VaultEnvelope } from '../../types';
 
 const DB_NAME = 'digital-supervisor-vault-db';
 const STORE_NAME = 'vaults';
@@ -19,7 +19,7 @@ function openVaultDb(): Promise<IDBDatabase> {
 
 export async function saveEncryptedVaultToIndexedDB(
   email: string,
-  envelope: EncryptedVaultEnvelope
+  envelope: VaultEnvelope
 ): Promise<void> {
   const db = await openVaultDb();
   return new Promise((resolve, reject) => {
@@ -32,12 +32,12 @@ export async function saveEncryptedVaultToIndexedDB(
 
 export async function loadEncryptedVaultFromIndexedDB(
   email: string
-): Promise<EncryptedVaultEnvelope | null> {
+): Promise<VaultEnvelope | null> {
   const db = await openVaultDb();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readonly');
     const req = tx.objectStore(STORE_NAME).get(email.toLowerCase());
-    req.onsuccess = () => resolve((req.result as EncryptedVaultEnvelope | undefined) ?? null);
+    req.onsuccess = () => resolve((req.result as VaultEnvelope | undefined) ?? null);
     req.onerror = () => reject(req.error);
   });
 }

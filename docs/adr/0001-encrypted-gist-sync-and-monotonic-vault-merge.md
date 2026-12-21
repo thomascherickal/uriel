@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted (encryption of the local Vault and Gist copy is superseded by ADR-0006; monotonic merge still applies)
 date: 2026-12-01
 ---
 

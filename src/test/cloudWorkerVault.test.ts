@@ -26,6 +26,13 @@ describe('cloud worker — zero-knowledge vault storage', () => {
     expect((await put(JSON.stringify({ format: 'DSV-VAULT-V1' }))).status).toBe(400);
     expect((await put('{not json')).status).toBe(400);
     expect((await put('x'.repeat(MAX_VAULT_BYTES + 1))).status).toBe(413);
-    expect((await call(env, authed('/v1/vault', { method: 'DELETE' }))).status).toBe(405);
+    expect((await call(env, authed('/v1/vault', { method: 'POST' }))).status).toBe(405);
+  });
+
+  it('lets a user erase their cloud copy', async () => {
+    await call(env, authed('/v1/vault', { method: 'PUT', body: JSON.stringify({ format: 'DSV-VAULT-V1', ciphertext: 'abc' }) }));
+    expect((await call(env, authed('/v1/vault', { method: 'DELETE' }))).body.deleted).toBe(true);
+    expect((await call(env, authed('/v1/vault'))).body.envelope).toBeNull();
+    expect(store.get('vault:me@uriel.app')).toBe('null');
   });
 });

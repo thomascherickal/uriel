@@ -1,4 +1,4 @@
-import type { EncryptedVaultEnvelope } from '../types';
+import type { VaultEnvelope } from '../types';
 import { parseVaultEnvelope } from '../lib/vaultStore';
 
 const GIST_FILENAME = 'digital-supervisor-vault.dsv';
@@ -9,7 +9,7 @@ export interface GistPushResult {
 }
 
 export async function pushVaultToGist(
-  envelope: EncryptedVaultEnvelope,
+  envelope: VaultEnvelope,
   githubToken: string,
   existingGistId?: string
 ): Promise<GistPushResult> {
@@ -29,7 +29,7 @@ export async function pushVaultToGist(
       'content-type': 'application/json',
     },
     body: JSON.stringify({
-      description: 'Uriel — Encrypted AES-256-GCM Vault (Zero-Knowledge)',
+      description: 'Uriel vault (API keys and tokens removed)',
       public: false,
       files: {
         [GIST_FILENAME]: { content: JSON.stringify(envelope, null, 2) },
@@ -50,11 +50,11 @@ export async function pushVaultToGist(
 export async function pullVaultFromGist(
   githubToken: string,
   gistId: string
-): Promise<EncryptedVaultEnvelope> {
+): Promise<VaultEnvelope> {
   const token = githubToken.trim();
   const id = gistId.trim();
   if (!token || !id) {
-    throw new Error('Both GitHub Token and Gist ID are required to pull an encrypted vault.');
+    throw new Error('Both GitHub Token and Gist ID are required to pull a vault.');
   }
 
   const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(id)}`, {

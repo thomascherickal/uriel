@@ -1,4 +1,4 @@
-// Uriel Cloud Sync — account records, entitlement checks and auth-key hashing.
+// Uriel Cloud Sync — account records and auth-key hashing. Free for everyone, self-hostable.
 // The server never sees the Vault password or encryption key: clients send a
 // separate high-entropy auth key (derived client-side) and only its SHA-256 is stored.
 
@@ -7,39 +7,17 @@ export interface KvStore {
   put(key: string, value: string): Promise<void>;
 }
 
-export type PaidPlan = 'monthly' | 'annual' | 'lifetime';
-
 export interface CloudAccount {
   email: string;
-  tier: 'trial' | PaidPlan;
-  trialStartedAtMs: number;
-  paidUntilMs: number | null;
+  createdAtMs: number;
   authKeyHash: string;
 }
 
-export const DAY_MS = 86_400_000;
-export const TRIAL_MS = 30 * DAY_MS;
-export const PLAN_DAYS: Record<Exclude<PaidPlan, 'lifetime'>, number> = { monthly: 31, annual: 365 };
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 
 export function normalizeEmail(raw: string | null | undefined): string | null {
   const email = raw?.trim().toLowerCase() ?? '';
   return EMAIL_RE.test(email) ? email : null;
-}
-
-export function isEntitled(acct: CloudAccount, nowMs = Date.now()): boolean {
-  if (acct.tier === 'lifetime') return true;
-  if (acct.paidUntilMs !== null && nowMs < acct.paidUntilMs) return true;
-  return nowMs - acct.trialStartedAtMs < TRIAL_MS;
-}
-
-/** Applies a verified payment without resetting the trial clock or shortening paid time. */
-export function applyPayment(existing: CloudAccount, plan: PaidPlan, nowMs = Date.now()): CloudAccount {
-  if (plan === 'lifetime' || existing.tier === 'lifetime') {
-    return { ...existing, tier: 'lifetime', paidUntilMs: null };
-  }
-  const base = existing.paidUntilMs !== null && existing.paidUntilMs > nowMs ? existing.paidUntilMs : nowMs;
-  return { ...existing, tier: plan, paidUntilMs: base + PLAN_DAYS[plan] * DAY_MS };
 }
 
 export async function sha256Hex(value: string): Promise<string> {

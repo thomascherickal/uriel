@@ -2,6 +2,8 @@ import React from 'react';
 import type { GistSyncConfig, SupervisorState } from '../../types';
 import { StandaloneBuilderCard } from '../StandaloneBuilderCard';
 import { EncryptedSyncCard } from '../sync/EncryptedSyncCard';
+import { AboutUrielCard } from './AboutUrielCard';
+import { YourDataCard } from './YourDataCard';
 
 interface SettingsViewProps {
   state: SupervisorState;
@@ -37,14 +39,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       />
       <StandaloneBuilderCard state={state} canInstallPwa={canInstallPwa} onTriggerPwaInstall={onTriggerPwaInstall} />
       <div className="grid-2">
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <h2 style={{ fontSize: '1.15rem' }}>PayPal Paywall Configuration</h2>
-          <div className="field"><label>PayPal Checkout Link</label><input className="input font-mono" value={state.paypalConfig.paymentLink} onChange={(e) => onChangeState((s) => ({ ...s, paypalConfig: { ...s.paypalConfig, paymentLink: e.target.value } }))} /></div>
-          <div className="grid-2">
-            <div className="field"><label>Monthly (USD)</label><input type="number" className="input font-mono" value={state.paypalConfig.monthlyPriceUsd} onChange={(e) => onChangeState((s) => ({ ...s, paypalConfig: { ...s.paypalConfig, monthlyPriceUsd: Number(e.target.value) } }))} /></div>
-            <div className="field"><label>Annual (USD)</label><input type="number" className="input font-mono" value={state.paypalConfig.annualPriceUsd} onChange={(e) => onChangeState((s) => ({ ...s, paypalConfig: { ...s.paypalConfig, annualPriceUsd: Number(e.target.value) } }))} /></div>
-          </div>
-        </div>
+        <AboutUrielCard />
+        <YourDataCard state={state} />
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <h2 style={{ fontSize: '1.15rem' }}>Dashboard Widget Customization</h2>
           {WIDGET_TOGGLES.map(([key, label]) => (

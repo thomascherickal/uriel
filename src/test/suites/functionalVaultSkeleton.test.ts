@@ -5,7 +5,8 @@ import { EventEmitter } from 'node:events';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createThomasDefaultState } from '../../data/presets';
-import { decryptVault, encryptVault } from '../../lib/crypto';
+import { openVault, packVault } from '../../lib/vaultFormat';
+import { parseVaultEnvelope } from '../../lib/vaultStore';
 import { SKELETON_FILE_NAME } from '../../../vite-vault-skeleton';
 import { handleVaultGet, handleVaultPut } from '../../../vite-vault-handlers';
 
@@ -37,7 +38,7 @@ async function put(dir: string, vault: string, payload: unknown) {
 }
 
 describe('Functional — new user vault lifecycle from the committed skeleton', () => {
-  it('starts empty, saves a personal encrypted vault, and reloads it without touching the skeleton', async () => {
+  it('starts empty, saves a personal plain vault, and reloads it without touching the skeleton', async () => {
     const { dir, vault } = freshCheckout();
     const skeletonBefore = fs.readFileSync(path.join(dir, SKELETON_FILE_NAME), 'utf8');
 
@@ -47,17 +48,15 @@ describe('Functional — new user vault lifecycle from the committed skeleton', 
 
     const state = createThomasDefaultState();
     state.profile.name = 'New User';
-    const envelope = await encryptVault(state, 'NewUserPass!2026', state.profile.email);
-    expect(await put(dir, vault, envelope)).toBe(200);
+    expect(await put(dir, vault, packVault(state, state.profile.email))).toBe(200);
 
     const second = get(dir, vault);
     expect(second.json.empty).toBe(false);
-    const restored = await decryptVault(second.json.envelope, 'NewUserPass!2026');
+    const restored = await openVault(parseVaultEnvelope(JSON.stringify(second.json.envelope)));
     expect(restored.profile.name).toBe('New User');
-    await expect(decryptVault(second.json.envelope, 'wrong-password')).rejects.toBeInstanceOf(Error);
 
     expect(fs.readFileSync(path.join(dir, SKELETON_FILE_NAME), 'utf8')).toBe(skeletonBefore);
-    expect(fs.readFileSync(vault, 'utf8')).not.toContain('New User');
+    expect(fs.readFileSync(vault, 'utf8')).toContain('URIEL-VAULT-V2');
   });
 
   it('keeps personal vaults out of git while tracking only the skeleton', () => {

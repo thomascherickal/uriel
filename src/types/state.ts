@@ -47,14 +47,6 @@ export interface DailyScheduleConfig {
   history: DailyCheckInLog[];
 }
 
-export interface PayPalConfig {
-  paymentLink: string;
-  monthlyPriceUsd: number;
-  annualPriceUsd: number;
-  lifetimePriceUsd?: number;
-  merchantLabel: string;
-}
-
 export interface SupervisorState {
   version: number;
   updatedAt: string;
@@ -73,7 +65,6 @@ export interface SupervisorState {
   focusSessions?: FocusSession[];
   gistSync?: GistSyncConfig;
   customization?: WorkspaceCustomization;
-  paypalConfig: PayPalConfig;
 }
 
 export interface EncryptedVaultEnvelope {
@@ -85,3 +76,14 @@ export interface EncryptedVaultEnvelope {
   savedAt: string;
   ownerEmail: string;
 }
+
+/** Plain local vault (ADR-0006): readable JSON, kept out of Git. */
+export interface PlainVaultEnvelope {
+  format: 'URIEL-VAULT-V2';
+  savedAt: string;
+  ownerEmail: string;
+  state: SupervisorState;
+}
+
+/** Any vault Uriel can open: the current plain format or a legacy password-encrypted one. */
+export type VaultEnvelope = PlainVaultEnvelope | EncryptedVaultEnvelope;

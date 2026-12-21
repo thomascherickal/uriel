@@ -60,7 +60,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
         <button type="button" className="btn btn-sm btn-cobalt" onClick={() => onSelectScreen('settings')}><AppWindow size={14} /> Create Standalone App</button>
         {canInstallPwa && <button type="button" className="btn btn-primary btn-sm" onClick={onInstallPwa}><Download size={14} /> Install PWA App</button>}
         <button type="button" className="btn btn-sm" onClick={onToggleTheme}>{theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />} {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</button>
-        <button type="button" className="btn btn-sm btn-danger" onClick={onLockVault}><LogOut size={14} /> Lock Vault</button>
+        <button type="button" className="btn btn-sm btn-danger" onClick={onLockVault}><LogOut size={14} /> Show Splash Screen</button>
       </div>
     </aside>
   );

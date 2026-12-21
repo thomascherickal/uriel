@@ -2,22 +2,12 @@
   {
     "priority": 1,
     "area": "Cloud Sync",
-    "text": "No client code calls `cloud/worker.ts` yet. Add a Sync Target that derives a separate auth key from the Vault password (for example HKDF with a distinct label) and calls `/v1/register`, `/v1/entitlement` and `/v1/vault`."
+    "text": "No client code calls `cloud/worker.ts` yet. Add a Sync Target that asks for a sync passphrase, encrypts the Vault with it as `DSV-VAULT-V1` before upload, uses a separate random auth key, and calls `/v1/register`, `/v1/account` and `/v1/vault`."
   },
   {
     "priority": 1,
     "area": "Cloud Sync",
     "text": "Registration has no email verification, so anyone can register an unused email first. Add an emailed one-time code before `/v1/register` creates the account."
-  },
-  {
-    "priority": 2,
-    "area": "Cloud Sync",
-    "text": "There is no `wrangler.toml` or deploy script for the worker, and no KV namespace or PayPal secrets are configured."
-  },
-  {
-    "priority": 2,
-    "area": "Cloud Sync",
-    "text": "PayPal checkout must set `custom_id` to `<plan>:<email>`. Wire this into the PayPal buttons in `PaywallLogin` and `PaywallActivateForm`."
   },
   {
     "priority": 3,

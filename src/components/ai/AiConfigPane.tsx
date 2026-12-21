@@ -29,7 +29,7 @@ export const AiConfigPane: React.FC<AiConfigPaneProps> = ({
         <ShieldCheck size={15} style={{ color: 'var(--accent-emerald)' }} /> Grant permission to access {selected.name}
       </label>
       <div className="field">
-        <label style={{ display: 'flex', alignItems: 'center', gap: 5 }}><KeyRound size={12} /> API Key (Encrypted in Vault)</label>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 5 }}><KeyRound size={12} /> API Key (stays on this device)</label>
         <input type="password" className="input font-mono" value={selected.apiKey} onChange={(e) => onPatch({ apiKey: e.target.value })} placeholder="sk-..." />
       </div>
       <div className="grid-2">

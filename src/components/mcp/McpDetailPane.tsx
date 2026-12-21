@@ -57,7 +57,7 @@ export const McpDetailPane: React.FC<McpDetailPaneProps> = ({ selected, onPatch 
           </div>
         ))}
       </div>
-      <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--ink-muted)', display: 'flex', alignItems: 'center', gap: 5 }}><KeyRound size={11} /> Keys encrypted inside store/vault.dsv</span>
+      <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--ink-muted)', display: 'flex', alignItems: 'center', gap: 5 }}><KeyRound size={11} /> Keys stay in store/vault.dsv on this device</span>
     </div>
   );
 };

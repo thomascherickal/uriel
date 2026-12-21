@@ -49,7 +49,7 @@ describe('Power Features UI Components', () => {
 
     const onPush = vi.fn().mockResolvedValue(undefined);
     render(<EncryptedSyncCard config={{ gistId: '', githubToken: 'ghp_x', lastSyncedAt: null }} onChangeConfig={vi.fn()} onPushGist={onPush} onPullAndMergeGist={vi.fn().mockResolvedValue(undefined)} onMergeLocalDiskFile={vi.fn().mockResolvedValue(undefined)} />);
-    await user.click(screen.getByRole('button', { name: /Push Encrypted Vault/i }));
+    await user.click(screen.getByRole('button', { name: /Push Vault to Private Gist/i }));
     expect(onPush).toHaveBeenCalledTimes(1);
   });
 });

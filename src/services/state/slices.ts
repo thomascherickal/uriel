@@ -29,7 +29,6 @@ export function applySliceFromSnapshot(
       return {
         ...current,
         profile: saved.profile,
-        paypalConfig: saved.paypalConfig,
         gistSync: saved.gistSync,
         theme: saved.theme,
       };
@@ -64,7 +63,7 @@ export function resetSliceToDefaults(
       return { ...current, dailySchedule: defaults.dailySchedule };
     case 'wizard':
     case 'settings':
-      return { ...current, profile: defaults.profile, paypalConfig: defaults.paypalConfig };
+      return { ...current, profile: defaults.profile };
     default:
       return { ...defaults, theme: current.theme };
   }

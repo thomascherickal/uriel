@@ -1,36 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { renderHook, waitFor } from '@testing-library/react';
-
-const ensure = vi.fn();
-vi.mock('../../lib/vaultStore', () => ({ ensureDefaultPersistentVault: ensure, readDefaultStoreVault: vi.fn() }));
+import { renderHook } from '@testing-library/react';
 
 describe('useVaultReload in dev mode', () => {
-  afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
+  afterEach(() => { vi.unstubAllEnvs(); });
 
-  it('boots the owner session and initializes a minimal vault', async () => {
+  it('uses the developer profile and the dev vault password for older dev vaults', async () => {
     vi.stubEnv('MODE', 'development');
-    vi.resetModules();
-    ensure.mockResolvedValueOnce({ created: true, savedAt: 'S' });
     const { useVaultReload } = await import('../../hooks/useVaultReload');
-    const saved = vi.fn(); const flash = vi.fn();
-    const { result } = renderHook(() => useVaultReload(vi.fn(), vi.fn(), saved, flash));
-    expect(result.current.account?.email).toBe('owner@uriel.local');
-    await waitFor(() => expect(saved).toHaveBeenCalledWith('S'));
-  });
-
-  it('ignores an existing vault and swallows init errors', async () => {
-    vi.stubEnv('MODE', 'development');
-    vi.resetModules();
-    ensure.mockResolvedValueOnce({ created: false });
-    const { useVaultReload } = await import('../../hooks/useVaultReload');
-    const saved = vi.fn();
-    renderHook(() => useVaultReload(vi.fn(), vi.fn(), saved, vi.fn()));
-    await waitFor(() => expect(ensure).toHaveBeenCalled());
-    ensure.mockRejectedValueOnce(new Error('x'));
-    vi.resetModules();
-    const again = await import('../../hooks/useVaultReload');
-    renderHook(() => again.useVaultReload(vi.fn(), vi.fn(), saved, vi.fn()));
-    await waitFor(() => expect(ensure).toHaveBeenCalledTimes(2));
-    expect(saved).not.toHaveBeenCalled();
+    const { result } = renderHook(() => useVaultReload(vi.fn(), vi.fn(), vi.fn(), vi.fn()));
+    expect(result.current.account.email).toBe('owner@uriel.local');
+    expect(result.current.legacyPassword).toBe('dev-creator-session');
+    expect(result.current.started).toBe(false);
   });
 });

@@ -1,16 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-// store/vault.skeleton.dsv is the only vault file kept in Git. It holds no user data and
-// no ciphertext: it tells the app to start a fresh 6-Phase Setup. A personalized
-// store/vault.dsv is created from it on first run and is git-ignored.
+// store/vault.skeleton.dsv is the only vault file kept in Git. It holds no user data:
+// it tells the app to start a fresh 6-Phase Setup. A personalized store/vault.dsv is
+// created from it on first run and is git-ignored, because it is plain JSON (ADR-0006).
 export const SKELETON_FILE_NAME = 'vault.skeleton.dsv';
 
 export const VAULT_SKELETON = {
-  format: 'DSV-VAULT-V1',
+  format: 'URIEL-VAULT-V2',
   version: 1,
   skeleton: true,
-  note: 'Fresh-start skeleton for new users. Your personalized, encrypted vault is saved to store/vault.dsv, which is never committed.',
+  note: 'Fresh-start skeleton for new users. Your personalized vault is saved to store/vault.dsv, which is never committed.',
 } as const;
 
 export function isSkeletonVault(parsed: unknown): boolean {

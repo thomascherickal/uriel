@@ -46,7 +46,11 @@ describe('vite-vault-plugin', () => {
     expect(fs.existsSync(path.join(tmp, 'store', 'vault.dsv'))).toBe(true);
     expect(JSON.parse(r2.getBody())).toMatchObject({ exists: true, empty: true, createdDefault: true });
 
-    const env = { format: 'DSV-VAULT-V1', salt: 's', iv: 'i', iterations: 310000, ciphertext: 'c', savedAt: '2026-12-01', ownerEmail: 'a@b.com' };
+    const legacy = { format: 'DSV-VAULT-V1', salt: 's', iv: 'i', iterations: 310000, ciphertext: 'c', savedAt: '2026-12-01', ownerEmail: 'a@b.com' };
+    const r3a = mockRes();
+    await mw(mockReq('PUT', '/api/vault', JSON.stringify(legacy)), r3a, next);
+    expect(r3a.statusCode).toBe(200);
+    const env = { format: 'URIEL-VAULT-V2', savedAt: '2026-12-21', ownerEmail: 'me@uriel.local', state: { theme: 'dark' } };
     const r3 = mockRes();
     await mw(mockReq('PUT', '/api/vault', JSON.stringify(env)), r3, next);
     expect(r3.statusCode).toBe(200);

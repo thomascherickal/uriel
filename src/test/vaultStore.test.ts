@@ -1,11 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import {
-  DEFAULT_VAULT_PATH,
-  ensureDefaultPersistentVault,
-  parseVaultEnvelope,
-  readDefaultStoreVault,
-  writeDefaultStoreVault,
-} from '../lib/vaultStore';
+import { DEFAULT_VAULT_PATH, ensureDefaultPersistentVault, parseVaultEnvelope, readDefaultStoreVault, writeDefaultStoreVault } from '../lib/vaultStore';
 import { createThomasDefaultState } from '../data/presets';
 import type { EncryptedVaultEnvelope } from '../types';
 
@@ -43,24 +37,21 @@ describe('vaultStore', () => {
   });
 
   it('throws friendly error for incomplete or wrong format schema', () => {
-    expect(() => parseVaultEnvelope(JSON.stringify({ format: 'OTHER' }))).toThrow(
-      /unsupported or incomplete/i
-    );
-    expect(() => parseVaultEnvelope(JSON.stringify({ format: 'DSV-VAULT-V1', salt: 'a' }))).toThrow(
-      /unsupported or incomplete/i
-    );
+    expect(() => parseVaultEnvelope(JSON.stringify({ format: 'OTHER' }))).toThrow(/not a Uriel vault/i);
+    expect(() => parseVaultEnvelope('null')).toThrow(/not a Uriel vault/i);
+    expect(() => parseVaultEnvelope(JSON.stringify({ format: 'DSV-VAULT-V1', salt: 'a' }))).toThrow(/not a Uriel vault/i);
+    for (const bad of [{}, { state: {} }, { state: 'x', savedAt: 'T' }, { savedAt: 'T' }]) {
+      expect(() => parseVaultEnvelope(JSON.stringify({ format: 'URIEL-VAULT-V2', ...bad }))).toThrow(/incomplete URIEL-VAULT-V2/i);
+    }
+  });
+
+  it('parses the plain URIEL-VAULT-V2 format', () => {
+    const plain = { format: 'URIEL-VAULT-V2', savedAt: 'T', ownerEmail: 'me@uriel.local', state: { theme: 'dark' } };
+    expect(parseVaultEnvelope(JSON.stringify(plain))).toEqual(plain);
   });
 
   it('reads default store vault when /api/vault responds 200', async () => {
-    const mockRes = {
-      ok: true,
-      json: async () => ({
-        exists: true,
-        empty: false,
-        path: 'store/vault.dsv',
-        envelope: SAMPLE_ENVELOPE,
-      }),
-    };
+    const mockRes = { ok: true, json: async () => ({ exists: true, empty: false, path: 'store/vault.dsv', envelope: SAMPLE_ENVELOPE }) };
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(mockRes));
     const res = await readDefaultStoreVault();
     expect(res?.envelope).toEqual(SAMPLE_ENVELOPE);
@@ -88,12 +79,14 @@ describe('vaultStore', () => {
   it('creates a default persistent vault file when none exists and preserves existing ones', async () => {
     const state = createThomasDefaultState();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce({ ok: true, json: async () => ({ exists: true, empty: false, path: 'store/vault.dsv', envelope: SAMPLE_ENVELOPE }) }));
-    expect(await ensureDefaultPersistentVault(state, 'Pass#2026!', state.profile.email)).toEqual({ created: false, savedAt: SAMPLE_ENVELOPE.savedAt });
+    expect(await ensureDefaultPersistentVault(state, state.profile.email)).toEqual({ created: false, savedAt: SAMPLE_ENVELOPE.savedAt });
 
     vi.stubGlobal('fetch', vi.fn()
       .mockResolvedValueOnce({ ok: true, json: async () => ({ exists: true, empty: true, path: 'store/vault.dsv', envelope: null }) })
       .mockResolvedValueOnce({ ok: true }));
-    const created = await ensureDefaultPersistentVault(state, 'Pass#2026!', state.profile.email);
+    const created = await ensureDefaultPersistentVault(state, state.profile.email);
     expect(created.created).toBe(true);
+    const body = JSON.parse((vi.mocked(fetch).mock.calls[1][1] as RequestInit).body as string);
+    expect(body).toMatchObject({ format: 'URIEL-VAULT-V2', state: { profile: { email: state.profile.email } } });
   });
 });

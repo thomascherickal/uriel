@@ -7,21 +7,21 @@ beforeEach(() => resetHarness());
 const call = (name: string, fn: string, ...args: unknown[]) => act(() => { void props[name][fn](...args); });
 
 describe('App shell wiring', () => {
-  it('shows the login gate until there is an account and a session password', () => {
-    resetHarness({ account: null });
-    const { rerender } = render(<App />);
-    expect(props.PaywallLogin).toBeDefined();
-    call('PaywallLogin', 'onToggleTheme');
-    reload.value = { ...reload.value, account: { email: 'a@b.co' }, sessionPassword: null };
-    rerender(<App />);
+  it('shows the splash screen until it ends, with no password gate', () => {
+    resetHarness({ started: false });
+    render(<App />);
     expect(props.ProjectExplorer).toBeUndefined();
+    call('SplashScreen', 'onToggleTheme');
+    call('SplashScreen', 'onContinue');
+    expect(reload.value.start).toHaveBeenCalled();
   });
 
   it('wires the vault reload modal to each source', () => {
     resetHarness({ showReloadModal: true });
     render(<App />);
-    for (const fn of ['onApproveStoreVault', 'onApproveIndexedDb', 'onApproveDiskFile', 'onApproveCreateVault', 'onDeclineStartFresh']) call('VaultReloadModal', fn);
+    for (const fn of ['onApproveStoreVault', 'onApproveIndexedDb', 'onApproveDiskFile', 'onApproveCreateVault', 'onDeclineStartFresh']) call('VaultReloadModal', fn, 'old-pw');
     expect(reload.value.approveReload).toHaveBeenCalledTimes(3);
+    expect(reload.value.approveReload).toHaveBeenCalledWith('disk', 'old-pw');
     expect(reload.value.approveCreateVault).toHaveBeenCalled();
     expect(reload.value.setShowReloadModal).toHaveBeenCalledWith(false);
   });
@@ -48,6 +48,9 @@ describe('App shell wiring', () => {
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
     fireEvent.keyDown(window, { key: 'k' });
     fireEvent.keyDown(window, { key: 'x', ctrlKey: true });
+    fireEvent.keyDown(window, { key: '?' });
+    fireEvent.click(screen.getByRole('button', { name: 'Close keyboard shortcuts' }));
+    expect(screen.queryByRole('dialog', { name: 'Keyboard shortcuts' })).toBeNull();
     for (const fn of ['onOpenPalette', 'onOpenAssistant', 'onCancelVoice', 'onToggleTheme']) call('TopbarActions', fn);
     expect(document.documentElement.dataset.theme).toBe('light');
     call('DetailPaneRouter', 'onWizardDone');

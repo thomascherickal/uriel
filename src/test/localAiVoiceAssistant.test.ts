@@ -1,34 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { getTrialStatus, TRIAL_DURATION_DAYS } from '../lib/crypto/trial';
 import { askAiAssistant, callLocalCliBridge, pickAssistantProvider } from '../lib/ai/assistant';
 import { createThomasDefaultState } from '../data/presets';
 import { routeVoiceTranscript } from '../services/voice/voiceRouter';
 import { isSpeechRecognitionSupported, startSpeechCapture, type SpeechWindowLike } from '../services/voice/speechRecognition';
-import type { AuthRecord } from '../types';
-
-const BASE_AUTH: AuthRecord = {
-  email: 'trial@example.com', displayName: 'Trial User', tier: 'trial',
-  licenseKey: 'DS-TRIAL-14D', salt: 's', hash: 'h', iterations: 310000,
-  createdAt: '2026-12-01T00:00:00.000Z', trialStartedAt: '2026-12-01T00:00:00.000Z',
-};
-
-describe('14-day Trial Window', () => {
-  it('allows non-trial accounts without expiration', () => {
-    const owner = getTrialStatus({ ...BASE_AUTH, tier: 'owner' });
-    expect(owner).toEqual({ isTrial: false, expired: false, daysRemaining: 0, expiresAt: null });
-  });
-
-  it('tracks remaining days during the 30-day window and denies on Day 31', () => {
-    const day3 = getTrialStatus(BASE_AUTH, Date.parse('2026-12-03T12:00:00.000Z'));
-    expect(day3.isTrial).toBe(true);
-    expect(day3.expired).toBe(false);
-    expect(day3.daysRemaining).toBe(TRIAL_DURATION_DAYS - 2);
-
-    const day31 = getTrialStatus(BASE_AUTH, Date.parse('2026-12-31T00:00:00.000Z'));
-    expect(day31.expired).toBe(true);
-    expect(day31.daysRemaining).toBe(0);
-  });
-});
 
 describe('Local AI providers (llama.cpp, LM Studio, Unsloth Studio) & AI Assistant', () => {
   it('includes llama.cpp, LM Studio, and Unsloth Studio in default providers', () => {
