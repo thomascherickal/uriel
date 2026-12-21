@@ -24,6 +24,7 @@ export default defineConfig({
         'src/components/wizard/PhaseGoalsQuotasHabits.tsx',
         'vite-vault-plugin.ts',
         'vite-vault-handlers.ts',
+        'vite-vault-skeleton.ts',
         'vite-html-partials.ts',
       ],
       thresholds: {

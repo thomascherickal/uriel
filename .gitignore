@@ -2,7 +2,7 @@ node_modules/
 dist/
 coverage/
 *.dsv
-!store/vault.dsv
+!store/vault.skeleton.dsv
 .env
 .env.local
 .DS_Store

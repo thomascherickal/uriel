@@ -49,8 +49,11 @@ export function staticChecks(root, facts) {
     }
   }
   const tracked = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).split('\n');
-  for (const f of tracked.filter((x) => /\.(dsv|env)$|(^|\/)\.env/.test(x))) {
-    gaps.push(gap(2, 'Secrets', `\`${f}\` is committed to git. Decide whether it should stay: untracking it deletes it from other clones on their next pull, so back it up first.`));
+  for (const f of tracked.filter((x) => /\.(dsv|env)$|(^|\/)\.env/.test(x) && x !== 'store/vault.skeleton.dsv')) {
+    gaps.push(gap(2, 'Secrets', `\`${f}\` is committed to git. Personalized vaults must stay out of Git; only store/vault.skeleton.dsv is tracked.`));
   }
+  const skeleton = path.join(root, 'store/vault.skeleton.dsv');
+  if (!fs.existsSync(skeleton)) gaps.push(gap(2, 'Vault', '`store/vault.skeleton.dsv` is missing, so new users have no fresh-start skeleton.'));
+  else if (/ciphertext|"salt"/.test(fs.readFileSync(skeleton, 'utf8'))) gaps.push(gap(1, 'Vault', '`store/vault.skeleton.dsv` contains vault data. It must stay an empty skeleton.'));
   return gaps;
 }
