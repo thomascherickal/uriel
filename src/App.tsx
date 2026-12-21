@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import type { ScreenKey, SupervisorState } from './types';
 import { createBlankSupervisorState, createThomasDefaultState } from './data/presets';
-import { createDefaultDailySchedule, recordCheckInCompletion, recordDailyReviewCompletion, snoozeSchedule } from './services/scheduler';
+import { recordCheckInCompletion, recordDailyReviewCompletion, snoozeSchedule } from './services/scheduler';
 import { acknowledgeSleepReminder, createDefaultSleepTimer, snoozeSleepReminder } from './services/sleepTimer';
 import { syncGlobalTimings } from './services/timingSync';
 import { resolveWorkspaceCustomization } from './services/customization/mutators';
@@ -34,7 +34,7 @@ export const App: React.FC = () => {
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
   const [checkInMode, setCheckInMode] = useState<'checkin' | 'review' | null>(null);
-  const activeSchedule = state.dailySchedule ?? createDefaultDailySchedule();
+  const activeSchedule = state.dailySchedule;
   const activeSleep = state.sleepTimer ?? createDefaultSleepTimer();
   const custom = resolveWorkspaceCustomization(state);
   const activeScreen = getSliceKeyForTarget(target);
@@ -72,7 +72,7 @@ export const App: React.FC = () => {
   return (
     <div className={`app-shell ${dimClass}`}>
       {auth.showReloadModal && <VaultReloadModal ownerEmail={auth.account.email} hasStoreVaultFile={auth.hasStoreVault} hasIndexedDbSnapshot={auth.hasIdbVault} savedAt={auth.storedSavedAt} busy={auth.reloadBusy} error={auth.reloadError} onApproveStoreVault={() => void auth.approveReload('store')} onApproveIndexedDb={() => void auth.approveReload('idb')} onApproveDiskFile={() => void auth.approveReload('disk')} onApproveCreateVault={() => void auth.approveCreateVault()} onDeclineStartFresh={() => auth.setShowReloadModal(false)} />}
-      {checkInMode && <DailyCheckInModal scheduledTime={checkInMode === 'review' ? (activeSchedule.reviewTimeOfDay ?? '16:00') : activeSchedule.timeOfDay} snoozeMinutes={activeSchedule.snoozeMinutes} projects={state.projects} quotas={state.weeklyQuotas} habits={state.habits} onComplete={({ projects, quotas, habits, summary, goalsUpdatedCount }) => { setState((s) => ({ ...s, projects, weeklyQuotas: quotas, habits, dailySchedule: checkInMode === 'review' ? recordDailyReviewCompletion(s.dailySchedule ?? createDefaultDailySchedule(), summary, goalsUpdatedCount) : recordCheckInCompletion(s.dailySchedule ?? createDefaultDailySchedule(), summary, goalsUpdatedCount) })); setCheckInMode(null); flashStatus(checkInMode === 'review' ? '4:00 PM Daily Review saved!' : '10:00 AM Daily Check-In saved!'); }} onSnooze={() => { setState((s) => ({ ...s, dailySchedule: snoozeSchedule(s.dailySchedule ?? createDefaultDailySchedule()) })); setCheckInMode(null); }} onDismiss={() => setCheckInMode(null)} />}
+      {checkInMode && <DailyCheckInModal scheduledTime={checkInMode === 'review' ? (activeSchedule.reviewTimeOfDay ?? '16:00') : activeSchedule.timeOfDay} snoozeMinutes={activeSchedule.snoozeMinutes} projects={state.projects} quotas={state.weeklyQuotas} habits={state.habits} onComplete={({ projects, quotas, habits, summary, goalsUpdatedCount }) => { setState((s) => ({ ...s, projects, weeklyQuotas: quotas, habits, dailySchedule: checkInMode === 'review' ? recordDailyReviewCompletion(s.dailySchedule, summary, goalsUpdatedCount) : recordCheckInCompletion(s.dailySchedule, summary, goalsUpdatedCount) })); setCheckInMode(null); flashStatus(checkInMode === 'review' ? '4:00 PM Daily Review saved!' : '10:00 AM Daily Check-In saved!'); }} onSnooze={() => { setState((s) => ({ ...s, dailySchedule: snoozeSchedule(s.dailySchedule) })); setCheckInMode(null); }} onDismiss={() => setCheckInMode(null)} />}
       {ai.showPalette && <CommandPaletteModal onClose={() => ai.setShowPalette(false)} onExecute={ai.runCmd} onAskAi={ai.openAiWith} />}
       <ProjectExplorer state={state} selectedTarget={target} canInstallPwa={Boolean(installEvent)} onSelectTarget={setTarget} onInstallPwa={promptInstall} onToggleTheme={toggleTheme} onLockVault={auth.lockVault} />
       <main className="main-stage">

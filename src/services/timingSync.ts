@@ -1,9 +1,11 @@
 import type { SupervisorState } from '../types';
+import { createDefaultDailySchedule } from './scheduler/scheduleMath';
 
 export function syncGlobalTimings(prev: SupervisorState, next: SupervisorState): SupervisorState {
   let timeBlocks = next.timeBlocks;
   let habits = next.habits;
-  const dailySchedule = { ...next.dailySchedule };
+  // Older vaults may lack schedule fields (e.g. history); fill them from the defaults.
+  const dailySchedule = { ...createDefaultDailySchedule(), ...next.dailySchedule };
 
   // 1. Habit blockedTime changed -> propagate to matching TimeBlock start
   for (const h of next.habits) {

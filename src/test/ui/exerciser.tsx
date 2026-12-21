@@ -47,3 +47,13 @@ export function exerciseAll(root: HTMLElement, rounds = 2) {
     }
   }
 }
+
+type User = { click: (el: Element) => Promise<void>; type: (el: Element, text: string) => Promise<void> };
+
+/** Sequentially clicks each element (snapshot taken up-front). */
+export const clickEach = (user: User, els: Iterable<Element>) =>
+  [...els].reduce<Promise<void>>((p, el) => p.then(() => user.click(el)), Promise.resolve());
+
+/** Sequentially types into each element. */
+export const typeEach = (user: User, els: Iterable<Element>, text: string) =>
+  [...els].reduce<Promise<void>>((p, el) => p.then(() => user.type(el, text)), Promise.resolve());
