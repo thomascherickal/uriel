@@ -8,6 +8,11 @@ async function precache() {
   const html = await (await cache.match('/index.html')).text();
   const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((m) => m[1]);
   await cache.addAll(assets);
+  // Fonts are only named inside the stylesheets.
+  for (const css of assets.filter((url) => url.endsWith('.css'))) {
+    const text = await (await cache.match(css)).text();
+    await cache.addAll([...new Set([...text.matchAll(/url\((\/assets\/[^)"']+)\)/g)].map((m) => m[1]))]);
+  }
 }
 
 self.addEventListener('install', (event) => {
