@@ -1,0 +1,29 @@
+import React from 'react';
+import type { AssistantMessage, ProposedChange } from '../../types/chat';
+
+interface AssistantMessageListProps {
+  messages: AssistantMessage[];
+  onAnswer: (id: string, index: number, status: ProposedChange['status']) => void;
+}
+
+export const AssistantMessageList: React.FC<AssistantMessageListProps> = ({ messages, onAnswer }) => (
+  <>
+    {messages.map((m) => (
+      <div key={m.id} style={{ padding: 10, borderRadius: 10, background: m.role === 'user' ? 'var(--bg-elevated)' : 'var(--bg-canvas)', border: '1px solid var(--border-hairline)', fontSize: '0.84rem', whiteSpace: 'pre-wrap' }}>
+        <div className="eyebrow" style={{ marginBottom: 4 }}>{m.role === 'user' ? 'You' : (m.providerName ?? 'AI Assistant')}</div>
+        {m.text}
+        {m.changes?.map((c, i) => (
+          <div key={c.command} style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap', marginTop: 8 }}>
+            <span style={{ flex: 1, minWidth: 140 }}>{c.label}</span>
+            {c.status === 'pending' ? (
+              <>
+                <button type="button" className="btn btn-primary btn-sm" onClick={() => onAnswer(m.id, i, 'approved')}>Approve</button>
+                <button type="button" className="btn btn-sm" onClick={() => onAnswer(m.id, i, 'dismissed')}>Dismiss</button>
+              </>
+            ) : <span className="pill">{c.status === 'approved' ? 'Approved' : 'Dismissed'}</span>}
+          </div>
+        ))}
+      </div>
+    ))}
+  </>
+);

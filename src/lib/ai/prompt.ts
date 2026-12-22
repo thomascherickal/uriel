@@ -1,7 +1,9 @@
 import type { SupervisorState } from '../../types';
+import type { AssistantMessage } from '../../types/chat';
+import { ANSWER_RULES, formatHistory } from './chatPrompt';
 import { resolveWorkspaceCustomization } from '../../services/customization/mutators';
 
-export function buildContextPrompt(state: SupervisorState, userPrompt: string): string {
+export function buildContextPrompt(state: SupervisorState, userPrompt: string, history: AssistantMessage[] = []): string {
   const custom = resolveWorkspaceCustomization(state);
   const projectsText = state.projects
     .map(
@@ -51,13 +53,10 @@ ${habitsText || 'None yet'}
 UNHANDLED IMPORTANT GMAIL:
 ${inboxText || 'Inbox clear'}
 
-USER REQUEST:
+${formatHistory(history)}USER REQUEST:
 ${userPrompt}
 
-Respond concisely in Markdown with:
-1. Top 3 Non-Negotiable Milestones Today
-2. Deadline Risk Radar
-3. Concrete Next 90-Minute Action`;
+${ANSWER_RULES}`;
 }
 
 export function buildOfflineBriefing(state: SupervisorState, userPrompt: string): string {

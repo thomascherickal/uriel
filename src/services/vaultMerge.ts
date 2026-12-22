@@ -8,7 +8,7 @@ import type {
   WeeklyQuota,
 } from '../types';
 import { dayOf, mergeHistory, rolloverState } from './rollover';
-import { mergeJournal } from './journalMerge';
+import { mergeJournal } from './journalMerge'; import { mergeChat } from './chatMerge';
 
 function unionById<T extends { id: string }>(
   local: T[],
@@ -94,6 +94,6 @@ export function mergeVaultStates(
     gmailDigest: unionById(local.gmailDigest, remote.gmailDigest, (a, b) => ({ ...a, ...b, handled: a.handled || b.handled })),
     progressDay: day,
     history: mergeHistory(local.history, remote.history),
-    journal: mergeJournal(local.journal, remote.journal),
+    journal: mergeJournal(local.journal, remote.journal), assistantChat: mergeChat(local.assistantChat, remote.assistantChat),
   };
 }

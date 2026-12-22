@@ -3,15 +3,17 @@ import { FolderTree, Search } from 'lucide-react';
 import type { McpConnector } from '../../types';
 import { McpCategoryTable } from '../mcp/McpCategoryTable';
 import { McpDetailPane } from '../mcp/McpDetailPane';
+import type { GitHubPanelProps } from '../mcp/GitHubPanel';
 
 interface SingleMcpCategoryCardProps {
   category: McpConnector['category'];
   connectors: McpConnector[];
   onChange: (next: McpConnector[]) => void;
+  onImportIssues?: GitHubPanelProps['onImportIssues'];
 }
 
 export const SingleMcpCategoryCard: React.FC<SingleMcpCategoryCardProps> = ({
-  category, connectors, onChange,
+  category, connectors, onChange, onImportIssues,
 }) => {
   const [search, setSearch] = useState('');
   const categoryItems = useMemo(() => {
@@ -51,7 +53,7 @@ export const SingleMcpCategoryCard: React.FC<SingleMcpCategoryCardProps> = ({
         onToggleConnect={(t) => patchTool(t.id, { connected: !t.connected, permissionGranted: !t.connected })}
       />
 
-      {selected && <McpDetailPane selected={selected} onPatch={(patch) => patchTool(selected.id, patch)} />}
+      {selected && <McpDetailPane selected={selected} onPatch={(patch) => patchTool(selected.id, patch)} onImportIssues={onImportIssues} />}
     </section>
   );
 };
