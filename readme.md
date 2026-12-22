@@ -32,6 +32,14 @@ An installable, pure client-side Progressive Web App (PWA) featuring a wide 2-le
   - "Plan my day" on Manual Day Blocks fits your riskiest milestones and unfinished habits into free working time, around existing blocks, with breaks. If your day is already blocked out, it can plan inside the unlocked blocks instead. You choose what to add.
 - **Streaks and Weekly Draft**:
   - Habit streaks (with one rest day in seven), a 12-week heatmap, and a Saturday review filled from the last 7 days.
+- **Quick Capture**:
+  - In the command palette: `log reading 20m`, or `add milestone Draft chapter 3 to Book by Friday`.
+- **Repeating Milestones**:
+  - Ticking off a milestone with a frequency queues the next one.
+- **Journal and Search**:
+  - A note per day, and one search box over projects, milestones, habits, blocks, reviews and notes.
+- **Calendar Import**:
+  - Load an `.ics` file to add today's meetings as locked blocks the planner works around. All-day events and complex repeat rules are skipped.
 - **Focus Timer**:
   - The timer follows the clock, so a background tab loses no time. A finished sprint is credited, chimes, notifies you and starts the break.
 - **Focus Insights**:

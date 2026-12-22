@@ -17,6 +17,7 @@ import { QuotasEditorCard } from '../views/QuotasEditorCard';
 import { InboxView } from '../views/InboxView';
 import { FocusCockpit } from '../focus/FocusCockpit';
 import { HabitsView } from '../HabitsView';
+import { JournalSearchView } from '../views/JournalSearchView';
 import { StreakCard } from '../habits/StreakCard';
 import { PlanTodayCard } from '../planner/PlanTodayCard';
 import { SleepTimerView } from '../sleep/SleepTimerView';
@@ -61,6 +62,7 @@ export const DetailPaneRouter: React.FC<DetailPaneRouterProps> = (props) => {
     }
     case 'quotas': return <QuotasEditorCard quotas={state.weeklyQuotas} onIncrement={(id) => onChangeState((s) => incrementQuotaInState(s, id))} onPatch={(id, p) => onChangeState((s) => updateQuotaInState(s, id, p))} />;
     case 'habits': return <><StreakCard state={state} /><HabitsView habits={state.habits} onChange={(habits) => onChangeState((s) => ({ ...s, habits }))} /></>;
+    case 'journal': return <JournalSearchView state={state} onChangeState={onChangeState} onOpen={onSelectTarget} />;
     case 'sleep': return <SleepTimerView config={state.sleepTimer ?? createDefaultSleepTimer()} theme={state.theme} onChange={(sleepTimer) => onChangeState((s) => ({ ...s, sleepTimer }))} />;
     case 'scheduler': return <SchedulerView schedule={state.dailySchedule ?? createDefaultDailySchedule()} onChange={(dailySchedule) => onChangeState((s) => ({ ...s, dailySchedule }))} onRunNow={onRunCheckInNow} />;
     case 'day-blocks': return <><PlanTodayCard state={state} onAccept={(blocks) => onChangeState((s) => blocks.reduce(addTimeBlockInState, s))} /><ManualDayBlocksCard blocks={state.timeBlocks} onAdd={(b) => onChangeState((s) => addTimeBlockInState(s, b))} onUpdate={(id, p) => onChangeState((s) => updateTimeBlockInState(s, id, p))} onDelete={(id) => onChangeState((s) => deleteTimeBlockInState(s, id))} /></>;

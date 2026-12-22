@@ -2,7 +2,7 @@ import type { ThemeMode, UserProfile } from './core';
 import type { WorkspaceCustomization } from './customization';
 import type { SealedVaultEnvelope } from './accounts';
 import type { SleepTimerConfig } from './sleep';
-import type { DayRecord } from './history';
+import type { DayRecord, JournalEntry } from './history';
 import type {
   AnchorProject,
   DailyHabit,
@@ -70,6 +70,7 @@ export interface SupervisorState {
   /** Local day the habit and quota counters belong to. */
   progressDay?: string;
   history?: DayRecord[];
+  journal?: JournalEntry[];
 }
 
 export interface EncryptedVaultEnvelope {

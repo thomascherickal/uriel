@@ -1,6 +1,7 @@
 import type { ScreenKey, SupervisorState } from '../types';
 import type { CommandAction } from './commandParser';
-import { addMilestoneInState, incrementQuotaInState } from './supervisorState';
+import { incrementQuotaInState } from './supervisorState';
+import { addCapturedMilestone, logHabit } from './capture';
 
 export interface CommandExecutionResult {
   nextState: SupervisorState;
@@ -60,24 +61,11 @@ export function executeCommandAction(
         message: `Incremented ${target.label}`,
       };
     }
+    case 'log-habit':
+      return logHabit(state, action.keyword, action.amount);
     case 'add-milestone': {
-      const firstProj = state.projects[0];
-      if (!firstProj) {
-        return { nextState: state, message: 'No anchor project available for milestone' };
-      }
-      const next = addMilestoneInState(state, firstProj.id, action.title);
-      if (action.dueDate) {
-        next.projects = next.projects.map((p) => {
-          if (p.id !== firstProj.id) return p;
-          const lastIdx = p.milestones.length - 1;
-          return {
-            ...p,
-            milestones: p.milestones.map((m, idx) =>
-              idx === lastIdx ? { ...m, dueDate: action.dueDate! } : m
-            ),
-          };
-        });
-      }
+      const next = addCapturedMilestone(state, action.title, action.dueDate);
+      if (!next) return { nextState: state, message: 'No anchor project available for milestone' };
       return { nextState: next, navigateTo: 'goals', message: action.preview };
     }
     case 'start-focus':
