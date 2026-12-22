@@ -53,6 +53,13 @@ Every install works without the internet and keeps your data in a plain text fil
 
 The **Installers** workflow builds these on GitHub: run it from the Actions tab, or push a `v*` tag to get them on a draft release. The installers are not signed with a paid certificate, so Windows and macOS warn on first run (on macOS, allow Uriel under System Settings, Privacy & Security). Each Android build is signed with a new temporary key, so export your data before installing a newer APK, because Android makes you remove the old app first.
 
+### Sync between devices without the internet
+
+1. On the first device, open Settings and choose **Export Sync File**. It holds no API keys or tokens.
+2. Move the file by USB, Bluetooth, AirDrop or a shared folder.
+3. On the second device, choose **Merge Another .dsv Disk File**. Ticked-off items and higher counts are kept, and that device's keys stay.
+4. Repeat in the other direction so both match. An item deleted on one device can return from the other.
+
 To build one yourself, install [Rust](https://rustup.rs) and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/), then run `npm run app:build`.
 
 ## Local Development, Oxc Linting & Testing

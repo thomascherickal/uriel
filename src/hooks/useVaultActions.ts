@@ -60,7 +60,8 @@ export function createVaultActionHandlers(params: {
   const importDisk = async (mergeMode = false) => {
     try {
       const env = await loadVaultFromDisk(); const opened = await openVault(env, legacyPassword);
-      setState((cur) => (mergeMode ? mergeVaultStates(cur, opened) : opened)); setLastSavedAt(env.savedAt);
+      // A sync file carries no keys, so this device keeps its own keys and tokens.
+      setState((cur) => (mergeMode ? { ...keepLocalSecrets(mergeVaultStates(cur, opened), cur), gistSync: cur.gistSync } : opened)); setLastSavedAt(env.savedAt);
       flashStatus(mergeMode ? 'Merged .dsv disk vault' : '.dsv disk vault loaded');
     } catch (err) { flashStatus(err instanceof Error ? err.message : 'Disk import failed'); }
   };

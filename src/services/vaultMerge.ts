@@ -72,11 +72,8 @@ export function mergeVaultStates(
   const local = rolloverState(localState, day);
   const remote = rolloverState(remoteState, day);
   const newest = remote.updatedAt > local.updatedAt ? remote : local;
-  const saturdayReviews = unionById<SaturdayReview>(
-    local.saturdayReviews,
-    remote.saturdayReviews,
-    (a, b) => (b.createdAt > a.createdAt ? b : a)
-  ).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const saturdayReviews = unionById<SaturdayReview>(local.saturdayReviews, remote.saturdayReviews, (a, b) => (b.createdAt > a.createdAt ? b : a))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
   const focusSessions = unionById<FocusSession>(
     local.focusSessions ?? [],
@@ -92,6 +89,9 @@ export function mergeVaultStates(
     weeklyQuotas: mergeQuotas(local.weeklyQuotas, remote.weeklyQuotas),
     saturdayReviews,
     focusSessions,
+    // Added on either device: keep both. A block or item ticked off on either stays ticked.
+    timeBlocks: unionById(local.timeBlocks, remote.timeBlocks, (a, b) => ({ ...a, ...b, done: a.done || b.done })).sort((a, b) => a.start.localeCompare(b.start)),
+    gmailDigest: unionById(local.gmailDigest, remote.gmailDigest, (a, b) => ({ ...a, ...b, handled: a.handled || b.handled })),
     progressDay: day,
     history: mergeHistory(local.history, remote.history),
   };
