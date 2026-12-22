@@ -31,6 +31,7 @@ import { CustomizationStudio } from '../customization/CustomizationStudio';
 import { OverviewSingleCard } from './OverviewSingleCard';
 import { SingleAiProviderCard } from './SingleAiProviderCard';
 import { SingleMcpCategoryCard } from './SingleMcpCategoryCard';
+import { issueImporter } from '../../services/connectors/issueImporter';
 import { McpPermissionsSingleCard } from './McpPermissionsSingleCard';
 
 interface DetailPaneRouterProps {
@@ -69,7 +70,7 @@ export const DetailPaneRouter: React.FC<DetailPaneRouterProps> = (props) => {
     case 'saturday': return <SaturdayReport state={state} onAddReview={(rev) => onChangeState((s) => addSaturdayReviewInState(s, rev))} />;
     case 'ai-provider': return <SingleAiProviderCard state={state} providerId={target.providerId} onChangeProviders={(aiProviders) => onChangeState((s) => ({ ...s, aiProviders, mcpConnectors: syncMcpPermissionsForConnectedAi(aiProviders, s.mcpConnectors) }))} />;
     case 'mcp-permissions': return <McpPermissionsSingleCard providers={state.aiProviders} connectors={state.mcpConnectors} onChange={(mcpConnectors) => onChangeState((s) => ({ ...s, mcpConnectors }))} />;
-    case 'mcp-category': return <SingleMcpCategoryCard key={target.category} category={target.category} connectors={state.mcpConnectors} onChange={(mcpConnectors) => onChangeState((s) => ({ ...s, mcpConnectors }))} />;
+    case 'mcp-category': return <SingleMcpCategoryCard key={target.category} category={target.category} connectors={state.mcpConnectors} onChange={(mcpConnectors) => onChangeState((s) => ({ ...s, mcpConnectors }))} onImportIssues={issueImporter(state, onChangeState)} />;
     case 'inbox': return <InboxView email={state.profile.email} items={state.gmailDigest} title={custom.labels.inboxLabel} priorityKeywords={custom.inboxPriorityKeywords} onToggleHandled={(id) => onChangeState((s) => toggleGmailHandledInState(s, id))} onAdd={(i) => onChangeState((s) => addGmailDigestItemInState(s, i))} />;
     case 'wizard': return <SetupWizard state={state} onApplyWizard={(patch) => onChangeState((s) => ({ ...s, ...patch }))} onFinish={onWizardDone} />;
     case 'customization': return <CustomizationStudio state={state} onChangeState={(next) => onChangeState(next)} />;
