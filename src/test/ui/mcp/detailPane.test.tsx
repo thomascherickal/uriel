@@ -10,13 +10,13 @@ describe('McpDetailPane', () => {
     const user = userEvent.setup();
     const onPatch = vi.fn();
     const { rerender } = render(<McpDetailPane selected={tool()} onPatch={onPatch} />);
-    await user.click(screen.getByRole('button', { name: 'Connect' }));
+    await user.click(screen.getByRole('button', { name: 'Activate' }));
     expect(onPatch).toHaveBeenLastCalledWith(expect.objectContaining({ connected: true, permissionGranted: true }));
     await clickEach(user, screen.getAllByRole('checkbox'));
     await user.type(screen.getByPlaceholderText('Endpoint URL'), 'x');
     await user.type(screen.getByLabelText('MCP API Key'), 'k');
     rerender(<McpDetailPane selected={tool({ connected: true, permissionGranted: true })} onPatch={onPatch} />);
-    await user.click(screen.getByRole('button', { name: 'Connected' }));
+    await user.click(screen.getByRole('button', { name: 'Active' }));
     expect(onPatch).toHaveBeenLastCalledWith(expect.objectContaining({ connected: false, permissionGranted: true }));
   });
 

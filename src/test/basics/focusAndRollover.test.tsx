@@ -57,11 +57,11 @@ describe('rollover and safeguards', () => {
   });
   it('resumes autosave when the reload question is asked again', () => {
     const state = createBlankSupervisorState();
-    const auth = { started: true, showReloadModal: false, account: { email: 'a@b.c' } };
+    const auth = { ready: true, showReloadModal: false, account: { email: 'a@b.c' } };
     const h = renderHook((a) => useSafeguards({ state, edits: 0, auth: a, replaceState: vi.fn(), onSaved: vi.fn() }), { initialProps: auth });
     act(() => h.result.current.pause());
     expect(h.result.current.paused).toBe(true);
-    h.rerender({ ...auth, showReloadModal: true });
+    h.rerender({ ...auth, ready: false, showReloadModal: true });
     expect(h.result.current.paused).toBe(false);
   });
 });

@@ -28,6 +28,7 @@ export function useAssistantAndVoice(args: UseAssistantAndVoiceArgs) {
     if (res.focusMinutes) args.setFocusMinutes(res.focusMinutes);
     if (res.triggerSave) void args.saveSlice(args.activeScreen);
     args.flashStatus(res.message);
+    return res.message;
   };
 
   const openAiWith = (q: string) => { setAssistantPrompt(q); setShowAssistant(true); };

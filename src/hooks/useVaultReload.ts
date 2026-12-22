@@ -25,6 +25,7 @@ export function useVaultReload(
   const [started, setStarted] = useState(false);
   const [found, setFound] = useState<VaultDiscovery>(EMPTY);
   const [showReloadModal, setShowReloadModal] = useState(false);
+  const [looking, setLooking] = useState(false);
   const [reloadBusy, setReloadBusy] = useState(false);
   const [reloadError, setReloadError] = useState<string | null>(null);
 
@@ -38,8 +39,8 @@ export function useVaultReload(
 
   /** Called when the splash screen ends: asks before reloading anything already saved. */
   const start = async () => {
-    setStarted(true); setReloadError(null);
-    const next = await discoverVaults(account.email);
+    setStarted(true); setReloadError(null); setLooking(true);
+    const next = await discoverVaults(account.email).finally(() => setLooking(false));
     setFound(next);
     if (next.storeEnvelope || next.idbEnvelope) { setShowReloadModal(true); return; }
     await startFresh().catch(() => undefined);
@@ -83,6 +84,8 @@ export function useVaultReload(
   const needsLegacyPassword = reloadError === LEGACY_PASSWORD_NEEDED || reloadError === LEGACY_PASSWORD_WRONG;
 
   return {
+    /** True once the question about saved data has been settled. */
+    ready: started && !looking && !showReloadModal,
     account, legacyPassword, started, showReloadModal, reloadBusy, reloadError, needsLegacyPassword,
     hasStoreVault: Boolean(found.storeEnvelope), hasIdbVault: Boolean(found.idbEnvelope),
     storedSavedAt: found.storeEnvelope?.savedAt ?? found.idbEnvelope?.savedAt ?? null,

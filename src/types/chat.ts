@@ -2,6 +2,8 @@
 export interface ProposedChange {
   command: string;
   label: string;
+  /** What happened when an approved change ran. */
+  outcome?: string;
   status: 'pending' | 'approved' | 'dismissed';
 }
 

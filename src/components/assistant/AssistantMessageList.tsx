@@ -20,7 +20,7 @@ export const AssistantMessageList: React.FC<AssistantMessageListProps> = ({ mess
                 <button type="button" className="btn btn-primary btn-sm" onClick={() => onAnswer(m.id, i, 'approved')}>Approve</button>
                 <button type="button" className="btn btn-sm" onClick={() => onAnswer(m.id, i, 'dismissed')}>Dismiss</button>
               </>
-            ) : <span className="pill">{c.status === 'approved' ? 'Approved' : 'Dismissed'}</span>}
+            ) : <span className="pill">{c.status === 'approved' ? (c.outcome ?? 'Approved') : 'Dismissed'}</span>}
           </div>
         ))}
       </div>
