@@ -1,4 +1,4 @@
-import type { ScreenKey, SupervisorState } from '../types';
+import type { DailyHabit, ScreenKey, SupervisorState } from '../types';
 import type { CommandAction } from './commandParser';
 import { incrementQuotaInState } from './supervisorState';
 import { addCapturedMilestone, logHabit } from './capture';
@@ -9,6 +9,12 @@ export interface CommandExecutionResult {
   triggerSave?: boolean;
   focusMinutes?: number;
   message: string;
+}
+
+function addToHabits(state: SupervisorState, matches: (h: DailyHabit) => boolean, amount: number, message: string, kind: string): CommandExecutionResult {
+  if (!state.habits.some(matches)) return { nextState: state, message: `No ${kind} habit found, so nothing was logged` };
+  const habits = state.habits.map((h) => (matches(h) ? { ...h, currentValue: h.currentValue + amount } : h));
+  return { nextState: { ...state, habits }, message };
 }
 
 export function executeCommandAction(
@@ -26,29 +32,9 @@ export function executeCommandAction(
     case 'save-vault':
       return { nextState: state, triggerSave: true, message: 'Saving encrypted vault...' };
     case 'log-skips':
-      return {
-        nextState: {
-          ...state,
-          habits: state.habits.map((h) =>
-            h.id === 'hab-skips' || h.unit.toLowerCase().includes('skip')
-              ? { ...h, currentValue: h.currentValue + action.amount }
-              : h
-          ),
-        },
-        message: `Logged +${action.amount} skips`,
-      };
+      return addToHabits(state, (h) => h.id === 'hab-skips' || h.unit.toLowerCase().includes('skip'), action.amount, `Logged +${action.amount} skips`, 'jump-rope');
     case 'log-violin':
-      return {
-        nextState: {
-          ...state,
-          habits: state.habits.map((h) =>
-            h.id === 'hab-violin' || h.label.toLowerCase().includes('violin')
-              ? { ...h, currentValue: h.currentValue + action.minutes }
-              : h
-          ),
-        },
-        message: `Logged +${action.minutes}m violin practice`,
-      };
+      return addToHabits(state, (h) => h.id === 'hab-violin' || h.label.toLowerCase().includes('violin'), action.minutes, `Logged +${action.minutes}m violin practice`, 'violin');
     case 'ship-quota': {
       const target = state.weeklyQuotas.find((q) =>
         q.label.toLowerCase().includes(action.keyword)

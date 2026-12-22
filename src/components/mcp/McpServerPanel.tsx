@@ -12,7 +12,9 @@ export const McpServerPanel: React.FC<{ selected: McpConnector }> = ({ selected 
     try {
       setOutput(await work());
     } catch (error) {
-      setOutput(`${(error as Error).message}. The server must allow requests from this app (CORS).`);
+      // fetch throws TypeError when the address is unreachable or the browser blocks it.
+      const hint = error instanceof TypeError ? '. The server must be running and allow requests from this app (CORS).' : '';
+      setOutput(`${(error as Error).message}${hint}`);
     }
   };
   const list = () => run(async () => {

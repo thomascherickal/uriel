@@ -49,6 +49,7 @@ describe('connector modes and GitHub issues', () => {
     const change = vi.fn();
     expect(issueImporter(base, change)('me/repo', issues)).toBe('2 milestones added, 0 ticked off.');
     expect(issueImporter(base, change)(undefined as unknown as string, issues)).toBe('');
+    expect(issueImporter({ ...base, projects: [] }, change)('me/repo', issues)).toMatch(/^Add an anchor project first/);
     expect(change.mock.calls[0][0](base).projects[0].milestones.length).toBe(base.projects[0].milestones.length + 2);
   });
 });

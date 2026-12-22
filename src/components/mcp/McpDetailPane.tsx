@@ -27,7 +27,7 @@ export const McpDetailPane: React.FC<McpDetailPaneProps> = ({ selected, onPatch,
     <div style={{ padding: 16, borderRadius: 12, background: 'var(--bg-canvas)', border: '1px solid var(--border-hairline)', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
         <div><div className="eyebrow">{selected.category} · {selected.mcpServerId}</div><h3 style={{ fontSize: '1.1rem', marginTop: 2 }}>{selected.name}</h3></div>
-        <button type="button" className={`btn btn-sm ${selected.connected ? 'btn-primary' : ''}`} onClick={() => onPatch({ connected: !selected.connected, permissionGranted: !selected.connected ? true : selected.permissionGranted, lastSyncedAt: new Date().toISOString() })}>{selected.connected ? 'Connected' : 'Connect'}</button>
+        <button type="button" className={`btn btn-sm ${selected.connected ? 'btn-primary' : ''}`} onClick={() => onPatch({ connected: !selected.connected, permissionGranted: !selected.connected ? true : selected.permissionGranted, lastSyncedAt: new Date().toISOString() })}>{selected.connected ? 'Active' : 'Activate'}</button>
       </div>
       <div style={{ padding: 10, borderRadius: 10, background: 'var(--bg-surface)', border: '1px solid var(--border-hairline)', display: 'flex', flexDirection: 'column', gap: 8 }}>
         <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.82rem', fontWeight: 600 }}><input type="checkbox" checked={selected.permissionGranted} onChange={(e) => onPatch({ permissionGranted: e.target.checked })} /><ShieldCheck size={14} style={{ color: 'var(--accent-emerald)' }} /> Grant Antigravity CRUD access</label>

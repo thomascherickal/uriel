@@ -35,7 +35,7 @@ describe('live connector panels', () => {
   });
 
   it('lists and runs tools on an MCP server', async () => {
-    client.list.mockResolvedValueOnce([]).mockResolvedValueOnce([{ name: 'a', description: '' }, { name: 'b', description: 'B' }]).mockRejectedValueOnce(new Error('No route'));
+    client.list.mockResolvedValueOnce([]).mockResolvedValueOnce([{ name: 'a', description: '' }, { name: 'b', description: 'B' }]).mockRejectedValueOnce(new TypeError('No route'));
     client.call.mockResolvedValueOnce('result text');
     render(<LiveConnectorPanel selected={{ ...base, id: 'x', endpointUrl: 'https://a.dev/mcp' }} onPatch={vi.fn()} />);
     const list = screen.getByRole('button', { name: 'List tools' });
@@ -49,6 +49,6 @@ describe('live connector panels', () => {
     expect(await screen.findByText('result text')).toBeInTheDocument();
     expect(client.call).toHaveBeenCalledWith('https://a.dev/mcp', '', 'b', '{"x":1}');
     fireEvent.click(list);
-    expect(await screen.findByText(/No route. The server must allow/)).toBeInTheDocument();
+    expect(await screen.findByText(/No route. The server must be running and allow/)).toBeInTheDocument();
   });
 });

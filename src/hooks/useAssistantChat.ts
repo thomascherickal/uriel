@@ -11,7 +11,8 @@ export interface AssistantChatArgs {
   activeLabel: string;
   /** Saves the conversation in the encrypted vault. Without it the chat lasts while the panel is open. */
   onChangeState?: (update: (s: SupervisorState) => SupervisorState) => void;
-  onRunAction?: (action: CommandAction) => void;
+  /** Applies a change and says what happened. */
+  onRunAction?: (action: CommandAction) => string | void;
 }
 
 export function useAssistantChat({ state, activeLabel, onChangeState, onRunAction }: AssistantChatArgs) {
@@ -46,8 +47,8 @@ export function useAssistantChat({ state, activeLabel, onChangeState, onRunActio
   const answer = (id: string, index: number, status: ProposedChange['status']) => {
     const change = messages.find((m) => m.id === id)?.changes?.[index];
     if (!change) return;
-    if (status === 'approved') onRunAction?.(parseCommandInput(change.command));
-    update((all) => all.map((m) => (m.id === id ? { ...m, changes: m.changes!.map((c, i) => (i === index ? { ...c, status } : c)) } : m)));
+    const outcome = status === 'approved' ? onRunAction?.(parseCommandInput(change.command)) : undefined;
+    update((all) => all.map((m) => (m.id === id ? { ...m, changes: m.changes!.map((c, i) => (i === index ? { ...c, status, ...(outcome ? { outcome } : {}) } : c)) } : m)));
   };
 
   return { messages, busy, ask, answer, clear: () => update(() => []) };

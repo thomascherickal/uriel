@@ -31,7 +31,8 @@ describe('E2E User Journey — Full App Lifecycle', () => {
     await user.click(screen.getByRole('button', { name: /Open Command Palette/i }));
     await user.click(screen.getByRole('button', { name: /\+150 skips/i }));
     await user.click(screen.getByRole('button', { name: /^Run$/i }));
-    expect(screen.getByText(/Logged \+150/i)).toBeInTheDocument();
+    // A new vault has no skipping habit, and Uriel now says so instead of claiming it logged.
+    expect(screen.getByText(/No jump-rope habit found/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Toggle theme/i }));
     expect(document.documentElement.dataset.theme).toBe('light');

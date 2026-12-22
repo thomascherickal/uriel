@@ -37,7 +37,8 @@ export function createBlankSupervisorState(timezone = detectSystemTimezone()): S
     habits: [],
     timeBlocks: [],
     gmailDigest: [],
-    mcpConnectors: createDefaultMcpConnectors(),
+    // A new vault starts with no example records, so nothing looks fetched that wasn't.
+    mcpConnectors: createDefaultMcpConnectors().map((c) => ({ ...c, records: [], lastSyncedAt: null })),
     aiProviders: createDefaultAiProviders(),
     saturdayReviews: [],
     dailySchedule,
