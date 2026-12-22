@@ -1,4 +1,5 @@
 import type { VaultEnvelope } from '../../types';
+import { isProtected } from '../accounts/session';
 
 const DB_NAME = 'digital-supervisor-vault-db';
 const STORE_NAME = 'vaults';
@@ -21,6 +22,8 @@ export async function saveEncryptedVaultToIndexedDB(
   email: string,
   envelope: VaultEnvelope
 ): Promise<void> {
+  // Signed-in users are saved encrypted, in their own folder, by the vault store.
+  if (isProtected()) return;
   const db = await openVaultDb();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readwrite');
@@ -33,6 +36,7 @@ export async function saveEncryptedVaultToIndexedDB(
 export async function loadEncryptedVaultFromIndexedDB(
   email: string
 ): Promise<VaultEnvelope | null> {
+  if (isProtected()) return null;
   const db = await openVaultDb();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readonly');

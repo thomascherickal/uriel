@@ -66,9 +66,16 @@ _Avoid_: Overwrite, sync conflict, diff
 Uriel is MIT-licensed and every feature is free, with no trials, licence keys or payments (ADR-0005).
 _Avoid_: Free tier, Pro, paywall, trial
 
-**Local Profile**:
-The single profile Uriel uses on a device. There is no sign-in or password; Uriel opens on a splash screen.
-_Avoid_: Account, licence, subscription
+**User**:
+One person on this device, identified by email, with their own encrypted folder.
+_Avoid_: Licence, subscription, cloud account
+
+**PIN**:
+The 8 digits a User chooses to sign in.
+
+**Reset PIN**:
+8 random digits, shown once, that set a new PIN without losing data.
+_Avoid_: Password, recovery email
 
 
 

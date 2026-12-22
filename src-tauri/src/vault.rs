@@ -4,12 +4,12 @@ use tauri::{AppHandle, Manager};
 
 const VAULT_FILE: &str = "vault.dsv";
 
-fn text<E: std::fmt::Display>(err: E) -> String {
+pub(crate) fn text<E: std::fmt::Display>(err: E) -> String {
     err.to_string()
 }
 
 /// Writes through a temporary file, so a crash cannot leave half a vault behind.
-fn write_safely(path: &Path, contents: &str) -> Result<(), String> {
+pub(crate) fn write_safely(path: &Path, contents: &str) -> Result<(), String> {
     let temp = path.with_extension("tmp");
     fs::write(&temp, contents).map_err(text)?;
     fs::rename(&temp, path).map_err(text)
@@ -51,4 +51,17 @@ pub fn export_file(app: AppHandle, name: String, contents: String) -> Result<Str
     let path = dir.join(file);
     write_safely(&path, &contents)?;
     Ok(path.display().to_string())
+}
+
+/// Removes the unencrypted vault and its backup once they have been moved to a user's folder.
+#[tauri::command]
+pub fn delete_plain_vault(app: AppHandle) -> Result<(), String> {
+    let path = vault_path(&app)?;
+    for file in [path.with_extension("dsv.bak"), path.with_extension("tmp"), path] {
+        match fs::remove_file(file) {
+            Err(err) if err.kind() != std::io::ErrorKind::NotFound => return Err(text(err)),
+            _ => {}
+        }
+    }
+    Ok(())
 }

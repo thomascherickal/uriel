@@ -1,11 +1,12 @@
 import type { VaultEnvelope } from '../../types';
 import { parseVaultEnvelope } from '../vaultStore';
+import { sealIfProtected } from '../accounts/sealed';
 
 export async function saveVaultToDisk(
   envelope: VaultEnvelope,
   suggestedName = 'digital-supervisor-vault.dsv'
 ): Promise<{ method: 'fs-access' | 'download'; fileName: string }> {
-  const serialized = JSON.stringify(envelope, null, 2);
+  const serialized = JSON.stringify(await sealIfProtected(envelope), null, 2);
   const win = window as unknown as {
     showSaveFilePicker?: (opts: unknown) => Promise<{
       name: string;

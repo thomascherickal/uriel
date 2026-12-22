@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { isProtected } from '../lib/accounts/session';
 import { FolderOpen, HardDrive, KeyRound, RefreshCw, ShieldAlert } from 'lucide-react';
 
 interface VaultReloadModalProps {
@@ -38,7 +39,7 @@ export const VaultReloadModal: React.FC<VaultReloadModalProps> = ({
       </p>
       {(hasStoreVaultFile || hasIndexedDbSnapshot) && (
         <div style={{ padding: 11, borderRadius: 10, background: 'var(--accent-emerald-soft)', border: '1px solid var(--accent-emerald)', fontSize: '0.82rem' }}>
-          <strong>{hasStoreVaultFile ? 'store/vault.dsv Found' : 'Browser Vault Found'}</strong>
+          <strong>{isProtected() ? 'Your Encrypted Data' : hasStoreVaultFile ? 'store/vault.dsv Found' : 'Browser Vault Found'}</strong>
           <div className="font-mono" style={{ fontSize: '0.75rem', marginTop: 2 }}>
             Last save: {savedAt ? new Date(savedAt).toLocaleString() : 'Unknown'}
           </div>
@@ -63,7 +64,7 @@ export const VaultReloadModal: React.FC<VaultReloadModalProps> = ({
         )}
         {hasStoreVaultFile && (
           <button type="button" className="btn btn-primary" disabled={busy} onClick={() => onApproveStoreVault(password || undefined)} style={{ justifyContent: 'flex-start', padding: '10px 14px' }}>
-            <HardDrive size={16} /> Reload store/vault.dsv
+            <HardDrive size={16} /> {isProtected() ? 'Reload My Saved Data' : 'Reload store/vault.dsv'}
           </button>
         )}
         {hasIndexedDbSnapshot && (
