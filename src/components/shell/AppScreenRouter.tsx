@@ -62,7 +62,7 @@ export const AppScreenRouter: React.FC<AppScreenRouterProps> = (props) => {
     );
   }
   if (screen === 'habits') return <HabitsView habits={state.habits} onChange={(habits) => onChangeState((s) => ({ ...s, habits }))} />;
-  if (screen === 'sleep') return <SleepTimerView config={state.sleepTimer ?? createDefaultSleepTimer()} theme={state.theme} onChange={(sleepTimer) => onChangeState((s) => ({ ...s, sleepTimer }))} />;
+  if (screen === 'sleep') return <SleepTimerView config={state.sleepTimer ?? createDefaultSleepTimer()} onChange={(sleepTimer) => onChangeState((s) => ({ ...s, sleepTimer }))} />;
   if (screen === 'inbox') return <InboxView email={state.profile.email} items={state.gmailDigest} onToggleHandled={(id) => onChangeState((s) => toggleGmailHandledInState(s, id))} onAdd={(i) => onChangeState((s) => addGmailDigestItemInState(s, i))} />;
   if (screen === 'mcp') return <McpHub connectors={state.mcpConnectors} aiProviders={state.aiProviders} onChange={(mcpConnectors) => onChangeState((s) => ({ ...s, mcpConnectors }))} />;
   if (screen === 'ai') return <AiHub state={state} onChangeProviders={(aiProviders) => onChangeState((s) => ({ ...s, aiProviders, mcpConnectors: syncMcpPermissionsForConnectedAi(aiProviders, s.mcpConnectors) }))} />;

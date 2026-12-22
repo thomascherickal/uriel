@@ -65,7 +65,7 @@ describe('SleepTimerView', () => {
   it('shows the in-window pill during the sleep window', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2026, 11, 20, 23, 30));
-    render(<SleepTimerView config={createDefaultSleepTimer()} theme="dark" onChange={vi.fn()} />);
+    render(<SleepTimerView config={createDefaultSleepTimer()} onChange={vi.fn()} />);
     expect(screen.getByText('In Sleep Window')).toHaveClass('pill-brass');
   });
 });

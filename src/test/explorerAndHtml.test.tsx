@@ -21,7 +21,7 @@ describe('2-Level Project Explorer, Single-Card Detail Pane, and Modular HTML Pa
   it('resolves modular HTML partial includes via Vite plugin', () => {
     const root = path.resolve(process.cwd());
     const out = resolveHtmlIncludes('<head><!-- @include html/head-icons.html --></head>', root);
-    expect(out).toContain('/icons/icon-dark.svg');
+    expect(out).toContain('/icons/icon.svg');
     const plugin = htmlPartialsPlugin(root);
     const hook = plugin.transformIndexHtml as { order: string; handler: (html: string) => string };
     expect(hook.order).toBe('pre');

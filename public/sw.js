@@ -1,5 +1,5 @@
-const CACHE_NAME = 'uriel-my-digital-assistant-v3';
-const CORE_ASSETS = ['/index.html', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-dark.svg', '/icons/icon-light.svg', '/splash/splash-dark.svg', '/splash/splash-light.svg'];
+const CACHE_NAME = 'uriel-my-digital-assistant-v4';
+const CORE_ASSETS = ['/index.html', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-180.png', '/icons/icon-192.png', '/icons/icon-512.png', '/splash/splash-dark.svg', '/splash/splash-light.svg'];
 
 // The build's hashed script and style files are only known from index.html.
 async function precache() {

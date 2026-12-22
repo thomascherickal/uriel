@@ -1,20 +1,19 @@
 import React from 'react';
 import { BedDouble, CheckSquare, MoonStar, SlidersHorizontal } from 'lucide-react';
-import type { SleepReminderStyle, SleepTimerConfig, ThemeMode } from '../../types';
+import type { SleepReminderStyle, SleepTimerConfig } from '../../types';
 import {
   acknowledgeSleepReminder, getMinutesUntilBedtime, isWithinSleepWindow,
   snoozeSleepReminder, toggleSleepChecklistItem,
 } from '../../services/sleepTimer';
-import { BrandCompassIcon } from '../common/BrandCompassIcon';
+import { BrandIcon } from '../common/BrandIcon';
 import { TreeNodeCard } from '../common/TreeNodeCard';
 
 interface SleepTimerViewProps {
   config: SleepTimerConfig;
-  theme: ThemeMode;
   onChange: (next: SleepTimerConfig) => void;
 }
 
-export const SleepTimerView: React.FC<SleepTimerViewProps> = ({ config, theme, onChange }) => {
+export const SleepTimerView: React.FC<SleepTimerViewProps> = ({ config, onChange }) => {
   const inWindow = isWithinSleepWindow(config);
   const minsUntil = getMinutesUntilBedtime(config);
   const hoursUntil = Math.floor(minsUntil / 60);
@@ -25,7 +24,7 @@ export const SleepTimerView: React.FC<SleepTimerViewProps> = ({ config, theme, o
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <BrandCompassIcon theme={theme} size={42} />
+          <BrandIcon size={42} />
           <div>
             <div className="eyebrow">Rest &amp; Recovery Guard · Gentle Nighttime Cadence</div>
             <h2 style={{ fontSize: '1.25rem', marginTop: 2, display: 'flex', alignItems: 'center', gap: 8 }}>

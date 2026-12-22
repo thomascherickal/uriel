@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import type { ThemeMode } from '../types';
-import { BrandCompassIcon } from './common/BrandCompassIcon';
+import { BrandIcon } from './common/BrandIcon';
 
 export const SPLASH_MS = 2600;
 
@@ -34,7 +34,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ theme, onToggleTheme
         {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />} {theme === 'dark' ? 'Light' : 'Dark'}
       </button>
       <div className="splash-content">
-        <BrandCompassIcon theme={theme} size={52} />
+        <BrandIcon size={52} />
         <h1>URIEL</h1>
         <p>My Digital Assistant · free and open source</p>
         {autoAdvanceMs > 0 && <div className="splash-progress" aria-hidden="true"><span style={{ ['--splash-ms' as string]: `${autoAdvanceMs}ms` }} /></div>}

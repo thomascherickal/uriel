@@ -2,7 +2,7 @@ import { describe, expect, it, vi, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AppErrorBoundary } from '../../components/common/AppErrorBoundary';
-import { BrandCompassIcon } from '../../components/common/BrandCompassIcon';
+import { BrandIcon } from '../../components/common/BrandIcon';
 import { TreeNodeCard } from '../../components/common/TreeNodeCard';
 
 function Boom({ value }: { value: unknown }): never {
@@ -33,11 +33,11 @@ describe('common components', () => {
     vi.unstubAllGlobals();
   });
 
-  it('switches compass icon by theme and size', () => {
-    const { rerender } = render(<BrandCompassIcon theme="dark" />);
-    expect(screen.getByAltText(/compass/i)).toHaveAttribute('src', '/icons/icon-dark.svg');
-    rerender(<BrandCompassIcon theme="light" size={20} className="x" />);
-    expect(screen.getByAltText(/compass/i)).toHaveAttribute('src', '/icons/icon-light.svg');
+  it('switches app icon by theme and size', () => {
+    const { rerender } = render(<BrandIcon />);
+    expect(screen.getByAltText(/uriel icon/i)).toHaveAttribute('src', '/icons/icon.svg');
+    rerender(<BrandIcon size={20} className="x" />);
+    expect(screen.getByAltText(/uriel icon/i)).toHaveAttribute('src', '/icons/icon.svg');
   });
 
   it('toggles TreeNodeCard with optional parts', async () => {

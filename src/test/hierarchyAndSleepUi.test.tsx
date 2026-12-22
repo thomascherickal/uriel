@@ -8,8 +8,8 @@ import { SleepTimerView } from '../components/sleep/SleepTimerView';
 import { SleepReminderBanner } from '../components/sleep/SleepReminderBanner';
 import { createDefaultSleepTimer } from '../services/sleepTimer';
 
-describe('Hierarchical Tree UI, Theme Compass Icon, and Sleep Timer', () => {
-  it('renders hierarchical sidebar with theme-reactive compass icon', async () => {
+describe('Hierarchical Tree UI, App Icon, and Sleep Timer', () => {
+  it('renders hierarchical sidebar with the app icon', async () => {
     const user = userEvent.setup();
     const { rerender } = render(
       <AppSidebar
@@ -17,7 +17,7 @@ describe('Hierarchical Tree UI, Theme Compass Icon, and Sleep Timer', () => {
         onSelectScreen={vi.fn()} onInstallPwa={vi.fn()} onToggleTheme={vi.fn()} onLockVault={vi.fn()}
       />
     );
-    expect(screen.getByAltText(/Uriel compass icon/i)).toHaveAttribute('src', '/icons/icon-dark.svg');
+    expect(screen.getByAltText(/Uriel icon/i)).toHaveAttribute('src', '/icons/icon.svg');
     await user.click(screen.getByRole('button', { name: /Goals & Health/i }));
     expect(screen.queryByRole('button', { name: /Sleep Timer/i })).not.toBeInTheDocument();
 
@@ -27,7 +27,7 @@ describe('Hierarchical Tree UI, Theme Compass Icon, and Sleep Timer', () => {
         onSelectScreen={vi.fn()} onInstallPwa={vi.fn()} onToggleTheme={vi.fn()} onLockVault={vi.fn()}
       />
     );
-    expect(screen.getByAltText(/Uriel compass icon/i)).toHaveAttribute('src', '/icons/icon-light.svg');
+    expect(screen.getByAltText(/Uriel icon/i)).toHaveAttribute('src', '/icons/icon.svg');
   });
 
   it('expands CommandDashboard tree sub-cards and SleepTimerView controls', async () => {
@@ -39,7 +39,7 @@ describe('Hierarchical Tree UI, Theme Compass Icon, and Sleep Timer', () => {
 
     const onSleepChange = vi.fn();
     const sleepCfg = createDefaultSleepTimer();
-    render(<SleepTimerView config={sleepCfg} theme="dark" onChange={onSleepChange} />);
+    render(<SleepTimerView config={sleepCfg} onChange={onSleepChange} />);
     await user.click(screen.getByRole('button', { name: /Mark Winding Down/i }));
     expect(onSleepChange).toHaveBeenCalledTimes(1);
 

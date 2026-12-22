@@ -57,11 +57,11 @@ describe('App shell fallbacks', () => {
     expect(props.ScreenPersistenceBar.statusMessage).toBeNull();
   });
 
-  it('keeps favicons in sync with the theme and defaults a cleared review time to 16:00', () => {
-    document.head.innerHTML = '<link rel="icon" href="x"><link rel="apple-touch-icon" href="y">';
+  it('keeps one app icon in both themes and defaults a cleared review time to 16:00', () => {
+    document.head.innerHTML = '<link rel="icon" href="/icons/icon.svg">';
     render(<App />);
     call('TopbarActions', 'onToggleTheme');
-    expect(document.querySelector<HTMLLinkElement>('link[rel="icon"]')!.href).toContain('/icons/icon-light.svg');
+    expect(document.querySelector<HTMLLinkElement>('link[rel="icon"]')!.href).toContain('/icons/icon.svg');
     act(() => setState()((s) => ({ ...s, dailySchedule: { ...s.dailySchedule, reviewTimeOfDay: undefined } })));
     call('useRhythmTimers', 'onTriggerCheckIn', 'review');
     expect(props.DailyCheckInModal.scheduledTime).toBe('16:00');
