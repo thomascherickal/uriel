@@ -2,16 +2,16 @@
   "name": "Uriel — My Digital Assistant",
   "short_name": "Uriel",
   "description": "Uriel — My Digital Assistant (uriel-my-digital-assistant): encrypted PWA with 2-level Project Explorer, 108 MCP connectors, 13 AI providers, manual scheduling, and Sleep Timer.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0B0F17",
   "theme_color": "#0B0F17",
   "categories": ["productivity", "utilities", "lifestyle"],
   "icons": [
-    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }

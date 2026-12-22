@@ -22,7 +22,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ theme, onToggleTheme
     return () => { window.removeEventListener('keydown', onKey); window.clearTimeout(timer); };
   }, [autoAdvanceMs, onContinue]);
 
-  const art = theme === 'light' ? '/splash/splash-light.svg' : '/splash/splash-dark.svg';
+  const art = `${import.meta.env.BASE_URL}splash/splash-${theme === 'light' ? 'light' : 'dark'}.svg`;
   const altText = theme === 'light'
     ? 'A crimson and black compass rose over grey hills in a pale dawn sky'
     : 'A gold compass rose rising over dark mountains under a starry sky';

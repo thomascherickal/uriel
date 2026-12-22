@@ -7,7 +7,7 @@ interface BrandIconProps {
 
 export const BrandIcon: React.FC<BrandIconProps> = ({ size = 38, className = '' }) => (
   <img
-    src="/icons/icon.svg"
+    src={`${import.meta.env.BASE_URL}icons/icon.svg`}
     alt="Uriel icon"
     width={size}
     height={size}
