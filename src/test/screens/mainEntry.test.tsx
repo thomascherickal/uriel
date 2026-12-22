@@ -52,6 +52,15 @@ describe('main entry', () => {
     expect(localStorage.getItem('keep')).toBe('1');
   });
 
+  it('skips the service worker inside the installed app', async () => {
+    Object.defineProperty(navigator, 'serviceWorker', { value: sw, configurable: true });
+    vi.stubGlobal('isTauri', true);
+    await boot();
+    expect(sw.register).not.toHaveBeenCalled();
+    expect(sw.getRegistrations).not.toHaveBeenCalled();
+    expect(dom.render).toHaveBeenCalled();
+  });
+
   it('ignores service worker lookup failures in dev', async () => {
     Object.defineProperty(navigator, 'serviceWorker', { value: sw, configurable: true });
     sw.getRegistrations.mockRejectedValue(new Error('blocked'));

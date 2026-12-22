@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const MAX_LINES = 100;
 const EXTENSIONS = new Set(['.js', '.mjs', '.ts', '.tsx', '.css']);
-const IGNORE_DIRS = new Set(['node_modules', 'dist', 'coverage', '.git']);
+const IGNORE_DIRS = new Set(['node_modules', 'dist', 'coverage', '.git', 'target', 'gen']);
 
 function walk(dir, results = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

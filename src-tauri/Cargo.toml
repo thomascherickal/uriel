@@ -1,0 +1,16 @@
+[package]
+name = "uriel"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Uriel, a free local-first personal assistant"
+
+[lib]
+name = "uriel_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
