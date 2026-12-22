@@ -4,6 +4,7 @@ import type { SaturdayReview, SupervisorState } from '../types';
 import { buildProgressReportJson, buildProgressReportMarkdown, computeCompositeScore } from '../services/supervisorState';
 import { resolveWorkspaceCustomization } from '../services/customization/mutators';
 import { SaturdayLedgerCard } from './SaturdayLedgerCard';
+import { weeklyDraft } from '../services/insights/habitInsights';
 
 interface SaturdayReportProps {
   state: SupervisorState;
@@ -72,6 +73,7 @@ export const SaturdayReport: React.FC<SaturdayReportProps> = ({ state, onAddRevi
             ))}
           </div>
           <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <button type="button" className="btn btn-sm" onClick={() => { const d = weeklyDraft(state); setWins(d.wins); setBlockers(d.blockers); }}>Fill from the last 7 days</button>
             <div className="field"><label>Key Wins This Week</label><textarea className="textarea" value={wins} onChange={(e) => setWins(e.target.value)} /></div>
             <div className="field"><label>Blockers &amp; Slippage Audit</label><textarea className="textarea" value={blockers} onChange={(e) => setBlockers(e.target.value)} /></div>
             <div className="field"><label>Next Week&apos;s Saturday Goal Commitments</label><textarea className="textarea" value={nextWeekTargets} onChange={(e) => setNextWeekTargets(e.target.value)} /></div>

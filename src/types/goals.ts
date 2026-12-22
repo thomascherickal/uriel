@@ -61,6 +61,8 @@ export interface TimeBlock {
   pillar: string;
   frequency?: FrequencyCadence;
   maxDurationMinutes?: number;
+  /** Set on blocks from the Today Planner, which are removed once that day is over. */
+  plannedFor?: string;
   locked?: boolean;
   done?: boolean;
 }
