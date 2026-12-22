@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import type { ScreenKey, SupervisorState } from './types';
+import type { ScreenKey } from './types';
 import { createBlankSupervisorState, createThomasDefaultState } from './data/presets';
 import { recordCheckInCompletion, recordDailyReviewCompletion, snoozeSchedule } from './services/scheduler';
 import { acknowledgeSleepReminder, createDefaultSleepTimer, snoozeSleepReminder } from './services/sleepTimer';
-import { syncGlobalTimings } from './services/timingSync';
+import { useUndoableState } from './hooks/useUndoableState';
+import { AUTOSAVE_PAUSED, useSafeguards } from './hooks/useSafeguards';
 import { resolveWorkspaceCustomization } from './services/customization/mutators';
 import { getLabelForTarget, getSliceKeyForTarget, resolveTargetForScreen, type ExplorerNodeTarget } from './services/explorerTree';
 import { createVaultActionHandlers } from './hooks/useVaultActions';
@@ -26,8 +27,7 @@ import { ShortcutsModal, useGlobalShortcuts } from './components/common/Shortcut
 interface BeforeInstallPromptEvent extends Event { prompt: () => Promise<void>; }
 
 export const App: React.FC = () => {
-  const [state, setRawState] = useState<SupervisorState>(() => (import.meta.env.MODE === 'test' ? createThomasDefaultState() : createBlankSupervisorState()));
-  const setState: React.Dispatch<React.SetStateAction<SupervisorState>> = useCallback((u) => setRawState((p) => syncGlobalTimings(p, typeof u === 'function' ? u(p) : u)), []);
+  const { state, edits, canUndo, setState, replaceState, undo } = useUndoableState(() => (import.meta.env.MODE === 'test' ? createThomasDefaultState() : createBlankSupervisorState()));
   const [target, setTarget] = useState<ExplorerNodeTarget>(() => (import.meta.env.MODE === 'test' ? { kind: 'overview' } : { kind: 'wizard' }));
   const [focusOverride, setFocusMinutes] = useState<number | null>(null);
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
@@ -41,7 +41,8 @@ export const App: React.FC = () => {
 
   const flashStatus = (msg: string) => { setStatusMessage(msg); window.setTimeout(() => setStatusMessage((c) => (c === msg ? null : c)), 4000); };
   const setScreen = useCallback((s: ScreenKey) => setTarget(resolveTargetForScreen(s, state)), [state]);
-  const auth = useVaultReload(setState, setScreen, setLastSavedAt, flashStatus);
+  const auth = useVaultReload(replaceState, setScreen, setLastSavedAt, flashStatus);
+  const guard = useSafeguards({ state, edits, auth, replaceState, onSaved: setLastSavedAt });
   const actions = createVaultActionHandlers({ account: auth.account, legacyPassword: auth.legacyPassword, state, setState, setLastSavedAt, flashStatus });
   const ai = useAssistantAndVoice({ state, activeScreen, setState, setTarget, setFocusMinutes, saveSlice: actions.saveSlice, flashStatus });
   const toggleTheme = () => setState((s) => ({ ...s, theme: s.theme === 'dark' ? 'light' : 'dark' }));
@@ -58,8 +59,7 @@ export const App: React.FC = () => {
     window.addEventListener('beforeinstallprompt', onInstall);
     return () => window.removeEventListener('beforeinstallprompt', onInstall);
   }, []);
-  const { showShortcuts, setShowShortcuts } = useGlobalShortcuts(ai.setShowPalette, ai.setShowAssistant);
-
+  const { showShortcuts, setShowShortcuts } = useGlobalShortcuts(ai.setShowPalette, ai.setShowAssistant, undo);
   const handleTrigger = useCallback((mode: 'checkin' | 'review') => setCheckInMode((cur) => cur ?? mode), []);
   const { showSleepBanner, inSleepWindow } = useRhythmTimers({ active: auth.started && !auth.showReloadModal, schedule: activeSchedule, sleepTimer: activeSleep, onTriggerCheckIn: handleTrigger });
 
@@ -71,7 +71,7 @@ export const App: React.FC = () => {
 
   return (
     <div className={`app-shell ${dimClass}`}>
-      {auth.showReloadModal && <VaultReloadModal ownerEmail={auth.account.email} hasStoreVaultFile={auth.hasStoreVault} hasIndexedDbSnapshot={auth.hasIdbVault} savedAt={auth.storedSavedAt} busy={auth.reloadBusy} error={auth.reloadError} needsLegacyPassword={auth.needsLegacyPassword} onApproveStoreVault={(p) => void auth.approveReload('store', p)} onApproveIndexedDb={(p) => void auth.approveReload('idb', p)} onApproveDiskFile={(p) => void auth.approveReload('disk', p)} onApproveCreateVault={() => void auth.approveCreateVault()} onDeclineStartFresh={() => auth.setShowReloadModal(false)} />}
+      {auth.showReloadModal && <VaultReloadModal ownerEmail={auth.account.email} hasStoreVaultFile={auth.hasStoreVault} hasIndexedDbSnapshot={auth.hasIdbVault} savedAt={auth.storedSavedAt} busy={auth.reloadBusy} error={auth.reloadError} needsLegacyPassword={auth.needsLegacyPassword} onApproveStoreVault={(p) => void auth.approveReload('store', p)} onApproveIndexedDb={(p) => void auth.approveReload('idb', p)} onApproveDiskFile={(p) => void auth.approveReload('disk', p)} onApproveCreateVault={() => void auth.approveCreateVault()} onDeclineStartFresh={() => { guard.pause(); auth.setShowReloadModal(false); }} />}
       {checkInMode && <DailyCheckInModal scheduledTime={checkInMode === 'review' ? (activeSchedule.reviewTimeOfDay ?? '16:00') : activeSchedule.timeOfDay} snoozeMinutes={activeSchedule.snoozeMinutes} projects={state.projects} quotas={state.weeklyQuotas} habits={state.habits} onComplete={({ projects, quotas, habits, summary, goalsUpdatedCount }) => { setState((s) => ({ ...s, projects, weeklyQuotas: quotas, habits, dailySchedule: checkInMode === 'review' ? recordDailyReviewCompletion(s.dailySchedule, summary, goalsUpdatedCount) : recordCheckInCompletion(s.dailySchedule, summary, goalsUpdatedCount) })); setCheckInMode(null); flashStatus(checkInMode === 'review' ? '4:00 PM Daily Review saved!' : '10:00 AM Daily Check-In saved!'); }} onSnooze={() => { setState((s) => ({ ...s, dailySchedule: snoozeSchedule(s.dailySchedule) })); setCheckInMode(null); }} onDismiss={() => setCheckInMode(null)} />}
       {showShortcuts && <ShortcutsModal onClose={() => setShowShortcuts(false)} />}
       {ai.showPalette && <CommandPaletteModal onClose={() => ai.setShowPalette(false)} onExecute={ai.runCmd} onAskAi={ai.openAiWith} />}
@@ -86,7 +86,7 @@ export const App: React.FC = () => {
         </header>
         <div className="stage-body">
           {showSleepBanner && <SleepReminderBanner config={activeSleep} onSnooze={() => setState((s) => ({ ...s, sleepTimer: snoozeSleepReminder(s.sleepTimer ?? createDefaultSleepTimer()) }))} onAcknowledge={() => { setState((s) => ({ ...s, sleepTimer: acknowledgeSleepReminder(s.sleepTimer ?? createDefaultSleepTimer()) })); flashStatus('Good night — sleep wind-down acknowledged.'); }} onOpenSettings={() => setTarget({ kind: 'sleep' })} />}
-          <ScreenPersistenceBar screenKey={activeScreen} screenLabel={activeLabel} lastSavedAt={lastSavedAt} statusMessage={statusMessage} onSaveSlice={actions.saveSlice} onLoadSlice={actions.loadSlice} onResetSlice={actions.resetSlice} onExportDiskVault={actions.exportDisk} onImportDiskVault={() => void actions.importDisk(false)} />
+          <ScreenPersistenceBar screenKey={activeScreen} screenLabel={activeLabel} lastSavedAt={lastSavedAt} statusMessage={statusMessage ?? (guard.paused ? AUTOSAVE_PAUSED : null)} canUndo={canUndo} onUndo={undo} onSaveSlice={(k) => { guard.resume(); void actions.saveSlice(k); }} onLoadSlice={actions.loadSlice} onResetSlice={actions.resetSlice} onExportDiskVault={actions.exportDisk} onImportDiskVault={() => void actions.importDisk(false)} />
           <DetailPaneRouter target={target} state={state} focusMinutes={focusOverride ?? custom.focusSprintMinutes} canInstallPwa={Boolean(installEvent)} onSelectTarget={setTarget} onChangeState={setState} onAskAi={ai.openAiWith} onRunCheckInNow={() => setCheckInMode('checkin')} onInstallPwa={promptInstall} onWizardDone={() => { setTarget({ kind: 'overview' }); flashStatus('6-Phase Setup applied!'); }} onPushGist={actions.pushGist} onPullAndMergeGist={actions.pullAndMergeGist} onMergeLocalDiskFile={() => actions.importDisk(true)} />
         </div>
       </main>

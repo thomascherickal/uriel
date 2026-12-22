@@ -24,6 +24,12 @@ An installable, pure client-side Progressive Web App (PWA) featuring a wide 2-le
   - Every provider starts disconnected. Explicit per-provider consent, keys kept on your device, model dropdowns auto-populated from live provider endpoints with a verified fallback catalog, plus an offline deterministic supervisor engine.
 - **Saturday Goal-Setting & Progress Reports**:
   - Weekly pillar adherence scoring, Saturday commitments ledger, and export to **Markdown (`.md`)**, **JSON (`.json`)**, and **Print / PDF**.
+- **Autosave and Undo**:
+  - Changes are saved a moment after you make them. `Ctrl/⌘ + Z` or the Undo button takes back up to 20 changes. If you skip the reload on start, autosave stays off until you press Save, so your saved vault is not overwritten.
+- **Daily and Weekly Reset**:
+  - Habit counters, time blocks and quotas reset when their day, week, fortnight or month ends, and the finished day is kept in history.
+- **Focus Timer**:
+  - The timer follows the clock, so a background tab loses no time. A finished sprint is credited, chimes, notifies you and starts the break.
 - **Focus Insights**:
   - The Focus Cockpit charts the last 7 days of focus minutes and shows your session count, average distractions, top target and current daily streak.
 - **Keyboard Shortcuts**:

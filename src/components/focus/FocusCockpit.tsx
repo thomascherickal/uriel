@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import type { SupervisorState } from '../../types';
 import { completeFocusSession } from '../../services/focusEngine';
+import { resolveWorkspaceCustomization } from '../../services/customization/mutators';
 import { SlippageRadarCard } from './SlippageRadarCard';
 import { FocusTimerCard } from './FocusTimerCard';
 import { FocusInsightsCard } from './FocusInsightsCard';
@@ -33,6 +34,7 @@ export const FocusCockpit: React.FC<FocusCockpitProps> = ({
           projects={state.projects}
           habits={state.habits}
           initialMinutes={initialMinutes}
+          breakMinutes={resolveWorkspaceCustomization(state).breakMinutes}
           selectedTargetKey={targetKey}
           onSelectTargetKey={setTargetKey}
           onCompleteSession={(payload) =>

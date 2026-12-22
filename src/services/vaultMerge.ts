@@ -7,6 +7,7 @@ import type {
   SupervisorState,
   WeeklyQuota,
 } from '../types';
+import { dayOf, mergeHistory, rolloverState } from './rollover';
 
 function unionById<T extends { id: string }>(
   local: T[],
@@ -63,9 +64,13 @@ function mergeQuotas(local: WeeklyQuota[], remote: WeeklyQuota[]): WeeklyQuota[]
 }
 
 export function mergeVaultStates(
-  local: SupervisorState,
-  remote: SupervisorState
+  localState: SupervisorState,
+  remoteState: SupervisorState
 ): SupervisorState {
+  // Bring both copies to the same day first, so yesterday's counts cannot win over today's.
+  const day = [dayOf(localState), dayOf(remoteState)].sort()[1];
+  const local = rolloverState(localState, day);
+  const remote = rolloverState(remoteState, day);
   const newest = remote.updatedAt > local.updatedAt ? remote : local;
   const saturdayReviews = unionById<SaturdayReview>(
     local.saturdayReviews,
@@ -87,5 +92,7 @@ export function mergeVaultStates(
     weeklyQuotas: mergeQuotas(local.weeklyQuotas, remote.weeklyQuotas),
     saturdayReviews,
     focusSessions,
+    progressDay: day,
+    history: mergeHistory(local.history, remote.history),
   };
 }
