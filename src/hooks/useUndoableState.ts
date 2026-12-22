@@ -23,7 +23,8 @@ export function useUndoableState(init: () => SupervisorState) {
       const next = resolve(b.state, u);
       // Saving only stamps the time, which is not an edit worth undoing.
       if (sameData(b.state, next)) return { ...b, state: next };
-      const state = syncGlobalTimings(b.state, next);
+      // The edit time decides which copy is newer when two devices are merged.
+      const state = { ...syncGlobalTimings(b.state, next), updatedAt: new Date(now).toISOString() };
       const past = now - b.at < GROUP_MS && b.past.length ? b.past : [...b.past, b.state].slice(-UNDO_LIMIT);
       return { state, past, at: now, edits: b.edits + 1 };
     });
