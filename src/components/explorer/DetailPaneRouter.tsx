@@ -17,6 +17,8 @@ import { QuotasEditorCard } from '../views/QuotasEditorCard';
 import { InboxView } from '../views/InboxView';
 import { FocusCockpit } from '../focus/FocusCockpit';
 import { HabitsView } from '../HabitsView';
+import { StreakCard } from '../habits/StreakCard';
+import { PlanTodayCard } from '../planner/PlanTodayCard';
 import { SleepTimerView } from '../sleep/SleepTimerView';
 import { SaturdayReport } from '../SaturdayReport';
 import { SchedulerView } from '../SchedulerView';
@@ -58,10 +60,10 @@ export const DetailPaneRouter: React.FC<DetailPaneRouterProps> = (props) => {
       return proj ? <GoalProjectCard proj={proj} onPatchProject={(p) => onChangeState((s) => updateProjectInState(s, proj.id, p))} onToggleMilestone={(m) => onChangeState((s) => toggleMilestoneInState(s, proj.id, m))} onPatchMilestone={(m, p) => onChangeState((s) => updateMilestoneInState(s, proj.id, m, p))} onDeleteMilestone={(m) => onChangeState((s) => deleteMilestoneInState(s, proj.id, m))} onAddMilestone={(t) => onChangeState((s) => addMilestoneInState(s, proj.id, t))} /> : null;
     }
     case 'quotas': return <QuotasEditorCard quotas={state.weeklyQuotas} onIncrement={(id) => onChangeState((s) => incrementQuotaInState(s, id))} onPatch={(id, p) => onChangeState((s) => updateQuotaInState(s, id, p))} />;
-    case 'habits': return <HabitsView habits={state.habits} onChange={(habits) => onChangeState((s) => ({ ...s, habits }))} />;
+    case 'habits': return <><StreakCard state={state} /><HabitsView habits={state.habits} onChange={(habits) => onChangeState((s) => ({ ...s, habits }))} /></>;
     case 'sleep': return <SleepTimerView config={state.sleepTimer ?? createDefaultSleepTimer()} theme={state.theme} onChange={(sleepTimer) => onChangeState((s) => ({ ...s, sleepTimer }))} />;
     case 'scheduler': return <SchedulerView schedule={state.dailySchedule ?? createDefaultDailySchedule()} onChange={(dailySchedule) => onChangeState((s) => ({ ...s, dailySchedule }))} onRunNow={onRunCheckInNow} />;
-    case 'day-blocks': return <ManualDayBlocksCard blocks={state.timeBlocks} onAdd={(b) => onChangeState((s) => addTimeBlockInState(s, b))} onUpdate={(id, p) => onChangeState((s) => updateTimeBlockInState(s, id, p))} onDelete={(id) => onChangeState((s) => deleteTimeBlockInState(s, id))} />;
+    case 'day-blocks': return <><PlanTodayCard state={state} onAccept={(blocks) => onChangeState((s) => blocks.reduce(addTimeBlockInState, s))} /><ManualDayBlocksCard blocks={state.timeBlocks} onAdd={(b) => onChangeState((s) => addTimeBlockInState(s, b))} onUpdate={(id, p) => onChangeState((s) => updateTimeBlockInState(s, id, p))} onDelete={(id) => onChangeState((s) => deleteTimeBlockInState(s, id))} /></>;
     case 'saturday': return <SaturdayReport state={state} onAddReview={(rev) => onChangeState((s) => addSaturdayReviewInState(s, rev))} />;
     case 'ai-provider': return <SingleAiProviderCard state={state} providerId={target.providerId} onChangeProviders={(aiProviders) => onChangeState((s) => ({ ...s, aiProviders, mcpConnectors: syncMcpPermissionsForConnectedAi(aiProviders, s.mcpConnectors) }))} />;
     case 'mcp-permissions': return <McpPermissionsSingleCard providers={state.aiProviders} connectors={state.mcpConnectors} onChange={(mcpConnectors) => onChangeState((s) => ({ ...s, mcpConnectors }))} />;

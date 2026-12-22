@@ -28,6 +28,10 @@ An installable, pure client-side Progressive Web App (PWA) featuring a wide 2-le
   - Changes are saved a moment after you make them. `Ctrl/⌘ + Z` or the Undo button takes back up to 20 changes. If you skip the reload on start, autosave stays off until you press Save, so your saved vault is not overwritten.
 - **Daily and Weekly Reset**:
   - Habit counters, time blocks and quotas reset when their day, week, fortnight or month ends, and the finished day is kept in history.
+- **Today Planner**:
+  - "Plan my day" on Manual Day Blocks fits your riskiest milestones and unfinished habits into free working time, around existing blocks, with breaks. If your day is already blocked out, it can plan inside the unlocked blocks instead. You choose what to add.
+- **Streaks and Weekly Draft**:
+  - Habit streaks (with one rest day in seven), a 12-week heatmap, and a Saturday review filled from the last 7 days.
 - **Focus Timer**:
   - The timer follows the clock, so a background tab loses no time. A finished sprint is credited, chimes, notifies you and starts the break.
 - **Focus Insights**:

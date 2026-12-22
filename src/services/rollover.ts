@@ -55,6 +55,6 @@ export function rolloverState(state: SupervisorState, today = getLocalDateKey(ne
     history: worked ? mergeHistory(state.history, [record]) : state.history,
     habits: state.habits.map((h) => (ended(h.frequency ?? 'daily') ? { ...h, currentValue: 0 } : h)),
     weeklyQuotas: state.weeklyQuotas.map((q) => (ended(q.frequency ?? 'weekly') ? { ...q, completedThisWeek: 0 } : q)),
-    timeBlocks: state.timeBlocks.map((b) => (b.done && ended(b.frequency ?? 'daily') ? { ...b, done: false } : b)),
+    timeBlocks: state.timeBlocks.filter((b) => !b.plannedFor || b.plannedFor >= today).map((b) => (b.done && ended(b.frequency ?? 'daily') ? { ...b, done: false } : b)),
   };
 }
