@@ -2,6 +2,7 @@ import type { DailyHabit, ScreenKey, SupervisorState } from '../types';
 import type { CommandAction } from './commandParser';
 import { incrementQuotaInState } from './supervisorState';
 import { addCapturedMilestone, logHabit } from './capture';
+import { toggledTheme } from '../data/themes';
 
 export interface CommandExecutionResult {
   nextState: SupervisorState;
@@ -26,9 +27,11 @@ export function executeCommandAction(
       return { nextState: state, navigateTo: action.screen, message: action.preview };
     case 'toggle-theme':
       return {
-        nextState: { ...state, theme: state.theme === 'dark' ? 'light' : 'dark' },
+        nextState: { ...state, theme: toggledTheme(state.theme) },
         message: 'Theme switched',
       };
+    case 'set-theme':
+      return { nextState: { ...state, theme: action.theme }, message: `${action.theme} theme on` };
     case 'save-vault':
       return { nextState: state, triggerSave: true, message: 'Saving encrypted vault...' };
     case 'log-skips':

@@ -5,7 +5,7 @@ export type VoiceRouteResult =
   | { kind: 'confirm'; action: CommandAction; transcript: string }
   | { kind: 'ask-ai'; question: string; transcript: string };
 
-const SAFE_AUTO_EXECUTE = new Set<CommandAction['type']>(['navigate', 'toggle-theme']);
+const SAFE_AUTO_EXECUTE = new Set<CommandAction['type']>(['navigate', 'toggle-theme', 'set-theme']);
 
 export function routeVoiceTranscript(transcript: string): VoiceRouteResult {
   const trimmed = transcript.trim();

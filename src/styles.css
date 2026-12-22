@@ -1,4 +1,6 @@
 @import './styles/tokens.css';
+@import './styles/themes.css';
+@import './styles/themesBold.css';
 @import './styles/accents.css';
 @import './styles/base.css';
 @import './styles/shell.css';

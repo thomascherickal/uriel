@@ -1,4 +1,5 @@
 import type { SupervisorState } from '../../types';
+import { isDarkTheme } from '../../data/themes';
 
 export interface StandaloneAppConfig {
   appName: string;
@@ -17,8 +18,8 @@ export function createDefaultStandaloneConfig(
   return {
     appName: `${firstName}'s Uriel`,
     shortName: 'Supervisor',
-    themeColor: state.theme === 'dark' ? '#0B0F17' : '#D9DDE3',
-    backgroundColor: state.theme === 'dark' ? '#0B0F17' : '#D9DDE3',
+    themeColor: isDarkTheme(state.theme) ? '#0B0F17' : '#D9DDE3',
+    backgroundColor: isDarkTheme(state.theme) ? '#0B0F17' : '#D9DDE3',
     startUrl: originUrl,
     includeGmailDigest: true,
   };

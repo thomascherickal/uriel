@@ -18,6 +18,7 @@ const EXAMPLES = [
   'focus 25m',
   'go mcp',
   'toggle theme',
+  'theme techno',
   'save vault',
 ];
 

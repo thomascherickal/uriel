@@ -1,4 +1,4 @@
-export type ThemeMode = 'dark' | 'light';
+export type ThemeMode = 'light' | 'dark' | 'playful' | 'professional' | 'artistic' | 'techno';
 
 export type FrequencyCadence =
   | 'once'

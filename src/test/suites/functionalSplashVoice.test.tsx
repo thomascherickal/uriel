@@ -44,7 +44,7 @@ describe('Functional Tests — Splash Screen, Plain Vault, Voice Guard & Cmd+K A
         theme="dark" aiProviders={state.aiProviders}
         pendingVoiceAction={{ type: 'log-skips', amount: 150, preview: 'Log +150 skips' }}
         onOpenPalette={vi.fn()} onOpenAssistant={vi.fn()} onVoiceTranscript={vi.fn()}
-        onVoiceError={vi.fn()} onConfirmVoice={onConfirm} onCancelVoice={onCancel} onToggleTheme={vi.fn()}
+        onVoiceError={vi.fn()} onConfirmVoice={onConfirm} onCancelVoice={onCancel} onToggleTheme={vi.fn()} onSetTheme={vi.fn()}
       />
     );
     expect(screen.getByText(/Voice: Log \+150 skips/i)).toBeInTheDocument();
