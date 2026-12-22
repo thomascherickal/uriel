@@ -48,12 +48,9 @@ export async function userId(email: string): Promise<string> {
   return Array.from(new Uint8Array(digest).slice(0, 16), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-
-/** 16 characters from 32, shown in groups of four (80 random bits). */
-export function newRecoveryCode(): string {
-  const chars = Array.from(bytes(16), (b) => CODE_ALPHABET[b % 32]).join('');
-  return chars.match(/.{4}/g)!.join('-');
+/** Eight random digits. Values past the last full block are redrawn, so every digit is equally likely. */
+export function newResetPin(): string {
+  let digits = '';
+  while (digits.length < 8) digits += Array.from(bytes(8), (b) => (b < 250 ? String(b % 10) : '')).join('');
+  return digits.slice(0, 8);
 }
-
-export const normalizeCode = (code: string) => code.toUpperCase().replace(/[^A-Z0-9]/g, '');

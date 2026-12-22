@@ -20,34 +20,34 @@ async function wrongPin() {
 }
 
 describe('sign-in screens', () => {
-  it('sets up the first user, shows the recovery code, then the app', async () => {
+  it('sets up the first user, shows the reset PIN, then the app', async () => {
     useFakeDevice();
     vi.spyOn(migrate, 'migratePlainData').mockRejectedValue(new Error('kept old data'));
     render(<AuthGate><p>the app</p></AuthGate>);
     await screen.findByRole('form', { name: 'Set up your PIN' });
     expect(isProtected()).toBe(true);
-    type('Email', 'a@b.co'); type('New 4-digit PIN', '12a34'); type('Repeat PIN', '1111');
+    type('Email', 'a@b.co'); type('New 8-digit PIN', '1234a567'); type('Repeat PIN', '11111111');
     press('Set up your PIN');
     expect(await screen.findByRole('alert')).toHaveTextContent('do not match');
-    type('New 4-digit PIN', '1234'); type('Repeat PIN', '1234');
+    type('New 8-digit PIN', '12345678'); type('Repeat PIN', '12345678');
     press('Set up your PIN');
-    fireEvent.click(await screen.findByRole('link', { name: 'Email it to myself' }, slow));
-    press('I have saved the code');
+    expect(await screen.findByText('Your secret reset PIN', {}, slow)).toBeInTheDocument();
+    press('I have written it down');
     expect(screen.getByText('the app')).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent('kept old data');
   }, 20_000);
   it('signs an existing user in, and offers reset and new user', async () => {
     useFakeDevice();
-    await createAccount('a@b.co', '1234');
+    await createAccount('a@b.co', '12345678');
     requireSignIn(false);
     render(<AuthGate><p>the app</p></AuthGate>);
     await screen.findByRole('form', { name: 'Sign in' });
     press('Forgot PIN?');
-    type('Email', 'a@b.co'); type(/Recovery code/, 'WRONG'); type('New 4-digit PIN', '1111'); type('Repeat PIN', '1111');
+    type('Email', 'a@b.co'); type('Secret reset PIN', '00000000'); type('New 8-digit PIN', '11111111'); type('Repeat PIN', '11111111');
     press('Reset your PIN');
     expect(await screen.findByRole('alert', {}, slow)).toHaveTextContent('does not match');
     press('Back to sign in'); press('Add another user'); press('Back to sign in');
-    type('Email', 'a@b.co'); type('PIN', '1234');
+    type('Email', 'a@b.co'); type('PIN', '12345678');
     press('Sign in');
     expect(await screen.findByText('the app', {}, slow)).toBeInTheDocument();
   }, 20_000);

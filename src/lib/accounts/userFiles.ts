@@ -34,11 +34,18 @@ export async function writeUserFile(id: string, file: UserFile, contents: string
   if (!onDisk && !inBrowser) throw new Error('Could not save your encrypted data on this device.');
 }
 
-export async function hasUsers(): Promise<boolean> {
+/** Ids of every user on this device, on disk or in the browser. */
+export async function listUsers(): Promise<string[]> {
+  let onDisk: string[] = [];
   try {
-    if (isTauri()) return (await invoke<string[]>('list_users')).length > 0;
-    const res = await fetch('/api/users');
-    if (res.ok && ((await res.json()) as string[]).length > 0) return true;
+    if (isTauri()) onDisk = await invoke<string[]>('list_users');
+    else {
+      const res = await fetch('/api/users');
+      if (res.ok) onDisk = (await res.json()) as string[];
+    }
   } catch { /* no local server: the browser list below decides */ }
-  return (await listIndexedDbKeys().catch(() => [])).some((k) => k.startsWith('users/'));
+  const inBrowser = (await listIndexedDbKeys().catch(() => [])).filter((k) => k.startsWith('users/')).map((k) => k.split('/')[1]);
+  return [...new Set([...onDisk, ...inBrowser])];
 }
+
+export const hasUsers = async () => (await listUsers()).length > 0;

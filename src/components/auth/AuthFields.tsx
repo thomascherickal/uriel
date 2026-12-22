@@ -5,7 +5,7 @@ export const Field: React.FC<{ label: string; value: string; onChange: (v: strin
     {label}
     <input
       className="input" required value={value} autoComplete={autoComplete ?? 'off'}
-      type={pin ? 'password' : type ?? 'text'} inputMode={pin ? 'numeric' : undefined} maxLength={pin ? 4 : undefined}
+      type={pin ? 'password' : type} inputMode={pin ? 'numeric' : undefined} maxLength={pin ? 8 : undefined}
       onChange={(e) => onChange(pin ? e.target.value.replace(/\D/g, '') : e.target.value)}
     />
   </label>

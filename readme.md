@@ -9,9 +9,9 @@ An installable, pure client-side Progressive Web App (PWA) featuring a wide 2-le
 ## Key Capabilities
 
 - **Private Sign-In**:
-  - Email and a 4-digit PIN, checked on this device only. Several people can use one computer, each with their own encrypted folder.
-  - At setup you get a recovery code to email to yourself; it resets a forgotten PIN. Without the PIN and the code, data cannot be recovered.
-  - A 4-digit PIN stops casual access. Someone who copies your files can guess it with a script, so keep your computer's own login and disk encryption on.
+  - Email and an 8-digit PIN, checked on this device only. Several people can use one computer, each with their own encrypted folder.
+  - At setup you get a random secret reset PIN to write down; it resets a forgotten PIN. Without your PIN and reset PIN, data cannot be recovered.
+  - PINs stop casual access. Someone who copies your files could still try every 8-digit number with a script, so keep your computer's own login and disk encryption on.
 - **Encrypted Local Vault & Reload-With-Permission**:
   - Everything is stored encrypted (AES-256). Disk exports and sync files are encrypted too. After sign-in, Uriel asks before reloading saved data.
 - **6-Phase Universal Setup Wizard + 250 Role Presets**:

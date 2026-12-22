@@ -19,7 +19,7 @@ describe('encrypted vault', () => {
     const device = useFakeDevice();
     requireSignIn();
     expect(await writeDefaultStoreVault(plain('light'))).toBe(false);
-    await createAccount('a@b.co', '1234');
+    await createAccount('a@b.co', '12345678');
     expect((await readDefaultStoreVault())?.empty).toBe(true);
     expect(await writeDefaultStoreVault(plain('light'))).toBe(true);
     const onDisk = [...device.files.entries()].find(([k]) => k.endsWith('vault.dsv'))![1];
@@ -35,12 +35,12 @@ describe('encrypted vault', () => {
   it('opens a file from another device with that device\'s PIN', async () => {
     useFakeDevice();
     requireSignIn();
-    await createAccount('a@b.co', '1234');
+    await createAccount('a@b.co', '12345678');
     const file = (await sealIfProtected(plain('light'))) as SealedVaultEnvelope;
     expect(await sealIfProtected(file)).toBe(file);
     expect((await openVault(file)).theme).toBe('light');
-    await createAccount('c@d.co', '5678');
-    const ask = vi.fn().mockReturnValueOnce(null).mockReturnValueOnce('0000').mockReturnValueOnce('1234');
+    await createAccount('c@d.co', '56785678');
+    const ask = vi.fn().mockReturnValueOnce(null).mockReturnValueOnce('0000').mockReturnValueOnce('12345678');
     vi.stubGlobal('prompt', ask);
     await expect(unseal(file)).rejects.toThrow('PIN is needed');
     await expect(unseal(file)).rejects.toThrow('did not open');
@@ -53,7 +53,7 @@ describe('encrypted vault', () => {
     const found = await findPlainData();
     expect(found.browserKeys).toEqual(['me@uriel.local']);
     requireSignIn();
-    await createAccount('a@b.co', '1234');
+    await createAccount('a@b.co', '12345678');
     await migratePlainData(found);
     expect(device.files.has('/api/vault')).toBe(false);
     expect(device.stores.get('digital-supervisor-vault-db')!.size).toBe(0);
@@ -70,6 +70,6 @@ describe('encrypted vault', () => {
     vi.stubGlobal('location', { reload });
     await lockAndReload();
     expect(reload).toHaveBeenCalled();
-    await signIn('x@y.co', '1111').catch(() => undefined);
+    await signIn('x@y.co', '11111111').catch(() => undefined);
   });
 });

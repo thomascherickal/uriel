@@ -7,7 +7,7 @@ const TITLES: Record<AuthMode, string> = { login: 'Sign in', create: 'Set up you
 const MAX_TRIES = 5;
 export const COOL_DOWN_MS = 30_000;
 
-interface Props { mode: AuthMode; onMode: (m: AuthMode) => void; onDone: (recovery: { email: string; code: string } | null) => void }
+interface Props { mode: AuthMode; onMode: (m: AuthMode) => void; onDone: (resetCode: string | null) => void }
 
 export const AuthForm: React.FC<Props> = ({ mode, onMode, onDone }) => {
   const [email, setEmail] = useState('');
@@ -30,8 +30,7 @@ export const AuthForm: React.FC<Props> = ({ mode, onMode, onDone }) => {
     e.preventDefault();
     setBusy(true); setError(null);
     try {
-      const recovery = await run();
-      onDone(recovery ? { email: email.trim(), code: recovery } : null);
+      onDone(await run());
     } catch (err) {
       setError((err as Error).message);
       setPin(''); setAgain('');
@@ -50,8 +49,8 @@ export const AuthForm: React.FC<Props> = ({ mode, onMode, onDone }) => {
     <form className="modal-panel" onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }} aria-label={TITLES[mode]}>
       <h1 style={{ fontSize: '1.3rem' }}>{TITLES[mode]}</h1>
       <Field label="Email" type="email" autoComplete="username" value={email} onChange={setEmail} />
-      {mode === 'forgot' && <Field label="Recovery code (from the email you sent yourself)" value={code} onChange={setCode} />}
-      <Field label={mode === 'login' ? 'PIN' : 'New 4-digit PIN'} pin value={pin} onChange={setPin} />
+      {mode === 'forgot' && <Field label="Secret reset PIN" pin value={code} onChange={setCode} />}
+      <Field label={mode === 'login' ? 'PIN' : 'New 8-digit PIN'} pin value={pin} onChange={setPin} />
       {mode !== 'login' && <Field label="Repeat PIN" pin value={again} onChange={setAgain} />}
       {error && <div role="alert" style={{ color: 'var(--accent-crimson)', fontSize: '0.82rem' }}>{error}</div>}
       <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Please wait...' : TITLES[mode]}</button>

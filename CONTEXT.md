@@ -71,11 +71,11 @@ One person on this device, identified by email, with their own encrypted folder.
 _Avoid_: Licence, subscription, cloud account
 
 **PIN**:
-The 4 digits a User chooses to sign in.
+The 8 digits a User chooses to sign in.
 
-**Recovery Code**:
-A code shown once that sets a new PIN without losing data.
-_Avoid_: Password
+**Reset PIN**:
+8 random digits, shown once, that set a new PIN without losing data.
+_Avoid_: Password, recovery email
 
 
 

@@ -48,7 +48,7 @@ describe('when storage fails', () => {
     expect(await findPlainData()).toEqual({ newest: null, browserKeys: [] });
     const device = useFakeDevice();
     requireSignIn();
-    await createAccount('a@b.co', '1234');
+    await createAccount('a@b.co', '12345678');
     const real = device.fetch.getMockImplementation()!;
     device.fetch.mockImplementation(async (url, init) => {
       if (init?.method === 'DELETE') throw new Error('offline');
@@ -59,7 +59,7 @@ describe('when storage fails', () => {
   it('keeps the old data when the encrypted copy cannot be written', async () => {
     useFakeDevice();
     requireSignIn();
-    await createAccount('a@b.co', '1234');
+    await createAccount('a@b.co', '12345678');
     vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('offline'); }));
     vi.stubGlobal('indexedDB', undefined);
     await expect(migratePlainData({ newest: packVault(createBlankSupervisorState(), 'me@uriel.local'), browserKeys: [] })).rejects.toThrow('left as it was');
