@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { Edit3, KeyRound, Plus, ShieldCheck, Trash2 } from 'lucide-react';
-import type { McpConnector, McpRecord } from '../../types';
+import type { McpRecord } from '../../types';
+import { LiveConnectorPanel } from './LiveConnectorPanel';
+import type { GitHubPanelProps } from './GitHubPanel';
 
-interface McpDetailPaneProps {
-  selected: McpConnector;
-  onPatch: (patch: Partial<McpConnector>) => void;
-}
+type McpDetailPaneProps = GitHubPanelProps;
 
-export const McpDetailPane: React.FC<McpDetailPaneProps> = ({ selected, onPatch }) => {
+export const McpDetailPane: React.FC<McpDetailPaneProps> = ({ selected, onPatch, onImportIssues }) => {
   const [newTitle, setNewTitle] = useState('');
   const [newStatus, setNewStatus] = useState('Active');
   const [newPayload, setNewPayload] = useState('');
@@ -42,6 +41,7 @@ export const McpDetailPane: React.FC<McpDetailPaneProps> = ({ selected, onPatch 
           <input type="password" className="input font-mono" value={selected.apiKey} onChange={(e) => onPatch({ apiKey: e.target.value })} placeholder="API Key (Encrypted)" aria-label="MCP API Key" />
         </div>
       </div>
+      <LiveConnectorPanel key={selected.id} selected={selected} onPatch={onPatch} onImportIssues={onImportIssues} />
       <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         <div className="grid-2"><input className="input" value={newTitle} onChange={(e) => setNewTitle(e.target.value)} placeholder={`New ${selected.name} record...`} required /><input className="input" value={newStatus} onChange={(e) => setNewStatus(e.target.value)} placeholder="Status" /></div>
         <div style={{ display: 'flex', gap: 6 }}><input className="input" value={newPayload} onChange={(e) => setNewPayload(e.target.value)} placeholder="Payload / notes..." /><button type="submit" className="btn btn-primary btn-sm" disabled={editingId ? !selected.crudPermissions.update : !selected.crudPermissions.create}><Plus size={14} /> {editingId ? 'Update' : 'Create'}</button></div>
