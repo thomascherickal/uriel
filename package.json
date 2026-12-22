@@ -13,6 +13,7 @@
     "check:lines": "node scripts/check-line-limits.mjs",
     "lint": "node scripts/check-line-limits.mjs && oxlint --deny-warnings src cloud scripts vite.config.ts vitest.config.ts vite-vault-plugin.ts vite-vault-handlers.ts vite-html-partials.ts vite-vault-skeleton.ts vite-ai-cli.ts",
     "build": "npm run lint && tsc && vite build",
+    "tauri": "tauri",
     "app:dev": "tauri dev",
     "app:build": "tauri build",
     "preview": "vite preview --port 4173 --host",
