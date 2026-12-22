@@ -23,7 +23,7 @@ npm run gaps           # lists open gaps in Next_Steps.md, most important first
 
 ## Privacy and security rules
 
-- Never commit passwords, API keys, tokens or a personal `store/vault.dsv`. Only the empty `store/vault.skeleton.dsv` belongs in git.
+- Never commit passwords, API keys, tokens or anyone's personal vault (`store/users/` or `store/vault.dsv`). Only the empty `store/vault.skeleton.dsv` belongs in git.
 - AI providers and MCP connectors stay opt-in: nothing connects or gets permission until the user turns it on.
 - Uriel has no telemetry, and no feature may require payment.
 
