@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AppWindow, ChevronDown, ChevronRight, Download, LogOut, Moon, Sun } from 'lucide-react';
 import type { ScreenKey, ThemeMode } from '../../types';
-import { BrandCompassIcon } from '../common/BrandCompassIcon';
+import { BrandIcon } from '../common/BrandIcon';
 import { NAV_GROUPS, NAV_ITEMS } from './navHierarchy';
 
 export { NAV_ITEMS };
@@ -29,7 +29,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   return (
     <aside className="sidebar no-print" aria-label="Primary navigation">
       <div className="brand-plate">
-        <div className="brand-dial"><BrandCompassIcon theme={theme} size={38} /></div>
+        <div className="brand-dial"><BrandIcon size={38} /></div>
         <div><div className="brand-title">Uriel · Digital Assistant</div><div className="brand-sub">{profileName}</div></div>
       </div>
       <nav className="nav-list">

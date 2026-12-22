@@ -61,7 +61,7 @@ jobs:
       - run: |
           export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
           npx tauri android init --ci
-          npx tauri icon public/icons/icon-dark.svg
+          npx tauri icon public/icons/icon-512.png
           npx tauri android build --apk --debug --target aarch64 armv7
       - uses: actions/upload-artifact@v4
         with:

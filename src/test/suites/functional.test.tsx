@@ -38,7 +38,7 @@ describe('Functional Tests — Feature Workflows', () => {
   it('customizes Sleep Timer window, style, and wind-down checklist', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<SleepTimerView config={createDefaultSleepTimer()} theme="dark" onChange={onChange} />);
+    render(<SleepTimerView config={createDefaultSleepTimer()} onChange={onChange} />);
     await user.selectOptions(screen.getByLabelText(/Gentle Reminder Style/i), 'breathing-cue');
     expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ gentleStyle: 'breathing-cue' }));
 

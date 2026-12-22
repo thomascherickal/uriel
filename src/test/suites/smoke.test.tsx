@@ -17,15 +17,15 @@ describe('Smoke Tests — Critical Boot & Default Invariants', () => {
     expect(state.sleepTimer?.bedtimeEnd).toBe('06:30');
   });
 
-  it('mounts App on the splash screen with dark art and compass icon by default and toggles theme cleanly', async () => {
+  it('mounts App on the splash screen with dark art and app icon by default and toggles theme cleanly', async () => {
     const user = userEvent.setup();
     render(<App />);
     expect(screen.getByRole('heading', { name: 'URIEL' })).toBeInTheDocument();
     expect(screen.getByAltText(/starry sky/i)).toBeInTheDocument();
-    expect(screen.getByAltText(/Uriel compass icon/i)).toHaveAttribute('src', '/icons/icon-dark.svg');
+    expect(screen.getByAltText(/Uriel icon/i)).toHaveAttribute('src', '/icons/icon.svg');
 
     await user.click(screen.getByRole('button', { name: /Toggle light and dark theme/i }));
     expect(document.documentElement.dataset.theme).toBe('light');
-    expect(screen.getByAltText(/Uriel compass icon/i)).toHaveAttribute('src', '/icons/icon-light.svg');
+    expect(screen.getByAltText(/Uriel icon/i)).toHaveAttribute('src', '/icons/icon.svg');
   });
 });

@@ -14,7 +14,7 @@ describe('E2E User Journey — Full App Lifecycle', () => {
     const user = userEvent.setup();
     const iconLink = document.createElement('link');
     iconLink.rel = 'icon';
-    iconLink.href = '/icons/icon-dark.svg';
+    iconLink.href = '/icons/icon.svg';
     document.head.appendChild(iconLink);
 
     render(<App />);
@@ -35,7 +35,7 @@ describe('E2E User Journey — Full App Lifecycle', () => {
 
     await user.click(screen.getByRole('button', { name: /Toggle theme/i }));
     expect(document.documentElement.dataset.theme).toBe('light');
-    expect(iconLink.getAttribute('href')).toBe('/icons/icon-light.svg');
+    expect(iconLink.getAttribute('href')).toBe('/icons/icon.svg');
 
     await user.click(screen.getByRole('button', { name: /Show Splash Screen/i }));
     expect(screen.getByAltText(/dawn sky/i)).toBeInTheDocument();

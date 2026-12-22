@@ -18,7 +18,7 @@ import { DailyCheckInModal } from './components/DailyCheckInModal';
 import { CommandPaletteModal } from './components/command/CommandPaletteModal';
 import { AiAssistantDrawer } from './components/assistant/AiAssistantDrawer';
 import { TopbarActions } from './components/shell/TopbarActions';
-import { BrandCompassIcon } from './components/common/BrandCompassIcon';
+import { BrandIcon } from './components/common/BrandIcon';
 import { SleepReminderBanner } from './components/sleep/SleepReminderBanner';
 import { ProjectExplorer } from './components/explorer/ProjectExplorer';
 import { DetailPaneRouter } from './components/explorer/DetailPaneRouter';
@@ -51,8 +51,6 @@ export const App: React.FC = () => {
     document.documentElement.dataset.theme = state.theme;
     document.documentElement.dataset.accent = custom.accentPalette;
     document.documentElement.dataset.density = custom.layoutDensity;
-    const iconHref = state.theme === 'light' ? '/icons/icon-light.svg' : '/icons/icon-dark.svg';
-    document.querySelectorAll<HTMLLinkElement>('link[rel="icon"], link[rel="apple-touch-icon"]').forEach((el) => { el.href = iconHref; });
   }, [state.theme, custom.accentPalette, custom.layoutDensity]);
   useEffect(() => {
     const onInstall = (e: Event) => { e.preventDefault(); setInstallEvent(e as BeforeInstallPromptEvent); };
@@ -79,7 +77,7 @@ export const App: React.FC = () => {
       <main className="main-stage">
         <header className="topbar no-print">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <BrandCompassIcon theme={state.theme} size={30} />
+            <BrandIcon size={30} />
             <div><div className="eyebrow">Single-Card Detail View · {state.profile.roleTitle}</div><h1 style={{ fontSize: '1.15rem' }}>{activeLabel}</h1></div>
           </div>
           <TopbarActions theme={state.theme} aiProviders={state.aiProviders} pendingVoiceAction={ai.pendingVoice} onOpenPalette={() => ai.setShowPalette(true)} onOpenAssistant={() => ai.setShowAssistant((v) => !v)} onVoiceTranscript={ai.handleVoice} onVoiceError={flashStatus} onConfirmVoice={ai.confirmVoice} onCancelVoice={() => ai.setPendingVoice(null)} onToggleTheme={toggleTheme} />

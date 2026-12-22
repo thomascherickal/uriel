@@ -39,7 +39,7 @@ describe('standaloneBuilder', () => {
     const manifest = JSON.parse(buildStandaloneManifestJson(cfg));
     expect(manifest.display).toBe('standalone');
     expect(manifest.start_url).toBe('https://app.local');
-    expect(manifest.icons[0].src).toBe('/icons/icon-dark.svg');
+    expect(manifest.icons[0].src).toBe('/icons/icon.svg');
 
     const emptyManifest = JSON.parse(
       buildStandaloneManifestJson({

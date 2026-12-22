@@ -3,7 +3,7 @@ import { isProtected } from '../../lib/accounts/session';
 import { AppWindow, ChevronDown, ChevronRight, Download, Folder, LogOut, Moon, Search, Sun } from 'lucide-react';
 import type { SupervisorState } from '../../types';
 import { buildExplorerSections, targetToId, type ExplorerNodeTarget } from '../../services/explorerTree';
-import { BrandCompassIcon } from '../common/BrandCompassIcon';
+import { BrandIcon } from '../common/BrandIcon';
 
 interface ProjectExplorerProps {
   state: SupervisorState;
@@ -37,7 +37,7 @@ export const ProjectExplorer: React.FC<ProjectExplorerProps> = ({
   return (
     <aside className="sidebar explorer-pane no-print" aria-label="Project Explorer">
       <div className="brand-plate">
-        <div className="brand-dial"><BrandCompassIcon theme={state.theme} size={38} /></div>
+        <div className="brand-dial"><BrandIcon size={38} /></div>
         <div className="explorer-brand-text">
           <div className="brand-title">Uriel · Digital Assistant</div>
           <div className="brand-sub">{state.profile.name}</div>
