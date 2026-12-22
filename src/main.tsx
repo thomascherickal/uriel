@@ -6,6 +6,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '@fontsource-variable/space-grotesk';
 import './styles.css';
+import { installNativeDownloads, isNativeApp } from './lib/nativeVault';
 
 const CLEAN_SLATE_KEY = 'uriel_clean_slate_v3';
 try {
@@ -16,7 +17,10 @@ try {
   }
 } catch { /* ignore restricted storage */ }
 
-if ('serviceWorker' in navigator) {
+// The installed app already holds every file, so it needs no service worker.
+if (isNativeApp()) {
+  installNativeDownloads();
+} else if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     if (import.meta.env.DEV) {
       navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => void r.unregister())).catch(() => undefined);

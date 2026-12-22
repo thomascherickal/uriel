@@ -1,6 +1,7 @@
 import type { EncryptedVaultEnvelope, SupervisorState, VaultEnvelope } from '../types';
 import { saveEncryptedVaultToIndexedDB } from './crypto';
 import { packVault, VAULT_FORMAT } from './vaultFormat';
+import { isNativeApp, readNativeVault, writeNativeVault } from './nativeVault';
 
 export const DEFAULT_VAULT_PATH = 'store/vault.dsv';
 
@@ -50,6 +51,7 @@ export function parseVaultEnvelope(rawText: string): VaultEnvelope {
 
 export async function readDefaultStoreVault(): Promise<StoreVaultReadResult | null> {
   try {
+    if (isNativeApp()) return await readNativeVault(parseVaultEnvelope);
     const res = await fetch('/api/vault', { method: 'GET' });
     if (!res.ok) return null;
     const data = (await res.json()) as StoreVaultReadResult;
@@ -63,6 +65,7 @@ export async function writeDefaultStoreVault(
   envelope: VaultEnvelope
 ): Promise<boolean> {
   try {
+    if (isNativeApp()) return await writeNativeVault(envelope);
     const res = await fetch('/api/vault', {
       method: 'PUT',
       headers: { 'content-type': 'application/json' },

@@ -39,6 +39,22 @@ An installable, pure client-side Progressive Web App (PWA) featuring a wide 2-le
 - **Installable Offline PWA**:
   - Includes `manifest.webmanifest`, service worker (`sw.js`), and responsive mobile/tablet/desktop Swiss Horology UI with Light & Dark mode switcher.
 
+## Install on your devices
+
+Every install works without the internet and keeps your data in a plain text file (`vault.dsv`, with the previous version in `vault.dsv.bak`). Cloud AI providers still need a connection; local ones such as Ollama do not.
+
+| Device | How to install | Where your data is |
+|---|---|---|
+| Windows | `.exe` or `.msi` installer | `%APPDATA%\\dev.uriel.assistant` |
+| macOS | `.dmg` | `~/Library/Application Support/dev.uriel.assistant` |
+| Linux | `.AppImage`, `.deb` or `.rpm` | `~/.local/share/dev.uriel.assistant` |
+| Android | `.apk` | the app's private storage |
+| iPhone and iPad | Open the hosted web version in Safari, then Share, then Add to Home Screen | Safari storage |
+
+The **Installers** workflow builds these on GitHub: run it from the Actions tab, or push a `v*` tag to get them on a draft release. The installers are not signed with a paid certificate, so Windows and macOS warn on first run (on macOS, allow Uriel under System Settings, Privacy & Security). Each Android build is signed with a new temporary key, so export your data before installing a newer APK, because Android makes you remove the old app first.
+
+To build one yourself, install [Rust](https://rustup.rs) and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/), then run `npm run app:build`.
+
 ## Local Development, Oxc Linting & Testing
 
 ```bash
