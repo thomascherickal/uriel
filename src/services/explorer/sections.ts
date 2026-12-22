@@ -41,6 +41,7 @@ export function buildExplorerSections(state: SupervisorState): ExplorerSection[]
   const sysItems: ExplorerItem[] = [
     ...(mod.inboxDigest ? [{ id: 'inbox', label: labels.inboxLabel, badge: openMail > 0 ? `${openMail}` : undefined, target: { kind: 'inbox' } as ExplorerNodeTarget }] : []),
     { id: 'customization', label: 'Role Customization Studio', badge: custom.accentPalette, target: { kind: 'customization' } },
+    { id: 'journal', label: 'Journal & Search', target: { kind: 'journal' } },
     { id: 'wizard', label: '6-Phase Setup', target: { kind: 'wizard' } },
     { id: 'settings', label: 'Settings & Vault Sync', target: { kind: 'settings' } },
     { id: 'standalone', label: 'Standalone App Builder', target: { kind: 'standalone' } },

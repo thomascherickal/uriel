@@ -10,3 +10,9 @@ export interface DayRecord {
   habits: ProgressEntry[];
   quotas: ProgressEntry[];
 }
+
+export interface JournalEntry {
+  date: string;
+  text: string;
+  updatedAt: string;
+}

@@ -8,6 +8,7 @@ import type {
   WeeklyQuota,
 } from '../types';
 import { dayOf, mergeHistory, rolloverState } from './rollover';
+import { mergeJournal } from './journalMerge';
 
 function unionById<T extends { id: string }>(
   local: T[],
@@ -20,7 +21,7 @@ function unionById<T extends { id: string }>(
     const existing = map.get(item.id);
     map.set(item.id, existing ? mergeItem(existing, item) : item);
   }
-  return Array.from(map.values());
+  return [...map.values()];
 }
 
 function mergeMilestones(a: MilestoneItem[], b: MilestoneItem[]): MilestoneItem[] {
@@ -87,12 +88,12 @@ export function mergeVaultStates(
     projects: mergeProjects(local.projects, remote.projects),
     habits: mergeHabits(local.habits, remote.habits),
     weeklyQuotas: mergeQuotas(local.weeklyQuotas, remote.weeklyQuotas),
-    saturdayReviews,
-    focusSessions,
-    // Added on either device: keep both. A block or item ticked off on either stays ticked.
+    saturdayReviews, focusSessions,
+    // Added on either device: keep both. Ticked off on either stays ticked.
     timeBlocks: unionById(local.timeBlocks, remote.timeBlocks, (a, b) => ({ ...a, ...b, done: a.done || b.done })).sort((a, b) => a.start.localeCompare(b.start)),
     gmailDigest: unionById(local.gmailDigest, remote.gmailDigest, (a, b) => ({ ...a, ...b, handled: a.handled || b.handled })),
     progressDay: day,
     history: mergeHistory(local.history, remote.history),
+    journal: mergeJournal(local.journal, remote.journal),
   };
 }

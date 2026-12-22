@@ -1,3 +1,4 @@
+import { withNextOccurrence } from '../repeat';
 import type { AnchorProject, FrequencyCadence, MilestoneItem, SupervisorState } from '../../types';
 
 export const FREQUENCY_OPTIONS: Array<{ value: FrequencyCadence; label: string }> = [
@@ -23,7 +24,8 @@ export function toggleMilestoneInState(
     ...state,
     projects: state.projects.map((p) => {
       if (p.id !== projectId) return p;
-      const milestones = p.milestones.map((m) => (m.id === milestoneId ? { ...m, done: !m.done } : m));
+      const toggled = p.milestones.map((m) => (m.id === milestoneId ? { ...m, done: !m.done } : m));
+      const milestones = withNextOccurrence(toggled, toggled.find((m) => m.id === milestoneId));
       const doneCount = milestones.filter((m) => m.done).length;
       const progressPct = milestones.length ? Math.round((doneCount / milestones.length) * 100) : p.progressPct;
       return { ...p, milestones, progressPct };
