@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import type { ScreenKey } from './types';
+import type { ScreenKey, ThemeMode } from './types';
+import { toggledTheme } from './data/themes';
 import { createBlankSupervisorState, createThomasDefaultState } from './data/presets';
 import { recordCheckInCompletion, recordDailyReviewCompletion, snoozeSchedule } from './services/scheduler';
 import { acknowledgeSleepReminder, createDefaultSleepTimer, snoozeSleepReminder } from './services/sleepTimer';
@@ -47,7 +48,7 @@ export const App: React.FC = () => {
   const guard = useSafeguards({ state, edits, auth, replaceState, onSaved: setLastSavedAt });
   const actions = createVaultActionHandlers({ account: auth.account, legacyPassword: auth.legacyPassword, state, setState, setLastSavedAt, flashStatus });
   const ai = useAssistantAndVoice({ state, activeScreen, setState, setTarget, setFocusMinutes, saveSlice: actions.saveSlice, flashStatus });
-  const toggleTheme = () => setState((s) => ({ ...s, theme: s.theme === 'dark' ? 'light' : 'dark' }));
+  const setTheme = (theme: ThemeMode) => setState((s) => ({ ...s, theme })); const toggleTheme = () => setState((s) => ({ ...s, theme: toggledTheme(s.theme) }));
 
   useEffect(() => {
     document.documentElement.dataset.theme = state.theme;
@@ -81,7 +82,7 @@ export const App: React.FC = () => {
             <BrandIcon size={30} />
             <div><div className="eyebrow">Single-Card Detail View · {state.profile.roleTitle}</div><h1 style={{ fontSize: '1.15rem' }}>{activeLabel}</h1></div>
           </div>
-          <TopbarActions theme={state.theme} aiProviders={state.aiProviders} pendingVoiceAction={ai.pendingVoice} onOpenPalette={() => ai.setShowPalette(true)} onOpenAssistant={() => ai.setShowAssistant((v) => !v)} onVoiceTranscript={ai.handleVoice} onVoiceError={flashStatus} onConfirmVoice={ai.confirmVoice} onCancelVoice={() => ai.setPendingVoice(null)} onToggleTheme={toggleTheme} />
+          <TopbarActions theme={state.theme} aiProviders={state.aiProviders} pendingVoiceAction={ai.pendingVoice} onOpenPalette={() => ai.setShowPalette(true)} onOpenAssistant={() => ai.setShowAssistant((v) => !v)} onVoiceTranscript={ai.handleVoice} onVoiceError={flashStatus} onConfirmVoice={ai.confirmVoice} onCancelVoice={() => ai.setPendingVoice(null)} onToggleTheme={toggleTheme} onSetTheme={setTheme} />
         </header>
         <div className="stage-body">
           {showSleepBanner && <SleepReminderBanner config={activeSleep} onSnooze={() => setState((s) => ({ ...s, sleepTimer: snoozeSleepReminder(s.sleepTimer ?? createDefaultSleepTimer()) }))} onAcknowledge={() => { setState((s) => ({ ...s, sleepTimer: acknowledgeSleepReminder(s.sleepTimer ?? createDefaultSleepTimer()) })); flashStatus('Good night — sleep wind-down acknowledged.'); }} onOpenSettings={() => setTarget({ kind: 'sleep' })} />}

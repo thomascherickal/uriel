@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import type { ThemeMode } from '../types';
+import { isDarkTheme } from '../data/themes';
 import { BrandIcon } from './common/BrandIcon';
 
 export const SPLASH_MS = 2600;
@@ -22,16 +23,16 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ theme, onToggleTheme
     return () => { window.removeEventListener('keydown', onKey); window.clearTimeout(timer); };
   }, [autoAdvanceMs, onContinue]);
 
-  const art = `${import.meta.env.BASE_URL}splash/splash-${theme === 'light' ? 'light' : 'dark'}.svg`;
-  const altText = theme === 'light'
-    ? 'A crimson and black compass rose over grey hills in a pale dawn sky'
-    : 'A gold compass rose rising over dark mountains under a starry sky';
+  const art = `${import.meta.env.BASE_URL}splash/splash-${isDarkTheme(theme) ? 'dark' : 'light'}.svg`;
+  const altText = isDarkTheme(theme)
+    ? 'A gold compass rose rising over dark mountains under a starry sky'
+    : 'A crimson and black compass rose over grey hills in a pale dawn sky';
 
   return (
     <div className="splash-screen" role="button" tabIndex={0} aria-label="Open Uriel" onClick={onContinue}>
       <img className="splash-art" src={art} alt={altText} />
       <button type="button" className="btn btn-sm splash-theme" aria-label="Toggle light and dark theme" onClick={(e) => { e.stopPropagation(); onToggleTheme(); }}>
-        {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />} {theme === 'dark' ? 'Light' : 'Dark'}
+        {isDarkTheme(theme) ? <Sun size={14} /> : <Moon size={14} />} {isDarkTheme(theme) ? 'Light' : 'Dark'}
       </button>
       <div className="splash-content">
         <BrandIcon size={52} />

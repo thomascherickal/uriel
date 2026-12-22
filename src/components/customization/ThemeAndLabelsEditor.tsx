@@ -2,6 +2,7 @@ import React from 'react';
 import {
   ACCENT_PALETTES, LAYOUT_DENSITIES, type ScreenKey, type SupervisorState, type ThemeMode, type UserProfile, type WorkspaceLabels,
 } from '../../types';
+import { THEMES } from '../../data/themes';
 import {
   patchCustomization, patchWorkspaceLabels, resolveWorkspaceCustomization, updateWorkspaceAppearance,
 } from '../../services/customization';
@@ -31,8 +32,7 @@ export const ThemeAndLabelsEditor: React.FC<ThemeAndLabelsEditorProps> = ({ stat
         <div className="field">
           <label htmlFor="cust-theme">Theme Mode</label>
           <select id="cust-theme" className="input" value={state.theme} onChange={(e) => onChangeState(updateWorkspaceAppearance(state, { theme: e.target.value as ThemeMode }))}>
-            <option value="dark">Dark</option>
-            <option value="light">Light</option>
+            {THEMES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
           </select>
         </div>
         <div className="field">

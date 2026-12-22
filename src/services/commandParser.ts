@@ -1,9 +1,11 @@
-import type { ScreenKey } from '../types';
+import type { ScreenKey, ThemeMode } from '../types';
+import { findTheme } from '../data/themes';
 import { parseDue } from './capture';
 
 export type CommandAction =
   | { type: 'navigate'; screen: ScreenKey; preview: string }
   | { type: 'toggle-theme'; preview: string }
+  | { type: 'set-theme'; theme: ThemeMode; preview: string }
   | { type: 'save-vault'; preview: string }
   | { type: 'log-skips'; amount: number; preview: string }
   | { type: 'log-violin'; minutes: number; preview: string }
@@ -37,6 +39,10 @@ export function parseCommandInput(raw: string): CommandAction {
 
   if (!input) {
     return { type: 'unknown', raw: '', preview: 'Type a command (e.g. +150 skips, violin 45m, go focus)' };
+  }
+  const named = findTheme(lower.replace(/^(set\s+)?theme\s+/, '').replace(/\s+theme$/, ''));
+  if (named && lower !== 'dark' && lower !== 'light') {
+    return { type: 'set-theme', theme: named, preview: `Switch to the ${named} theme` };
   }
   if (/^(toggle\s+)?theme$|^dark$|^light$/.test(lower)) {
     return { type: 'toggle-theme', preview: 'Switch between Dark and Light mode' };

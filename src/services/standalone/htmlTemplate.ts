@@ -2,6 +2,7 @@ import type { SupervisorState } from '../../types';
 import { escapeHtml, slugifyAppName, type StandaloneAppConfig } from './config';
 import standaloneHeadHtml from '../../../html/standalone/head.html?raw';
 import standaloneBodyHtml from '../../../html/standalone/body.html?raw';
+import { themeScheme } from '../../data/themes';
 
 const STANDALONE_CSS =
   ':root,[data-theme="dark"]{color-scheme:dark;--bg:#0b0f17;--card:#121826;--ink:#f1f5f9;--muted:#94a3b8;--accent:#e09f52;--border:rgba(148,163,184,.18)}' +
@@ -41,7 +42,7 @@ export function buildStandaloneHtmlApp(
     appName: config.appName.trim() || 'Uriel',
     ownerName: state.profile.name,
     roleTitle: state.profile.roleTitle,
-    theme: state.theme,
+    theme: themeScheme(state.theme),
     projects: state.projects,
     weeklyQuotas: state.weeklyQuotas,
     habits: state.habits,
