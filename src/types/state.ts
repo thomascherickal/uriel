@@ -1,6 +1,7 @@
 import type { ThemeMode, UserProfile } from './core';
 import type { WorkspaceCustomization } from './customization';
 import type { SleepTimerConfig } from './sleep';
+import type { DayRecord } from './history';
 import type {
   AnchorProject,
   DailyHabit,
@@ -65,6 +66,9 @@ export interface SupervisorState {
   focusSessions?: FocusSession[];
   gistSync?: GistSyncConfig;
   customization?: WorkspaceCustomization;
+  /** Local day the habit and quota counters belong to. */
+  progressDay?: string;
+  history?: DayRecord[];
 }
 
 export interface EncryptedVaultEnvelope {

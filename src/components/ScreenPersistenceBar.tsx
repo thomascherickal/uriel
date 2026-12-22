@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, FolderOpen, RotateCcw, Save, ShieldCheck } from 'lucide-react';
+import { Download, FolderOpen, RotateCcw, Save, ShieldCheck, Undo2 } from 'lucide-react';
 import type { ScreenKey } from '../types';
 
 interface ScreenPersistenceBarProps {
@@ -12,6 +12,8 @@ interface ScreenPersistenceBarProps {
   onResetSlice: (screenKey: ScreenKey) => void;
   onExportDiskVault: () => void;
   onImportDiskVault: () => void;
+  canUndo?: boolean;
+  onUndo?: () => void;
 }
 
 export const ScreenPersistenceBar: React.FC<ScreenPersistenceBarProps> = ({
@@ -24,6 +26,8 @@ export const ScreenPersistenceBar: React.FC<ScreenPersistenceBarProps> = ({
   onResetSlice,
   onExportDiskVault,
   onImportDiskVault,
+  canUndo = false,
+  onUndo,
 }) => {
   return (
     <div className="persistence-bar no-print" aria-label={`${screenLabel} save controls`}>
@@ -42,6 +46,9 @@ export const ScreenPersistenceBar: React.FC<ScreenPersistenceBarProps> = ({
       </div>
 
       <div className="persistence-actions">
+        <button type="button" className="btn btn-sm" onClick={onUndo} disabled={!canUndo} title="Undo the last change (Ctrl or ⌘ + Z)">
+          <Undo2 size={14} /> Undo
+        </button>
         <button
           type="button"
           className="btn btn-sm btn-primary"

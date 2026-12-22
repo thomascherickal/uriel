@@ -1,8 +1,10 @@
 import type { Dispatch, SetStateAction } from 'react';
 import type { AuthRecord, ScreenKey, SupervisorState } from '../types';
 import { createBlankSupervisorState } from '../data/presets';
-import { loadEncryptedVaultFromIndexedDB, loadVaultFromDisk, saveEncryptedVaultToIndexedDB, saveVaultToDisk } from '../lib/crypto';
-import { readDefaultStoreVault, writeDefaultStoreVault } from '../lib/vaultStore';
+import { loadEncryptedVaultFromIndexedDB, loadVaultFromDisk, saveVaultToDisk } from '../lib/crypto';
+import { persistVault } from '../lib/persistVault';
+import { rolloverState } from '../services/rollover';
+import { readDefaultStoreVault } from '../lib/vaultStore';
 import { keepLocalSecrets, openVault, packVault, withoutSecrets } from '../lib/vaultFormat';
 import { applySliceFromSnapshot, resetSliceToDefaults } from '../services/supervisorState';
 import { mergeVaultStates } from '../services/vaultMerge';
@@ -18,11 +20,7 @@ export function createVaultActionHandlers(params: {
   flashStatus: (msg: string) => void;
 }) {
   const { account, legacyPassword, state, setState, setLastSavedAt, flashStatus } = params;
-  const persist = async (next: SupervisorState) => {
-    const env = packVault(next, account.email);
-    await saveEncryptedVaultToIndexedDB(account.email, env);
-    return { env, savedStore: await writeDefaultStoreVault(env) };
-  };
+  const persist = (next: SupervisorState) => persistVault(next, account.email);
 
   const saveSlice = async (screenKey: ScreenKey) => {
     try {
@@ -38,7 +36,7 @@ export function createVaultActionHandlers(params: {
       const storeRes = await readDefaultStoreVault();
       const env = (storeRes && !storeRes.empty ? storeRes.envelope : null) ?? (await loadEncryptedVaultFromIndexedDB(account.email));
       if (!env) { flashStatus('No saved snapshot yet'); return; }
-      const saved = await openVault(env, legacyPassword);
+      const saved = rolloverState(await openVault(env, legacyPassword));
       setState((cur) => applySliceFromSnapshot(cur, saved, screenKey)); flashStatus(`Reloaded saved slice (${screenKey})`);
     } catch { flashStatus('Could not open saved slice'); }
   };
