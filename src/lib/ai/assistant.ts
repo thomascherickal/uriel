@@ -1,16 +1,12 @@
 import type { AiProviderConfig, AiProviderId, SupervisorState } from '../../types';
 import { runSupervisorBriefing } from '../aiClient';
 import { buildContextPrompt, buildOfflineBriefing } from './prompt';
+import { askChromeAi } from './chromeAi';
+import type { AssistantMessage } from '../../types/chat';
 
-export type AssistantTarget = 'auto' | 'cli:claude' | 'cli:gemini' | 'cli:codex' | AiProviderId;
+export type AssistantTarget = 'auto' | 'chrome' | 'cli:claude' | 'cli:gemini' | 'cli:codex' | AiProviderId;
 
-export interface AssistantMessage {
-  id: string;
-  role: 'user' | 'assistant';
-  text: string;
-  providerName?: string;
-  timestamp: string;
-}
+export type { AssistantMessage };
 
 export function pickAssistantProvider(providers: AiProviderConfig[], target: AssistantTarget): AiProviderConfig | null {
   if (target !== 'auto' && !target.startsWith('cli:')) {
@@ -37,13 +33,22 @@ export async function askAiAssistant(
   state: SupervisorState,
   activeLabel: string,
   question: string,
-  target: AssistantTarget = 'auto'
+  target: AssistantTarget = 'auto',
+  history: AssistantMessage[] = []
 ): Promise<{ providerName: string; summary: string }> {
   const contextualQuestion = `[Active View: ${activeLabel}] ${question.trim()}`;
+  if (target === 'chrome') {
+    try {
+      const summary = await askChromeAi('You are a concise personal assistant.', buildContextPrompt(state, contextualQuestion, history));
+      return { providerName: 'Chrome built-in AI', summary };
+    } catch {
+      return { providerName: 'Chrome built-in AI (Offline Fallback)', summary: buildOfflineBriefing(state, contextualQuestion) };
+    }
+  }
   if (target.startsWith('cli:')) {
     const cli = target.slice(4) as 'claude' | 'gemini' | 'codex';
     try {
-      return await callLocalCliBridge(cli, buildContextPrompt(state, contextualQuestion));
+      return await callLocalCliBridge(cli, buildContextPrompt(state, contextualQuestion, history));
     } catch {
       return {
         providerName: `${cli} CLI (Offline Fallback)`,
@@ -59,7 +64,7 @@ export async function askAiAssistant(
     };
   }
   try {
-    const res = await runSupervisorBriefing(provider, state, contextualQuestion);
+    const res = await runSupervisorBriefing(provider, state, contextualQuestion, history);
     return { providerName: res.providerName, summary: res.summary };
   } catch {
     return {
