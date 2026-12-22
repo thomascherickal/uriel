@@ -4,6 +4,7 @@ export type ExplorerNodeTarget =
   | { kind: 'overview' }
   | { kind: 'rail' }
   | { kind: 'focus' }
+  | { kind: 'journal' }
   | { kind: 'project'; projectId: string }
   | { kind: 'quotas' }
   | { kind: 'habits' }
