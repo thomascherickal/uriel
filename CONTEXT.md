@@ -49,7 +49,7 @@ _Avoid_: Voice macro, speech shortcut, voice assistant
 ### Persistence & Sync
 
 **Vault**:
-A plain JSON `URIEL-VAULT-V2` snapshot of a user's complete supervisor state, persisted to a git-ignored `store/vault.dsv`, browser IndexedDB, or a disk `.dsv` file. Older vaults are AES-256-GCM `DSV-VAULT-V1` files that open once with their old password.
+An encrypted (`URIEL-VAULT-V3`, AES-256-GCM) snapshot of one user's complete supervisor state, kept in that user's folder (`users/<id>/vault.dsv`), mirrored in browser IndexedDB, or saved as a `.dsv` disk file. Older `URIEL-VAULT-V2` and `DSV-VAULT-V1` files still open.
 _Avoid_: Backup, dump, database
 
 **Sync Target**:

@@ -1,6 +1,6 @@
 # Uriel — My Digital Assistant (`uriel-my-digital-assistant`)
 
-**Uriel is a free, open-source (MIT), local-first personal assistant PWA for deadlines, habits, focus sessions and weekly reviews, with no sign-in, a local vault that stays on your device, 16 opt-in AI providers (cloud and local) and 108 MCP connectors.**
+**Uriel is a free, open-source (MIT), local-first personal assistant PWA for deadlines, habits, focus sessions and weekly reviews, with a local email and PIN sign-in, an encrypted vault that stays on your device, 16 opt-in AI providers (cloud and local) and 108 MCP connectors.**
 
 Every feature is free. There are no accounts on anyone's servers, no trials, no licence keys and no payments.
 
@@ -17,9 +17,12 @@ An installable, pure client-side Progressive Web App (PWA) featuring a wide 2-le
 - **6-Phase Universal Setup Wizard + 250 Role Presets**:
   - Combines structured 6-phase onboarding with 250 searchable role preset templates across 25 categories (creators, engineering, leadership, academia, healthcare, finance, music, legal, nonprofit and more), with multi-role selection.
 - **108-Connector MCP Hub**:
+  - Each connector is labelled **Manual** (records you type) or **Live**. GitHub is live: it turns a repository's open issues into milestones and ticks off closed ones. A connector given an `http(s)` address is an MCP server whose tools you can list and run; the server must allow requests from the app (CORS).
   - Real-world connectors across 8 categories (AI products, workspace, engineering, cloud & business, DevOps & infra, data & AI, comms & design, business ops), shown as collapsible category trees with nested connector tables.
   - Products of a connected AI vendor are authorized automatically; nothing is granted to an AI that is not connected.
   - Per-tool permission consent, granular CRUD toggles, API keys kept only on your device, local CRUD explorer, and downloadable `antigravity-mcp-bridge.json`.
+- **AI Assistant**:
+  - Remembers the conversation (Clear chat erases it). Changes it proposes, or commands you type such as `focus 25`, wait for Approve or Dismiss. Where the browser offers it, Chrome's on-device AI can be chosen as the engine.
 - **AI Supervisor Hub (Opt-In, No Defaults)**:
   - Every provider starts disconnected. Explicit per-provider consent, keys kept on your device, model dropdowns auto-populated from live provider endpoints with a verified fallback catalog, plus an offline deterministic supervisor engine.
 - **Saturday Goal-Setting & Progress Reports**:
@@ -53,7 +56,7 @@ An installable, pure client-side Progressive Web App (PWA) featuring a wide 2-le
 
 ## Install on your devices
 
-Every install works without the internet and keeps your data in a plain text file (`vault.dsv`, with the previous version in `vault.dsv.bak`). Cloud AI providers still need a connection; local ones such as Ollama do not.
+Every install works without the internet and keeps your data encrypted on the device, in one folder per user (`users/<id>/` with `account.json` and `vault.dsv`). Cloud AI providers still need a connection; local ones such as Ollama do not.
 
 | Device | How to install | Where your data is |
 |---|---|---|
@@ -88,7 +91,7 @@ npm run report:commit # run all gates and write Last_Commit_Report.md
 
 The gap loop is: `npm run gaps`, fix the top item in `Next_Steps.md`, `npm run report:commit`, commit, repeat.
 
-Data persists by default to `store/vault.dsv` (via the Vite vault middleware + IndexedDB backup).
+With the development server, each user's encrypted files are saved under `store/users/` (git-ignored), with an IndexedDB copy.
 
 ## Production Build
 
@@ -99,7 +102,7 @@ npm run preview
 
 ## Cloud Sync Worker (`cloud/`)
 
-`cloud/worker.ts` is a free, self-hostable, Cloudflare Workers-compatible, zero-knowledge sync endpoint. It stores only `DSV-VAULT-V1` ciphertext and has no plans, trials or payments. The app does not call it yet; a future client must encrypt the Vault before uploading, because the local Vault is now plain JSON.
+`cloud/worker.ts` is a free, self-hostable, Cloudflare Workers-compatible, zero-knowledge sync endpoint. It stores only `DSV-VAULT-V1` ciphertext and has no plans, trials or payments. The app does not call it yet; the local Vault now uses the encrypted `URIEL-VAULT-V3` format, which the worker does not accept yet.
 
 - `POST /v1/register` with `x-uriel-email` and `Authorization: Bearer <authKey>` creates an account. The auth key must be a random secret kept on the client, separate from any encryption key; the server stores only its SHA-256.
 - `GET /v1/account` and `GET|PUT|DELETE /v1/vault` require the same two headers. `DELETE` erases your cloud copy.
