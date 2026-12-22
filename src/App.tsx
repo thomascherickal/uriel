@@ -90,7 +90,7 @@ export const App: React.FC = () => {
           <DetailPaneRouter target={target} state={state} focusMinutes={focusOverride ?? custom.focusSprintMinutes} canInstallPwa={Boolean(installEvent)} onSelectTarget={setTarget} onChangeState={setState} onAskAi={ai.openAiWith} onRunCheckInNow={() => setCheckInMode('checkin')} onInstallPwa={promptInstall} onWizardDone={() => { setTarget({ kind: 'overview' }); flashStatus('6-Phase Setup applied!'); }} onPushGist={actions.pushGist} onPullAndMergeGist={actions.pullAndMergeGist} onMergeLocalDiskFile={() => actions.importDisk(true)} />
         </div>
       </main>
-      {ai.showAssistant && <AiAssistantDrawer state={state} activeLabel={activeLabel} initialPrompt={ai.assistantPrompt} onClose={ai.closeAssistant} />}
+      {ai.showAssistant && <AiAssistantDrawer state={state} activeLabel={activeLabel} initialPrompt={ai.assistantPrompt} onChangeState={setState} onRunAction={ai.runCmd} onClose={ai.closeAssistant} />}
       <nav className="mobile-nav no-print" aria-label="Mobile navigation">
         {NAV_ITEMS.map((item) => <button key={item.key} type="button" className={activeScreen === item.key ? 'active' : ''} onClick={() => setScreen(item.key)}>{item.icon}<span>{item.label.split(' ')[0]}</span></button>)}
       </nav>
