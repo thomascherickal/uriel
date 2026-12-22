@@ -5,6 +5,7 @@ import { DEV_PROFILE, DEV_SESSION_PASSWORD, LOCAL_PROFILE, loadVaultFromDisk, sa
 import { ensureDefaultPersistentVault, writeDefaultStoreVault } from '../lib/vaultStore';
 import { isLegacyVault, LEGACY_PASSWORD_NEEDED, LEGACY_PASSWORD_WRONG, openVault, packVault } from '../lib/vaultFormat';
 import { autoPopulateSupervisorState } from '../services/autoPopulate';
+import { isProtected, lockAndReload, signedInEmail } from '../lib/accounts/session';
 import { discoverVaults, type VaultDiscovery } from './vaultDiscovery';
 
 const isViteDev = () => import.meta.env.MODE === 'development';
@@ -16,7 +17,10 @@ export function useVaultReload(
   setLastSavedAt: (v: string | null) => void,
   flashStatus: (msg: string) => void
 ) {
-  const [account] = useState(() => (isViteDev() ? DEV_PROFILE : LOCAL_PROFILE));
+  const [account] = useState(() => {
+    const profile = isViteDev() ? DEV_PROFILE : LOCAL_PROFILE;
+    return { ...profile, email: signedInEmail() ?? profile.email };
+  });
   const [legacyPassword, setLegacyPassword] = useState<string | null>(() => (isViteDev() ? DEV_SESSION_PASSWORD : null));
   const [started, setStarted] = useState(false);
   const [found, setFound] = useState<VaultDiscovery>(EMPTY);
@@ -72,7 +76,10 @@ export function useVaultReload(
     } finally { setReloadBusy(false); }
   };
 
-  const showSplash = () => { setStarted(false); setShowReloadModal(false); };
+  const showSplash = () => {
+    if (isProtected()) { void lockAndReload(); return; }
+    setStarted(false); setShowReloadModal(false);
+  };
   const needsLegacyPassword = reloadError === LEGACY_PASSWORD_NEEDED || reloadError === LEGACY_PASSWORD_WRONG;
 
   return {

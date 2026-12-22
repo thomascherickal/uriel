@@ -75,6 +75,12 @@ export function createVaultMiddleware(rootDir: string) {
       handleVaultGet(storeDir, vaultFile, res);
       return;
     }
+    if (req.method === 'DELETE') {
+      // Used once the old unencrypted vault has been moved into a user's encrypted folder.
+      fs.rmSync(vaultFile, { force: true });
+      res.end(JSON.stringify({ deleted: true }));
+      return;
+    }
     if (req.method === 'PUT') {
       await handleVaultPut(storeDir, vaultFile, req, res);
       return;

@@ -1,5 +1,6 @@
 import type { ThemeMode, UserProfile } from './core';
 import type { WorkspaceCustomization } from './customization';
+import type { SealedVaultEnvelope } from './accounts';
 import type { SleepTimerConfig } from './sleep';
 import type { DayRecord } from './history';
 import type {
@@ -90,4 +91,4 @@ export interface PlainVaultEnvelope {
 }
 
 /** Any vault Uriel can open: the current plain format or a legacy password-encrypted one. */
-export type VaultEnvelope = PlainVaultEnvelope | EncryptedVaultEnvelope;
+export type VaultEnvelope = PlainVaultEnvelope | EncryptedVaultEnvelope | SealedVaultEnvelope;

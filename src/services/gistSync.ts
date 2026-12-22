@@ -1,5 +1,6 @@
 import type { VaultEnvelope } from '../types';
 import { parseVaultEnvelope } from '../lib/vaultStore';
+import { sealIfProtected } from '../lib/accounts/sealed';
 
 const GIST_FILENAME = 'digital-supervisor-vault.dsv';
 
@@ -16,6 +17,7 @@ export async function pushVaultToGist(
   const token = githubToken.trim();
   if (!token) throw new Error('GitHub Personal Access Token (gist scope) is required.');
 
+  const outgoing = await sealIfProtected(envelope);
   const isUpdate = Boolean(existingGistId?.trim());
   const url = isUpdate
     ? `https://api.github.com/gists/${encodeURIComponent(existingGistId!.trim())}`
@@ -32,7 +34,7 @@ export async function pushVaultToGist(
       description: 'Uriel vault (API keys and tokens removed)',
       public: false,
       files: {
-        [GIST_FILENAME]: { content: JSON.stringify(envelope, null, 2) },
+        [GIST_FILENAME]: { content: JSON.stringify(outgoing, null, 2) },
       },
     }),
   });

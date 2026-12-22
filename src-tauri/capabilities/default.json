@@ -2,5 +2,5 @@
   "identifier": "default",
   "description": "What the Uriel window may do",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": ["core:default", "opener:default"]
 }

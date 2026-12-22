@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { isProtected } from '../../lib/accounts/session';
 import { AppWindow, ChevronDown, ChevronRight, Download, Folder, LogOut, Moon, Search, Sun } from 'lucide-react';
 import type { SupervisorState } from '../../types';
 import { buildExplorerSections, targetToId, type ExplorerNodeTarget } from '../../services/explorerTree';
@@ -91,7 +92,7 @@ export const ProjectExplorer: React.FC<ProjectExplorerProps> = ({
         <button type="button" className="btn btn-sm btn-cobalt" onClick={() => onSelectTarget({ kind: 'standalone' })}><AppWindow size={14} /> Standalone App</button>
         {canInstallPwa && <button type="button" className="btn btn-primary btn-sm" onClick={onInstallPwa}><Download size={14} /> Install PWA</button>}
         <button type="button" className="btn btn-sm" onClick={onToggleTheme}>{state.theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />} {state.theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</button>
-        <button type="button" className="btn btn-sm btn-danger" onClick={onLockVault}><LogOut size={14} /> Show Splash Screen</button>
+        <button type="button" className="btn btn-sm btn-danger" onClick={onLockVault}><LogOut size={14} /> {isProtected() ? 'Lock / Switch User' : 'Show Splash Screen'}</button>
       </div>
     </aside>
   );

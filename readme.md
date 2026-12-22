@@ -8,12 +8,12 @@ An installable, pure client-side Progressive Web App (PWA) featuring a wide 2-le
 
 ## Key Capabilities
 
-- **Splash Screen, No Sign-In**:
-  - Uriel opens on a splash screen with generated artwork: a gold compass under a night sky in the dark theme, and a crimson compass at dawn in the light theme. It moves on by itself, or on a tap or Enter. There is no password.
-- **Local Vault & Reload-With-Permission**:
-  - Your data is saved as plain JSON (`URIEL-VAULT-V2`) to `store/vault.dsv`, IndexedDB or a `.dsv` file. `store/vault.dsv` is git-ignored, so it never reaches Git. Anyone who can use your browser or read that file can read it, API keys included (see [ADR-0006](docs/adr/0006-splash-screen-and-plain-local-vault.md)).
-  - Explicit **Vault Reload Permission** modal on every start before restoring IndexedDB or `.dsv` disk vault files. Encrypted vaults from older versions open once with their old password and are then saved in the new format.
-  - Every screen includes a dedicated **Save Screen / Load Screen / Reset / Save .dsv to Disk / Load .dsv** persistence bar.
+- **Private Sign-In**:
+  - Email and a 4-digit PIN, checked on this device only. Several people can use one computer, each with their own encrypted folder.
+  - At setup you get a recovery code to email to yourself; it resets a forgotten PIN. Without the PIN and the code, data cannot be recovered.
+  - A 4-digit PIN stops casual access. Someone who copies your files can guess it with a script, so keep your computer's own login and disk encryption on.
+- **Encrypted Local Vault & Reload-With-Permission**:
+  - Everything is stored encrypted (AES-256). Disk exports and sync files are encrypted too. After sign-in, Uriel asks before reloading saved data.
 - **6-Phase Universal Setup Wizard + 250 Role Presets**:
   - Combines structured 6-phase onboarding with 250 searchable role preset templates across 25 categories (creators, engineering, leadership, academia, healthcare, finance, music, legal, nonprofit and more), with multi-role selection.
 - **108-Connector MCP Hub**:

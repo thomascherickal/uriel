@@ -1,5 +1,6 @@
 import type { EncryptedVaultEnvelope, PlainVaultEnvelope, SupervisorState, VaultEnvelope } from '../types';
 import { decryptVault } from './crypto/vaultCrypto';
+import { unseal } from './accounts/sealed';
 
 /** Current vault format (ADR-0006): plain JSON on this device, never committed to Git. */
 export const VAULT_FORMAT = 'URIEL-VAULT-V2';
@@ -17,6 +18,7 @@ export function isLegacyVault(env: VaultEnvelope): env is EncryptedVaultEnvelope
 
 /** Opens a plain vault directly, or a legacy encrypted one with the password it was saved with. */
 export async function openVault(env: VaultEnvelope, legacyPassword?: string | null): Promise<SupervisorState> {
+  if (env.format === 'URIEL-VAULT-V3') return unseal(env);
   if (!isLegacyVault(env)) return env.state;
   if (!legacyPassword) throw new Error(LEGACY_PASSWORD_NEEDED);
   try {
