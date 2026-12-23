@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { askAiAssistant, pickAssistantProvider } from '../lib/ai/assistant';
+import { askAiAssistant, NO_AI_CONNECTED, pickAssistantProvider } from '../lib/ai/assistant';
 import { callOpenAiCompatibleProvider } from '../lib/ai/providers';
 import { createThomasDefaultState } from '../data/presets';
 import { startSpeechCapture, type SpeechWindowLike } from '../services/voice/speechRecognition';
@@ -27,7 +27,7 @@ describe('100% branch coverage for Local AI, Assistant, and Speech', () => {
     expect(pickAssistantProvider([], 'llamacpp')).toBeNull();
 
     const unpermitted = await askAiAssistant({ ...state, aiProviders: nonePermitted }, 'Overview', 'status', 'auto');
-    expect(unpermitted.providerName).toBe('Uriel Offline Supervisor');
+    expect(unpermitted).toEqual({ providerName: 'Uriel', summary: NO_AI_CONNECTED, error: true });
 
     const ok = await askAiAssistant({ ...state, aiProviders: withDefaults }, 'Overview', 'status', 'auto');
     expect(ok.summary.length).toBeGreaterThan(0);
@@ -35,7 +35,9 @@ describe('100% branch coverage for Local AI, Assistant, and Speech', () => {
     const enabledLlama = state.aiProviders.map((p) => (p.id === 'llamacpp' ? { ...p, permissionGranted: true } : p));
     vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('conn refused'));
     const caught = await askAiAssistant({ ...state, aiProviders: enabledLlama }, 'Overview', 'status', 'llamacpp');
-    expect(caught.providerName).toContain('Offline Fallback');
+    expect(caught.providerName).toContain('error');
+    expect(caught.error).toBe(true);
+    expect(caught.summary).not.toMatch(/Offline answer|Executive Briefing/);
   });
 
   it('covers speech recognition onerror and empty transcript branches', () => {

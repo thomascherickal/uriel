@@ -61,39 +61,3 @@ ${userPrompt}
 
 ${ANSWER_RULES}`;
 }
-
-export function buildOfflineBriefing(state: SupervisorState, userPrompt: string): string {
-  const openMilestones = state.projects
-    .flatMap((p) =>
-      p.milestones
-        .filter((m) => !m.done)
-        .map((m) => ({ project: p.name, deadline: p.deadline, ...m }))
-    )
-    .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
-
-  const top3 = openMilestones.slice(0, 3);
-  const urgentMail = state.gmailDigest.filter((g) => !g.handled && g.priority === 'urgent');
-  const habitsPending = state.habits.filter((h) => h.currentValue < h.targetValue);
-
-  return [
-    `### Executive Briefing for ${state.profile.name}`,
-    `> *Prompt:* "${userPrompt}"`,
-    '',
-    '#### 1. Top 3 Non-Negotiable Milestones Right Now',
-    ...(top3.length > 0
-      ? top3.map((m, i) => `${i + 1}. **${m.title}** — *${m.project}* (Due \`${m.dueDate}\`, Priority: **${m.priority.toUpperCase()}**)`)
-      : ['1. Add your first anchor project in **Goals & Deadlines** to unlock automated milestone ranking.']),
-    '',
-    '#### 2. Protected Habits & Daily Rhythm',
-    ...(habitsPending.length > 0
-      ? habitsPending.map((h) => `- **${h.label}**: \`${h.currentValue}/${h.targetValue} ${h.unit}\`${h.blockedTime ? ` — **LOCKED at ${h.blockedTime}**` : ''}`)
-      : ['- All daily habits completed!']),
-    '',
-    '#### 3. Important Gmail Action Items',
-    ...(urgentMail.length > 0
-      ? urgentMail.map((m) => `- **${m.subject}** (${m.pillarTag}): ${m.actionRequired}`)
-      : ['- No urgent unhandled emails in your digest.']),
-    '',
-    '*Tip: Connect an AI provider or local LLM in the AI Hub (defaults to none until enabled) to run live reasoning.*',
-  ].join('\n');
-}

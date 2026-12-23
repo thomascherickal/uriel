@@ -5,19 +5,11 @@ import { createThomasDefaultState } from '../data/presets';
 describe('aiClient core & Claude/Gemini', () => {
   beforeEach(() => vi.restoreAllMocks());
 
-  it('rejects without permission and runs offline engine when key is blank', async () => {
+  it('rejects without permission and refuses a cloud AI with a blank key (no made-up answer)', async () => {
     const state = createThomasDefaultState();
     const claude = { ...state.aiProviders.find((p) => p.id === 'claude')!, permissionGranted: true };
     await expect(runSupervisorBriefing({ ...claude, permissionGranted: false }, state, 'Hi')).rejects.toThrow(/not connected/i);
-
-    const res = await runSupervisorBriefing(claude, state, 'Plan today');
-    expect(res.mode).toBe('local-engine');
-    expect(res.summary).toContain('Top 3 Non-Negotiable Milestones');
-
-    const empty = { ...state, projects: [], weeklyQuotas: [], habits: [], gmailDigest: [] };
-    const emptyRes = await runSupervisorBriefing(claude, empty, 'Empty');
-    expect(emptyRes.summary).toContain('Add your first anchor project');
-    expect(emptyRes.summary).toContain('All daily habits completed');
+    await expect(runSupervisorBriefing(claude, state, 'Plan today')).rejects.toThrow('Claude has no API key. Add your own key in Settings or AI Hub.');
   });
 
   it('calls Claude and Gemini live APIs including empty & error branches', async () => {

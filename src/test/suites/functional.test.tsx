@@ -61,6 +61,7 @@ describe('Functional Tests — Feature Workflows', () => {
     await user.click(screen.getByRole('button', { name: /OpenRouter/i }));
     await user.selectOptions(screen.getByRole('combobox', { name: /Latest Model/i }), 'deepseek/deepseek-v4-pro');
     await user.click(screen.getByRole('button', { name: /Run Briefing with OpenRouter/i }));
-    expect(await screen.findByText(/Executive Briefing for/i)).toBeInTheDocument();
+    expect((await screen.findByRole('alert')).textContent).toMatch(/OpenRouter has no API key/);
+    expect(screen.queryByText(/Executive Briefing/i)).toBeNull();
   });
 });

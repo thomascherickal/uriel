@@ -39,8 +39,12 @@ export function useAssistantChat({ state, activeLabel, onChangeState, onRunActio
     setBusy(true);
     try {
       const reply = await askAiAssistant(state, activeLabel, q, target, messages);
+      if (reply.error) {
+        add({ role: 'assistant', text: reply.summary, providerName: reply.providerName, error: true, ...(reply.rateLimited ? { retry: { question: q } } : {}) });
+        return;
+      }
       const { text, changes } = extractChanges(reply.summary);
-      add({ role: 'assistant', text, providerName: reply.providerName, ...(changes.length ? { changes } : {}), ...(reply.rateLimited ? { retry: { question: q } } : {}) });
+      add({ role: 'assistant', text, providerName: reply.providerName, ...(changes.length ? { changes } : {}) });
     } finally { setBusy(false); }
   };
 

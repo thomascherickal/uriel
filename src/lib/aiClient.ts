@@ -1,7 +1,7 @@
 import type { AiProviderConfig, SupervisorState } from '../types';
 import type { AssistantMessage } from '../types/chat';
 import { isConnected, LOCAL_NO_KEY_PROVIDERS } from './ai/byok';
-import { buildContextPrompt, buildOfflineBriefing } from './ai/prompt';
+import { buildContextPrompt } from './ai/prompt';
 import {
   callClaudeProvider,
   callGeminiProvider,
@@ -31,12 +31,7 @@ export async function runSupervisorBriefing(
   }
   const prompt = buildContextPrompt(state, userPrompt, history);
   if (!provider.apiKey.trim() && !LOCAL_NO_KEY_PROVIDERS.has(provider.id)) {
-    return {
-      providerName: `${provider.name} (Offline Supervisor Engine)`,
-      mode: 'local-engine',
-      generatedAt: new Date().toISOString(),
-      summary: buildOfflineBriefing(state, userPrompt),
-    };
+    throw new Error(`${provider.name} has no API key. Add your own key in Settings or AI Hub.`);
   }
   if (provider.id === 'claude') return callClaudeProvider(provider, prompt);
   if (provider.id === 'gemini') return callGeminiProvider(provider, prompt);

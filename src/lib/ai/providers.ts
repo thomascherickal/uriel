@@ -3,7 +3,7 @@ import { httpFail } from './failure';
 
 export interface SupervisorBriefingResult {
   providerName: string;
-  mode: 'live-api' | 'local-engine';
+  mode: 'live-api';
   generatedAt: string;
   summary: string;
 }

@@ -41,7 +41,7 @@ describe('the assistant follows the model chosen in Settings', () => {
   it('without a key the list explains the setup and offers no OpenRouter model', () => {
     render(<AiAssistantDrawer state={base} activeLabel="Home" onClose={vi.fn()} />);
     const picker = screen.getByLabelText('Select AI Assistant engine') as HTMLSelectElement;
-    expect(picker.options[0].textContent).toContain('built-in helper');
+    expect(picker.options[0].textContent).toContain('no AI connected');
     expect([...picker.options].some((o) => o.value.startsWith('openrouter:'))).toBe(false);
     expect(screen.getByText(/Models appear here once you save a key/)).toBeTruthy();
   });

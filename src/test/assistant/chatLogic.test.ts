@@ -41,11 +41,13 @@ describe('assistant changes, memory and on-device AI', () => {
     expect(formatHistory([{ ...msg('hi', '1'), role: 'user' }, msg('yo', '2')])).toContain('User: hi\nAssistant: yo');
   });
 
-  it('answers with Chrome built-in AI and falls back when it is missing', async () => {
+  it('answers with Chrome built-in AI and shows the error when it is missing', async () => {
     expect(hasChromeAi()).toBe(false);
     await expect(askChromeAi('s', 'p')).rejects.toThrow('not available');
     const state = createThomasDefaultState();
-    expect((await askAiAssistant(state, 'Home', 'hi', 'chrome')).providerName).toContain('Offline Fallback');
+    const missing = await askAiAssistant(state, 'Home', 'hi', 'chrome');
+    expect(missing).toMatchObject({ providerName: 'Chrome built-in AI · error', error: true });
+    expect(missing.summary).toContain('not available');
     const destroy = stubModel('available');
     expect(hasChromeAi()).toBe(true);
     expect(await askAiAssistant(state, 'Home', 'hi', 'chrome')).toEqual({ providerName: 'Chrome built-in AI', summary: 'Local answer' });
