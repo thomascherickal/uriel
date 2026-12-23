@@ -27,10 +27,13 @@ describe('explorer single cards', () => {
     expect(select).toHaveBeenCalled();
   });
 
-  it('overview shows the active sleep window at night', () => {
+  it('overview shows the active sleep window only at night', () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date(2026, 0, 5, 23, 30));
-    render(<OverviewSingleCard state={state} onSelectTarget={vi.fn()} />);
+    const { unmount } = render(<OverviewSingleCard state={state} onSelectTarget={vi.fn()} />);
     expect(screen.getByText(/· Active/)).toBeInTheDocument();
+    unmount(); vi.setSystemTime(new Date(2026, 0, 5, 12, 0));
+    render(<OverviewSingleCard state={state} onSelectTarget={vi.fn()} />);
+    expect(screen.queryByText(/· Active/)).toBeNull();
     vi.useRealTimers();
   });
 

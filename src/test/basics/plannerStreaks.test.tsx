@@ -30,6 +30,10 @@ describe('planner', () => {
     expect(plan.map((b) => [b.title, b.start, b.end])).toEqual([['p next', '10:00', '11:00'], ['read', '09:00', '09:30']]);
     expect(buildDayPlan(base({ timeBlocks: plan }), now)).toEqual([]);
   });
+  it('ignores blocks that are already over', () => {
+    const plan = buildDayPlan(base(), new Date(2026, 11, 22, 10, 10));
+    expect(plan.map((b) => [b.title, b.start])).toEqual([['p next', '10:15'], ['read', '11:25']]);
+  });
   it('can plan inside unlocked blocks when the day is full', () => {
     const full = base({ timeBlocks: [{ id: 'o', start: '09:00', end: '12:00', title: 'Open work', pillar: 'x' }] });
     render(<PlanTodayCard state={full} onAccept={vi.fn()} />);
