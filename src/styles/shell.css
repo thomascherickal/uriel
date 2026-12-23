@@ -76,7 +76,7 @@
   color: var(--ink-secondary);
 }
 
-.nav-item.active .nav-badge { background: var(--accent-brass); color: #0b0f17; font-weight: 700; }
+.nav-item.active .nav-badge { background: var(--accent-brass); color: var(--btn-primary-ink); font-weight: 700; }
 
 .sidebar-footer {
   border-top: 1px solid var(--border-hairline);

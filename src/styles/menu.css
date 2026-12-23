@@ -7,6 +7,7 @@
 .rail-btn {
   width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer;
   border-radius: 12px; color: var(--ink-primary); background: transparent;
-  border: 1px solid var(--border-hairline);
+  border: 1px solid var(--border-control);
 }
 .rail-btn:hover { border-color: var(--accent-brass); background: var(--accent-brass-soft); }
+.explorer-show-all { margin: 0 0 8px; align-self: flex-start; }

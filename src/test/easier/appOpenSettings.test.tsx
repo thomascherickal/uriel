@@ -24,5 +24,10 @@ describe('assistant drawer in the app', () => {
     expect(props.TopbarActions.uiMode).toBe('advanced');
     act(() => { void props.TopbarActions.onToggleMode(); });
     expect(props.TopbarActions.uiMode).toBe('basic');
+    expect(props.TopbarActions.showTooltips).toBe(true);
+    act(() => { void props.TopbarActions.onToggleTooltips(); });
+    expect(props.TopbarActions.showTooltips).toBe(false);
+    act(() => { void props.TopbarActions.onToggleTooltips(); });
+    expect(props.TopbarActions.showTooltips).toBe(true);
   });
 });

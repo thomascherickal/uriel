@@ -1,47 +1,11 @@
-/* Role Accent Palettes & Layout Density Overrides */
-[data-accent='cobalt'] {
-  --accent-brass: #3b82f6;
-  --accent-brass-soft: rgba(59, 130, 246, 0.16);
-  --border-strong: rgba(59, 130, 246, 0.48);
-}
-[data-accent='emerald'] {
-  --accent-brass: #10b981;
-  --accent-brass-soft: rgba(16, 185, 129, 0.16);
-  --border-strong: rgba(16, 185, 129, 0.48);
-}
-[data-accent='crimson'] {
-  --accent-brass: #f43f5e;
-  --accent-brass-soft: rgba(244, 63, 94, 0.16);
-  --border-strong: rgba(244, 63, 94, 0.48);
-}
-[data-accent='violet'] {
-  --accent-brass: #a855f7;
-  --accent-brass-soft: rgba(168, 85, 247, 0.16);
-  --border-strong: rgba(168, 85, 247, 0.48);
-}
-[data-accent='amber'] {
-  --accent-brass: #f59e0b;
-  --accent-brass-soft: rgba(245, 158, 11, 0.16);
-  --border-strong: rgba(245, 158, 11, 0.48);
-}
-[data-accent='slate'] {
-  --accent-brass: #64748b;
-  --accent-brass-soft: rgba(100, 116, 139, 0.18);
-  --border-strong: rgba(100, 116, 139, 0.5);
-}
-[data-accent='rose'] {
-  --accent-brass: #ec4899;
-  --accent-brass-soft: rgba(236, 72, 153, 0.16);
-  --border-strong: rgba(236, 72, 153, 0.48);
-}
-
-[data-theme='light'][data-accent='cobalt'] { --accent-brass: #1d4ed8; }
-[data-theme='light'][data-accent='emerald'] { --accent-brass: #047857; }
-[data-theme='light'][data-accent='crimson'] { --accent-brass: #be123c; }
-[data-theme='light'][data-accent='violet'] { --accent-brass: #7e22ce; }
-[data-theme='light'][data-accent='amber'] { --accent-brass: #b45309; }
-[data-theme='light'][data-accent='slate'] { --accent-brass: #334155; }
-[data-theme='light'][data-accent='rose'] { --accent-brass: #be185d; }
+/* Role accent palettes for the dark themes, and layout density overrides */
+[data-accent='cobalt'] { --accent-brass: #82b6f6; --accent-brass-soft: rgba(130, 182, 246, 0.14); --border-strong: rgba(130, 182, 246, 0.62); }
+[data-accent='emerald'] { --accent-brass: #5ed3bd; --accent-brass-soft: rgba(94, 211, 189, 0.14); --border-strong: rgba(94, 211, 189, 0.62); }
+[data-accent='crimson'] { --accent-brass: #f58d9c; --accent-brass-soft: rgba(245, 141, 156, 0.14); --border-strong: rgba(245, 141, 156, 0.62); }
+[data-accent='violet'] { --accent-brass: #c4a1fb; --accent-brass-soft: rgba(196, 161, 251, 0.14); --border-strong: rgba(196, 161, 251, 0.62); }
+[data-accent='amber'] { --accent-brass: #f5b13d; --accent-brass-soft: rgba(245, 177, 61, 0.14); --border-strong: rgba(245, 177, 61, 0.62); }
+[data-accent='slate'] { --accent-brass: #aebbd0; --accent-brass-soft: rgba(174, 187, 208, 0.14); --border-strong: rgba(174, 187, 208, 0.62); }
+[data-accent='rose'] { --accent-brass: #f48cbd; --accent-brass-soft: rgba(244, 140, 189, 0.14); --border-strong: rgba(244, 140, 189, 0.62); }
 
 [data-density='compact'] .card { padding: 12px; gap: 10px; }
 [data-density='compact'] .stage-body { gap: 10px; padding: 12px; }

@@ -8,11 +8,13 @@ type ProjectExplorerProps = Omit<ExplorerPanelProps, 'onCollapse'> & { startOpen
 /** Permanent left menu on every screen: rolled up to an icon rail, it opens into the full explorer when clicked. */
 export const ProjectExplorer: React.FC<ProjectExplorerProps> = ({ startOpen = false, ...props }) => {
   const [open, setOpen] = useState(startOpen);
+  const [only, setOnly] = useState<string | undefined>(undefined);
+  const close = () => { setOpen(false); setOnly(undefined); };
   return (
     <aside className={`sidebar explorer-pane no-print ${open ? 'expanded' : 'rail'}`} aria-label="Project Explorer">
       {open
-        ? <ExplorerPanel {...props} onCollapse={() => setOpen(false)} />
-        : <ExplorerRail sections={buildExplorerSections(props.state)} onExpand={() => setOpen(true)} />}
+        ? <ExplorerPanel {...props} onCollapse={close} onlySection={only} onShowAll={() => setOnly(undefined)} />
+        : <ExplorerRail sections={buildExplorerSections(props.state)} onExpand={() => setOpen(true)} onOpenSection={(id) => { setOnly(id); setOpen(true); }} />}
     </aside>
   );
 };

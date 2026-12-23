@@ -22,7 +22,9 @@ An installable, pure client-side Progressive Web App (PWA) featuring a wide 2-le
   - Products of a connected AI vendor are authorized automatically; nothing is granted to an AI that is not connected.
   - Per-tool permission consent, granular CRUD toggles, API keys kept only on your device, local CRUD explorer, and downloadable `antigravity-mcp-bridge.json`.
 - **Easy to use**:
-  - Greets you by first name. **Basic** mode (default) folds expert controls behind "Show advanced options"; **Advanced** shows everything. Switch in the top bar or Settings. Hover or focus any control for a 30+ word tip; tips can be switched off in Settings.
+  - Greets you by first name. **Basic** mode (default) folds expert controls behind "Show advanced options"; **Advanced** shows everything. Switch in the top bar or Settings. Hover or focus any control for a 30+ word tip; the **Tips on/off** button beside the mode selector (or Settings) turns them off.
+  - The left menu is always visible as an icon rail: the logo opens the whole menu, and each category icon opens only that category.
+  - **Light** is the default theme; Dark is soft rather than near-black. All six themes are contrast-checked by tests (text 4.5:1, borders 3:1).
   - Timezone is filled in from your device. The bottom-left sidebar button steps through all six colour themes.
 - **AI Assistant**:
   - Add an OpenRouter key in Settings (kept in your encrypted vault) and pick from every live OpenRouter model; the assistant then uses OpenRouter and knows your first name, date and local time.

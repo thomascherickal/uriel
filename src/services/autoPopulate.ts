@@ -10,11 +10,9 @@ export function detectSystemTimezone(): string {
   }
 }
 
+/** Light is the default theme for everyone; the choice is saved with the vault once changed. */
 export function detectPreferredTheme(): ThemeMode {
-  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
-  return 'dark';
+  return 'light';
 }
 
 export function detectDesktopNotificationsEnabled(): boolean {

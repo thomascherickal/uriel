@@ -2,6 +2,7 @@
 @import './styles/themes.css';
 @import './styles/themesBold.css';
 @import './styles/accents.css';
+@import './styles/accentsLight.css';
 @import './styles/base.css';
 @import './styles/shell.css';
 @import './styles/menu.css';
