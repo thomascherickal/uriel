@@ -1,5 +1,6 @@
 import type { AiProviderConfig, SupervisorState } from '../types';
 import type { AssistantMessage } from '../types/chat';
+import { LOCAL_NO_KEY_PROVIDERS } from './ai/byok';
 import { buildContextPrompt, buildOfflineBriefing } from './ai/prompt';
 import {
   callClaudeProvider,
@@ -16,8 +17,6 @@ export {
   mergeModelOptions,
   parseModelsResponse,
 } from './ai/modelCatalog';
-
-const LOCAL_NO_KEY_PROVIDERS = new Set(['ollama', 'llamacpp', 'lmstudio', 'unsloth']);
 
 export async function runSupervisorBriefing(
   provider: AiProviderConfig,

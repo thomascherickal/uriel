@@ -14,7 +14,7 @@ Uriel (`uriel`) is a pure client-side PWA with an encrypted zero-knowledge **Vau
 
 1. **Hybrid AI Routing**:
    - Cloud BYOK providers and local OpenAI-compatible servers (`llama.cpp` on `:8080`, `LM Studio` on `:1234`, `Unsloth Studio` on `:8888`, plus `Ollama` on `:11434`) are called directly from the browser with optional Bearer auth and auto-populated `/v1/models` dropdowns.
-   - A dev-only Vite middleware endpoint (`/api/ai-cli` in `vite-vault-handlers.ts`) invokes locally installed CLIs (`claude`, `gemini`, `codex`) via `execFile` (no shell interpolation) when selected in the AI Assistant.
+   - (Removed by [ADR-0011](0011-api-keys-only.md): the local CLI bridge is gone.)
    - If no live provider or CLI is reachable, the AI Assistant gracefully falls back to the local deterministic context engine.
 
 2. **Guarded Voice Command Pipeline**:
@@ -29,4 +29,4 @@ Uriel (`uriel`) is a pure client-side PWA with an encrypted zero-knowledge **Vau
 ## Consequences
 
 - **Positive**: Zero external speech SDK dependencies, full local-first AI privacy (llama.cpp, LM Studio, Unsloth Studio), and safe voice-driven mutations.
-- **Trade-off**: The local CLI bridge (`/api/ai-cli`) only operates when running locally via `npm run dev`; hosted static PWA builds use BYOK cloud APIs, local HTTP servers, or deterministic fallback.
+- **Trade-off**: Hosted static PWA builds use BYOK cloud APIs, local HTTP servers, or deterministic fallback.

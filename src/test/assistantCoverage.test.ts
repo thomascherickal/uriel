@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { askAiAssistant, callLocalCliBridge, pickAssistantProvider } from '../lib/ai/assistant';
+import { askAiAssistant, pickAssistantProvider } from '../lib/ai/assistant';
 import { callOpenAiCompatibleProvider } from '../lib/ai/providers';
 import { createThomasDefaultState } from '../data/presets';
 import { startSpeechCapture, type SpeechWindowLike } from '../services/voice/speechRecognition';
@@ -15,7 +15,7 @@ describe('100% branch coverage for Local AI, Assistant, and Speech', () => {
     expect(res.summary).toBe('Local GGUF reply');
   });
 
-  it('covers pickAssistantProvider, CLI error/empty branches, and askAiAssistant live + fallback', async () => {
+  it('covers pickAssistantProvider, and askAiAssistant live + fallback', async () => {
     const state = createThomasDefaultState();
     const withDefaults = state.aiProviders.map((p) => (p.id === 'claude' ? { ...p, isDefault: true, permissionGranted: true } : p));
     expect(pickAssistantProvider([], 'auto')).toBeNull();
@@ -25,13 +25,6 @@ describe('100% branch coverage for Local AI, Assistant, and Speech', () => {
     const nonePermitted = state.aiProviders.map((p) => ({ ...p, permissionGranted: false, isDefault: false }));
     expect(pickAssistantProvider(nonePermitted, 'auto')?.id).toBe(state.aiProviders[0].id);
     expect(pickAssistantProvider([], 'llamacpp')).toBeNull();
-
-    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response(JSON.stringify({ error: 'no cli' }), { status: 502 }));
-    await expect(callLocalCliBridge('codex', 'hi')).rejects.toThrow('no cli');
-    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response(JSON.stringify({}), { status: 500 }));
-    await expect(callLocalCliBridge('codex', 'hi')).rejects.toThrow('HTTP 500');
-    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response(JSON.stringify({}), { status: 200 }));
-    expect((await callLocalCliBridge('gemini', 'hi')).summary).toBe('No response.');
 
     const unpermitted = await askAiAssistant({ ...state, aiProviders: nonePermitted }, 'Overview', 'status', 'auto');
     expect(unpermitted.providerName).toBe('Uriel Offline Supervisor');
