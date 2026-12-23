@@ -64,7 +64,7 @@ export async function callOllamaProvider(provider: AiProviderConfig, prompt: str
 export async function callOpenAiCompatibleProvider(provider: AiProviderConfig, prompt: string): Promise<SupervisorBriefingResult> {
   const headers: Record<string, string> = { 'content-type': 'application/json' };
   if (provider.apiKey.trim()) headers.authorization = `Bearer ${provider.apiKey.trim()}`;
-  if (provider.id === 'openrouter') { headers['X-Title'] = 'Uriel'; headers['HTTP-Referer'] = 'https://github.com/thomascherickal/uriel-my-digital-assistant'; }
+  if (provider.id === 'openrouter') { headers['X-Title'] = 'Uriel'; headers['HTTP-Referer'] = 'https://github.com/thomascherickal/uriel'; }
   const res = await fetch(provider.endpointUrl, {
     method: 'POST',
     headers,
