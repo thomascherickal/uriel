@@ -1,8 +1,8 @@
 import type { AnchorProject, DailyHabit, PresetId, TimeBlock, WeeklyQuota } from '../../types';
 import type { RolePresetTemplate } from './types';
-import { ALL_250_ROLE_PRESETS } from './catalog';
+import { ALL_ROLE_PRESETS } from './catalog';
 
-export const ROLE_PRESETS: RolePresetTemplate[] = ALL_250_ROLE_PRESETS;
+export const ROLE_PRESETS: RolePresetTemplate[] = ALL_ROLE_PRESETS;
 
 function dedupeById<T extends { id: string }>(items: T[]): T[] {
   const seen = new Set<string>();

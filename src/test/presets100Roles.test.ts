@@ -9,8 +9,8 @@ import {
 
 const countWords = (text: string): number => text.trim().split(/\s+/).filter(Boolean).length;
 
-describe('25 Categories × 10 Roles = 250 Preset Roles, Deep Customization & Zero Default AIs', () => {
-  it('defines 25 categories with 10 unique presets each (250 total) and defaults AIs to none', () => {
+describe('25 Categories × 12 Roles = 300 Preset Roles, Deep Customization & Zero Default AIs', () => {
+  it('defines 25 categories with 12 unique presets each (300 total) and defaults AIs to none', () => {
     expect(PRESET_CATEGORIES).toHaveLength(25);
     expect(PRESET_CATEGORIES).toContain('Musicians');
     expect(PRESET_CATEGORIES).toContain('Legal');
@@ -18,10 +18,10 @@ describe('25 Categories × 10 Roles = 250 Preset Roles, Deep Customization & Zer
     expect(PRESET_CATEGORIES).toContain('Consultant');
     expect(PRESET_CATEGORIES).toContain('Nonprofit & Civic Impact');
     expect(PRESET_CATEGORIES).toContain('HR, Recruiting & People Ops');
-    expect(ROLE_PRESETS).toHaveLength(250);
-    expect(new Set(ROLE_PRESETS.map((r) => r.id)).size).toBe(250);
+    expect(ROLE_PRESETS).toHaveLength(300);
+    expect(new Set(ROLE_PRESETS.map((r) => r.id)).size).toBe(300);
     for (const cat of PRESET_CATEGORIES) {
-      expect(ROLE_PRESETS.filter((r) => r.category === cat)).toHaveLength(10);
+      expect(ROLE_PRESETS.filter((r) => r.category === cat)).toHaveLength(12);
     }
 
     const aiDefaults = createDefaultAiProviders();

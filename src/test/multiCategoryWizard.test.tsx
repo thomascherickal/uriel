@@ -19,7 +19,7 @@ describe('Multi-Category Preset Selection & Musicians Category UI', () => {
       />
     );
 
-    expect(screen.getByText(/0 Selected · 250 Shown/i)).toBeInTheDocument();
+    expect(screen.getByText(/0 Selected · 300 Shown/i)).toBeInTheDocument();
 
     const legalBtn = screen.getByRole('button', { name: /^Legal$/i });
     const freelanceBtn = screen.getByRole('button', { name: /^Freelance$/i });
@@ -28,25 +28,25 @@ describe('Multi-Category Preset Selection & Musicians Category UI', () => {
 
     await user.click(legalBtn);
     expect(legalBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/0 Selected · 10 Shown/i)).toBeInTheDocument();
+    expect(screen.getByText(/0 Selected · 12 Shown/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Corporate & M&A Attorney/i })).toBeInTheDocument();
 
     await user.click(freelanceBtn);
     await user.click(consultantBtn);
-    expect(screen.getByText(/0 Selected · 30 Shown/i)).toBeInTheDocument();
+    expect(screen.getByText(/0 Selected · 36 Shown/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Freelance Full-Stack Developer/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Cybersecurity & vCISO Consultant/i })).toBeInTheDocument();
 
     await user.click(musiciansBtn);
     expect(musiciansBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/0 Selected · 40 Shown/i)).toBeInTheDocument();
+    expect(screen.getByText(/0 Selected · 48 Shown/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Classical Violinist/i })).toBeInTheDocument();
 
     await user.click(legalBtn);
     expect(legalBtn).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.getByText(/0 Selected · 30 Shown/i)).toBeInTheDocument();
+    expect(screen.getByText(/0 Selected · 36 Shown/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /^All$/i }));
-    expect(screen.getByText(/0 Selected · 250 Shown/i)).toBeInTheDocument();
+    expect(screen.getByText(/0 Selected · 300 Shown/i)).toBeInTheDocument();
   });
 });

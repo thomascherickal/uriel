@@ -8,12 +8,12 @@ import {
 import { buildExplorerSections } from '../services/explorerTree';
 import { buildContextPrompt } from '../lib/ai/prompt';
 
-describe('Deep Role Customization & Full Editability Across All 250 Roles', () => {
+describe('Deep Role Customization & Full Editability Across All 300 Roles', () => {
   it('differentiates all 25 categories, covers fallbacks, and supports disabling every optional module', () => {
     expect(new Set(PRESET_CATEGORIES.map((c) => CATEGORY_PROFILES[c].accentPalette)).size).toBeGreaterThanOrEqual(7);
     expect(new Set(PRESET_CATEGORIES.map((c) => CATEGORY_PROFILES[c].layoutDensity)).size).toBe(3);
     expect(new Set(PRESET_CATEGORIES.map((c) => CATEGORY_PROFILES[c].labels.commandTitle)).size).toBe(25);
-    expect(new Set(ROLE_PRESETS.map((r) => r.appCustomization.workspace.aiSystemDirective)).size).toBe(250);
+    expect(new Set(ROLE_PRESETS.map((r) => r.appCustomization.workspace.aiSystemDirective)).size).toBe(300);
 
     const blank = createBlankSupervisorState();
     expect(resolveWorkspaceCustomization({ ...blank, customization: undefined }).accentPalette).toBe('brass');

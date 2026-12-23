@@ -14,8 +14,8 @@ export async function loadFacts() {
       aiCount: providers.length,
       mcpCount: connectors.length,
       connectors,
-      roleCount: roles.ALL_250_ROLE_PRESETS.length,
-      roleCategoryCount: new Set(roles.ALL_250_ROLE_PRESETS.map((r) => r.category)).size,
+      roleCount: roles.ALL_ROLE_PRESETS.length,
+      roleCategoryCount: new Set(roles.ALL_ROLE_PRESETS.map((r) => r.category)).size,
     };
   } finally {
     await server.close();

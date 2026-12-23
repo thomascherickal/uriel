@@ -41,8 +41,8 @@ describe('slices, reports, presets, and mcpCatalog', () => {
     expect(getDefaultAiSummary(toggleDefaultAiProvider(backToClaude, 'claude'))).toBe('None');
   });
 
-  it('ships 250 role presets across 25 categories, merges multi-select roles, and exports 108 MCP tools bridge JSON', () => {
-    expect(ROLE_PRESETS).toHaveLength(250);
+  it('ships 300 role presets across 25 categories, merges multi-select roles, and exports 108 MCP tools bridge JSON', () => {
+    expect(ROLE_PRESETS).toHaveLength(300);
     expect(mergeRolePresets([]).projects).toEqual([]);
     expect(mergeRolePresets(['custom']).projects).toEqual([]);
     expect(mergeRolePresets(['nonexistent' as never]).roleTitle).toBe('Personal Uriel');
