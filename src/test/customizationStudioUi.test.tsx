@@ -36,7 +36,7 @@ describe('Role Customization Studio UI & Live App Reflection', () => {
     expect(screen.getByText('court')).toBeInTheDocument();
 
     // Switch role via filter & dropdown to Freelance Full-Stack Developer
-    await user.type(screen.getByLabelText(/Filter 250 Role Presets/i), 'Freelance Full-Stack');
+    await user.type(screen.getByLabelText(/Filter 300 Role Presets/i), 'Freelance Full-Stack');
     await user.selectOptions(screen.getByLabelText(/Apply Role Preset/i), 'freelance-fullstack-dev');
     expect(screen.getByRole('heading', { name: /Freelance Studio Deck/i })).toBeInTheDocument();
 

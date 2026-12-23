@@ -20,9 +20,9 @@ describe('ThemePicker', () => {
     expect(screen.getByRole('button', { name: /toggle light and dark/i })).toHaveTextContent('Dark');
   });
 
-  it('labels the sidebar switch by scheme', () => {
+  it('shows the current and next theme on the sidebar button', () => {
     const props = { profileName: 'T', screen: 'dashboard', unhandledMailCount: 0, mcpCount: 0, canInstallPwa: false, onSelectScreen: vi.fn(), onInstallPwa: vi.fn(), onToggleTheme: vi.fn(), onLockVault: vi.fn() } as unknown;
     render(<AppSidebar {...(props as unknown as React.ComponentProps<typeof AppSidebar>)} theme="artistic" />);
-    expect(screen.getByText('Light Mode')).toBeTruthy();
+    expect(screen.getByText('Artistic → Techno')).toBeTruthy();
   });
 });

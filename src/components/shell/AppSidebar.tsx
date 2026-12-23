@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { AppWindow, ChevronDown, ChevronRight, Download, LogOut, Moon, Sun } from 'lucide-react';
+import { AppWindow, ChevronDown, ChevronRight, Download, LogOut } from 'lucide-react';
 import type { ScreenKey, ThemeMode } from '../../types';
-import { isDarkTheme } from '../../data/themes';
+import { ThemeCycleButton } from './ThemeCycleButton';
 import { BrandIcon } from '../common/BrandIcon';
 import { NAV_GROUPS, NAV_ITEMS } from './navHierarchy';
 
@@ -60,7 +60,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
       <div className="sidebar-footer">
         <button type="button" className="btn btn-sm btn-cobalt" onClick={() => onSelectScreen('settings')}><AppWindow size={14} /> Create Standalone App</button>
         {canInstallPwa && <button type="button" className="btn btn-primary btn-sm" onClick={onInstallPwa}><Download size={14} /> Install PWA App</button>}
-        <button type="button" className="btn btn-sm" onClick={onToggleTheme}>{isDarkTheme(theme) ? <Sun size={14} /> : <Moon size={14} />} {isDarkTheme(theme) ? 'Light Mode' : 'Dark Mode'}</button>
+        <ThemeCycleButton theme={theme} onCycle={onToggleTheme} />
         <button type="button" className="btn btn-sm btn-danger" onClick={onLockVault}><LogOut size={14} /> Show Splash Screen</button>
       </div>
     </aside>

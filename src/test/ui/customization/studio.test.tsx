@@ -43,7 +43,7 @@ describe('CustomizationStudio', () => {
 
   it('filters role presets by label and category and shows counts', () => {
     render(<Host />);
-    const filter = screen.getByLabelText(/Filter 250 Role Presets/);
+    const filter = screen.getByLabelText(/Filter 300 Role Presets/);
     fireEvent.change(filter, { target: { value: 'zzzz-none' } });
     expect(screen.getByText(/\(0 shown\)/)).toBeInTheDocument();
     fireEvent.change(filter, { target: { value: 'legal' } });

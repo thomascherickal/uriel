@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { THEMES, findTheme, isDarkTheme, themeScheme, toggledTheme } from '../../data/themes';
+import { THEMES, findTheme, isDarkTheme, nextTheme, themeLabel, themeScheme, toggledTheme } from '../../data/themes';
 import { parseCommandInput } from '../../services/commandParser';
 import { executeCommandAction } from '../../services/commandExecutor';
 import { createBlankSupervisorState } from '../../data/presets';
@@ -17,6 +17,13 @@ describe('colour themes', () => {
     expect(isDarkTheme('artistic')).toBe(true);
     expect(toggledTheme('techno')).toBe('light');
     expect(toggledTheme('professional')).toBe('dark');
+  });
+
+  it('cycles through every theme and wraps round', () => {
+    const seen = [] as string[]; let t = THEMES[0].id;
+    for (let i = 0; i < THEMES.length; i++) { seen.push(t); t = nextTheme(t); }
+    expect(seen).toEqual(THEMES.map((x) => x.id)); expect(t).toBe('light');
+    expect(themeLabel('techno')).toBe('Techno'); expect(themeLabel('x' as never)).toBe('Dark');
   });
 
   it('finds a theme by name', () => {

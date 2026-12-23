@@ -10,10 +10,11 @@ import { VoiceDictationButton } from '../voice/VoiceDictationButton';
 interface AiAssistantDrawerProps extends AssistantChatArgs {
   initialPrompt?: string | null;
   onClose: () => void;
+  onOpenSettings?: () => void;
 }
 
 export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
-  initialPrompt, onClose, ...chatArgs
+  initialPrompt, onClose, onOpenSettings, ...chatArgs
 }) => {
   const { state, activeLabel } = chatArgs;
   const [target, setTarget] = useState<AssistantTarget>('auto');
@@ -57,6 +58,12 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
         <AssistantEnginePicker target={target} providers={state.aiProviders} onChange={setTarget} />
         {messages.length > 0 && <button type="button" className="btn btn-sm" onClick={clear}>Clear chat</button>}
       </div>
+      {!state.aiProviders.some((p) => p.permissionGranted) && (
+        <div role="note" className="pill pill-brass" style={{ whiteSpace: 'normal', display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          <span>Add your OpenRouter key to get live, intelligent answers.</span>
+          {onOpenSettings && <button type="button" className="btn btn-sm btn-primary" onClick={onOpenSettings}>Open Settings</button>}
+        </div>
+      )}
       <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 10, padding: '6px 2px' }}>
         {messages.length === 0 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

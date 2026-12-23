@@ -25,3 +25,11 @@ export const toggledTheme = (theme: ThemeMode): ThemeMode => (isDarkTheme(theme)
 export function findTheme(text: string): ThemeMode | undefined {
   return THEMES.find((t) => t.id === text.trim().toLowerCase())?.id;
 }
+
+/** The next theme in picker order, wrapping round, for the one-tap sidebar button. */
+export function nextTheme(theme: ThemeMode): ThemeMode {
+  const i = THEMES.findIndex((t) => t.id === theme);
+  return THEMES[(i + 1) % THEMES.length].id;
+}
+
+export const themeLabel = (theme: ThemeMode): string => THEMES.find((t) => t.id === theme)?.label ?? 'Dark';

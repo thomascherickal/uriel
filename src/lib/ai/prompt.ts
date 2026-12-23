@@ -1,3 +1,5 @@
+import { firstName } from '../../services/firstName';
+import { localTimeIn } from '../../services/timezones';
 import type { SupervisorState } from '../../types';
 import type { AssistantMessage } from '../../types/chat';
 import { ANSWER_RULES, formatHistory } from './chatPrompt';
@@ -35,10 +37,11 @@ export function buildContextPrompt(state: SupervisorState, userPrompt: string, h
     .map((m) => `- [${m.priority.toUpperCase()}] ${m.subject} (${m.from}) -> ${m.actionRequired}`)
     .join('\n');
 
-  return `You are ${state.profile.name}'s Digital Assistant (Persona: ${state.profile.coachingPersona}).
+  return `You are ${state.profile.name}'s Digital Assistant (address them as ${firstName(state.profile) || 'the user'}; Persona: ${state.profile.coachingPersona}).
 Role: ${state.profile.roleTitle}
 Directive: ${custom.aiSystemDirective}
 Working Hours: ${state.profile.workStart}–${state.profile.workEnd} (${state.profile.timezone})
+Now: ${new Date().toISOString().slice(0, 10)}, ${localTimeIn(state.profile.timezone) || 'time unknown'} in their timezone
 Focus Sprint: ${custom.focusSprintMinutes}m (${custom.breakMinutes}m break) · Priority Keywords: ${custom.inboxPriorityKeywords.join(', ')}
 
 ANCHOR PROJECTS & DEADLINES:

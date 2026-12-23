@@ -33,7 +33,7 @@ describe('PhaseIdentity', () => {
     await user.click(container.querySelector('.grid-3 button') as Element);
     expect(onToggle).toHaveBeenCalled();
     for (const input of container.querySelectorAll('.grid-2 input')) fireEvent.change(input, { target: { value: input.getAttribute('type') === 'time' ? '08:00' : 'zed' } });
-    expect(onProfile).toHaveBeenCalledTimes(5);
+    expect(onProfile).toHaveBeenCalledTimes(6);
     rerender(<PhaseIdentity profile={state.profile} selectedPresetIds={[first.id, 'ghost' as never]} onTogglePreset={onToggle} onClearPresets={onClear} onChangeProfile={onProfile} />);
     expect(container.querySelector('pre')?.textContent).toContain(first.detailedBrief.slice(0, 20));
     await user.click(screen.getByRole('button', { name: /Clear All/ }));

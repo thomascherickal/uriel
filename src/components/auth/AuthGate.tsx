@@ -4,6 +4,7 @@ import { requireSignIn } from '../../lib/accounts/session';
 import { hasUsers } from '../../lib/accounts/userFiles';
 import { AuthForm, type AuthMode } from './AuthForm';
 import { RecoveryNotice } from './RecoveryNotice';
+import { TooltipLayer } from '../common/TooltipLayer';
 
 /** Stands in front of the app: nothing is shown or saved until a user has signed in. */
 export const AuthGate: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -36,6 +37,7 @@ export const AuthGate: React.FC<{ children: React.ReactNode }> = ({ children }) 
   if (!mode) return null;
   return (
     <div className="modal-backdrop">
+      <TooltipLayer enabled />
       {recovery
         ? <RecoveryNotice code={recovery} onContinue={() => setReady(true)} />
         : <AuthForm key={mode} mode={mode} onMode={setMode} onDone={done} />}

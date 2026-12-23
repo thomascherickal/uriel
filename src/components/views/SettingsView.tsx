@@ -4,6 +4,10 @@ import { StandaloneBuilderCard } from '../StandaloneBuilderCard';
 import { EncryptedSyncCard } from '../sync/EncryptedSyncCard';
 import { AboutUrielCard } from './AboutUrielCard';
 import { YourDataCard } from './YourDataCard';
+import { TimezoneCard } from './TimezoneCard';
+import { OpenRouterCard } from './OpenRouterCard';
+import { InterfaceCard } from './InterfaceCard';
+import { AdvancedOnly } from '../common/UiMode';
 
 interface SettingsViewProps {
   state: SupervisorState;
@@ -30,6 +34,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const gistSync: GistSyncConfig = state.gistSync ?? { gistId: '', githubToken: '', lastSyncedAt: null };
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <InterfaceCard profile={state.profile} onChange={(patch) => onChangeState((s) => ({ ...s, profile: { ...s.profile, ...patch } }))} />
       <EncryptedSyncCard
         config={gistSync}
         onChangeConfig={(next) => onChangeState((s) => ({ ...s, gistSync: next }))}
@@ -37,10 +42,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         onPullAndMergeGist={onPullAndMergeGist}
         onMergeLocalDiskFile={onMergeLocalDiskFile}
       />
-      <StandaloneBuilderCard state={state} canInstallPwa={canInstallPwa} onTriggerPwaInstall={onTriggerPwaInstall} />
+      <AdvancedOnly title="standalone app builder"><StandaloneBuilderCard state={state} canInstallPwa={canInstallPwa} onTriggerPwaInstall={onTriggerPwaInstall} /></AdvancedOnly>
       <div className="grid-2">
         <AboutUrielCard />
         <YourDataCard state={state} />
+        <OpenRouterCard providers={state.aiProviders} onChange={(update) => onChangeState((s) => ({ ...s, aiProviders: update(s.aiProviders) }))} />
+        <TimezoneCard timezone={state.profile.timezone} onChange={(timezone) => onChangeState((s) => ({ ...s, profile: { ...s.profile, timezone } }))} />
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <h2 style={{ fontSize: '1.15rem' }}>Dashboard Widget Customization</h2>
           {WIDGET_TOGGLES.map(([key, label]) => (

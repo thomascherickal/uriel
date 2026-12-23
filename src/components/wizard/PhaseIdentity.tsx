@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { CheckCircle2, Search, X } from 'lucide-react';
 import type { PresetId, UserProfile } from '../../types';
 import { PRESET_CATEGORIES, ROLE_PRESETS, type PresetCategory } from '../../data/presets';
+import { AdvancedOnly } from '../common/UiMode';
 
 interface PhaseIdentityProps {
   profile: UserProfile;
@@ -79,12 +80,13 @@ export const PhaseIdentity: React.FC<PhaseIdentityProps> = ({
       </div>
       <div className="grid-2">
         <div className="field"><label>Your Name</label><input className="input" value={profile.name} onChange={(e) => onChangeProfile({ ...profile, name: e.target.value })} /></div>
+        <div className="field"><label>First name to greet you by (optional)</label><input className="input" value={profile.preferredName ?? ''} onChange={(e) => onChangeProfile({ ...profile, preferredName: e.target.value })} /></div>
         <div className="field"><label>Role / Mission Title</label><input className="input" value={profile.roleTitle} onChange={(e) => onChangeProfile({ ...profile, roleTitle: e.target.value })} /></div>
         <div className="field"><label>Timezone</label><input className="input font-mono" value={profile.timezone} onChange={(e) => onChangeProfile({ ...profile, timezone: e.target.value })} /></div>
-        <div className="grid-2">
+        <AdvancedOnly title="working hours"><div className="grid-2">
           <div className="field"><label>Start</label><input type="time" className="input font-mono" value={profile.workStart} onChange={(e) => onChangeProfile({ ...profile, workStart: e.target.value })} /></div>
           <div className="field"><label>End</label><input type="time" className="input font-mono" value={profile.workEnd} onChange={(e) => onChangeProfile({ ...profile, workEnd: e.target.value })} /></div>
-        </div>
+        </div></AdvancedOnly>
       </div>
     </div>
   );
