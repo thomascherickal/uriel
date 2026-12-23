@@ -8,7 +8,7 @@ describe('aiClient core & Claude/Gemini', () => {
   it('rejects without permission and runs offline engine when key is blank', async () => {
     const state = createThomasDefaultState();
     const claude = { ...state.aiProviders.find((p) => p.id === 'claude')!, permissionGranted: true };
-    await expect(runSupervisorBriefing({ ...claude, permissionGranted: false }, state, 'Hi')).rejects.toThrow(/Permission/i);
+    await expect(runSupervisorBriefing({ ...claude, permissionGranted: false }, state, 'Hi')).rejects.toThrow(/not connected/i);
 
     const res = await runSupervisorBriefing(claude, state, 'Plan today');
     expect(res.mode).toBe('local-engine');

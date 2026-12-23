@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Bot, Send, Sparkles, X } from 'lucide-react';
 import type { AssistantTarget } from '../../lib/ai/assistant';
 import { useAssistantChat, type AssistantChatArgs } from '../../hooks/useAssistantChat';
+import { isConnected } from '../../lib/ai/byok';
 import { AssistantEnginePicker } from './AssistantEnginePicker';
 import { AssistantMessageList } from './AssistantMessageList';
 import { resolveWorkspaceCustomization } from '../../services/customization/mutators';
@@ -58,7 +59,7 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
         <AssistantEnginePicker target={target} providers={state.aiProviders} onChange={setTarget} />
         {messages.length > 0 && <button type="button" className="btn btn-sm" onClick={clear}>Clear chat</button>}
       </div>
-      {!state.aiProviders.some((p) => p.permissionGranted) && (
+      {!state.aiProviders.some(isConnected) && (
         <div role="note" className="pill pill-brass" style={{ whiteSpace: 'normal', display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <span>Add your OpenRouter key to get live, intelligent answers.</span>
           {onOpenSettings && <button type="button" className="btn btn-sm btn-primary" onClick={onOpenSettings}>Open Settings</button>}

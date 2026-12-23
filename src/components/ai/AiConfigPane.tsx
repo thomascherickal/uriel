@@ -25,13 +25,10 @@ export const AiConfigPane: React.FC<AiConfigPaneProps> = ({
           <CheckCircle2 size={14} /> {selected.isDefault ? 'Default Engine (On)' : 'Add as Default'}
         </button>
       </div>
-      <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.84rem', fontWeight: 600, cursor: 'pointer' }}>
-        <input type="checkbox" checked={selected.permissionGranted} onChange={(e) => onPatch({ permissionGranted: e.target.checked })} />
-        <ShieldCheck size={15} style={{ color: 'var(--accent-emerald)' }} /> Grant permission to access {selected.name}
-      </label>
       <div className="field">
-        <label style={{ display: 'flex', alignItems: 'center', gap: 5 }}><KeyRound size={12} /> API Key (stays on this device)</label>
-        <input type="password" className="input font-mono" value={selected.apiKey} onChange={(e) => onPatch({ apiKey: e.target.value })} placeholder="sk-..." />
+        <label htmlFor="ai-key" style={{ display: 'flex', alignItems: 'center', gap: 5 }}><KeyRound size={12} /> API Key (stays on this device)</label>
+        <input id="ai-key" type="password" className="input font-mono" value={selected.apiKey} onChange={(e) => onPatch({ apiKey: e.target.value, permissionGranted: e.target.value.trim() !== '' })} placeholder="sk-..." />
+        <span style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)', display: 'flex', gap: 5 }}><ShieldCheck size={13} /> Typing a key connects {selected.name} to the assistant at once. Only API keys are used, never a subscription login.</span>
       </div>
       <div className="grid-2">
         <div className="field">

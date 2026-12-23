@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { isLightTheme, loadAccents, loadThemes, over, ratio, solid, type Rgb, type Tokens } from './contrastHelpers';
 
@@ -65,5 +65,13 @@ describe('every theme keeps WCAG AA contrast, resting and active', () => {
     expect(controls).toMatch(/::placeholder \{ color: var\(--ink-muted\)/);
     expect(shell).toMatch(/\.nav-item\.active \.nav-badge \{[^}]*var\(--btn-primary-ink\)/);
     expect(controls).toContain('var(--border-control)');
+  });
+});
+
+describe('selected buttons never hard-code a dark text colour', () => {
+  it('uses theme tokens for text on selected, active and primary items', () => {
+    const walk = (d: string): string[] => readdirSync(d).flatMap((f) => (f === 'test' ? [] : statSync(`${d}/${f}`).isDirectory() ? walk(`${d}/${f}`) : /\.(tsx|css)$/.test(f) ? [`${d}/${f}`] : []));
+    const bad = walk('src').filter((f) => /\bcolor:\s*'?#(?:0[0-9a-f]|1[0-4])[0-9a-f]{4}\b/i.test(readFileSync(f, 'utf8')) && !f.endsWith('AppErrorBoundary.tsx') && !/styles\/(tokens|themes|themesBold)\.css$/.test(f));
+    expect(bad).toEqual([]);
   });
 });

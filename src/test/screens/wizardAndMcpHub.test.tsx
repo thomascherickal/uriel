@@ -27,12 +27,15 @@ describe('SetupWizard', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Clear All' }));
     fireEvent.change(screen.getByText('Timezone').nextElementSibling!, { target: { value: '' } });
     for (let i = 0; i < 5; i++) next();
-    fireEvent.click(document.querySelector('input[type="checkbox"]')!);
+    expect(screen.getByRole('note').textContent).toMatch(/never with a Claude, ChatGPT or Gemini subscription/);
+    fireEvent.change(screen.getByLabelText('ChatGPT API key'), { target: { value: 'sk-mine-1' } });
     const persona = document.querySelector('select')!;
     fireEvent.change(persona, { target: { value: persona.options[persona.options.length - 1].value } });
     fireEvent.click(screen.getByRole('button', { name: /Generate My Uriel/ }));
     expect(onApply).toHaveBeenCalledWith(expect.objectContaining({ profile: expect.objectContaining({ presetId: 'custom', setupCompleted: true }) }));
     expect(onApply.mock.calls[0][0].profile.timezone).not.toBe('');
+    const chat = onApply.mock.calls[0][0].aiProviders.find((a: { id: string }) => a.id === 'chatgpt');
+    expect(chat).toMatchObject({ apiKey: 'sk-mine-1', permissionGranted: true, isDefault: true });
     expect(onFinish).toHaveBeenCalled();
   });
 });
