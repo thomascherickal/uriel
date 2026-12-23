@@ -17,3 +17,7 @@
 .md th { background: var(--bg-elevated); }
 .md hr { border: none; border-top: 1px solid var(--border-hairline); margin: 0.8em 0; }
 .chat-error { background: var(--accent-crimson-soft); border-color: var(--accent-crimson); color: var(--ink-primary); }
+.md li > ul, .md li > ol { margin: 0.2em 0 0; }
+.md ul.contains-task-list { list-style: none; padding-left: 0.2em; }
+.md .task-list-item input { margin: 0 6px 0 0; vertical-align: middle; accent-color: var(--accent-brass); opacity: 1; }
+.md img { max-width: 100%; height: auto; }
