@@ -79,6 +79,7 @@ export const PhaseIdentity: React.FC<PhaseIdentityProps> = ({
       </div>
       <div className="grid-2">
         <div className="field"><label>Your Name</label><input className="input" value={profile.name} onChange={(e) => onChangeProfile({ ...profile, name: e.target.value })} /></div>
+        <div className="field"><label>First name to greet you by (optional)</label><input className="input" value={profile.preferredName ?? ''} onChange={(e) => onChangeProfile({ ...profile, preferredName: e.target.value })} /></div>
         <div className="field"><label>Role / Mission Title</label><input className="input" value={profile.roleTitle} onChange={(e) => onChangeProfile({ ...profile, roleTitle: e.target.value })} /></div>
         <div className="field"><label>Timezone</label><input className="input font-mono" value={profile.timezone} onChange={(e) => onChangeProfile({ ...profile, timezone: e.target.value })} /></div>
         <div className="grid-2">

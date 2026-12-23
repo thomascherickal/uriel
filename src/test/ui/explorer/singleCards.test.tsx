@@ -72,6 +72,6 @@ describe('explorer single cards', () => {
     await user.type(screen.getByLabelText(/Filter Project Explorer/i), 'zzz-nomatch');
     rerender(<ProjectExplorer state={{ ...state, theme: 'light' }} selectedTarget={{ kind: 'overview' }} canInstallPwa={false} {...props} />);
     expect(screen.queryByText(/Install PWA/)).toBeNull();
-    expect(screen.getByText(/Dark Mode/)).toBeInTheDocument();
+    expect(screen.getByText(/Light → Dark/)).toBeInTheDocument();
   });
 });

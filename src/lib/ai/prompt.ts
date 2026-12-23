@@ -1,3 +1,4 @@
+import { firstName } from '../../services/firstName';
 import type { SupervisorState } from '../../types';
 import type { AssistantMessage } from '../../types/chat';
 import { ANSWER_RULES, formatHistory } from './chatPrompt';
@@ -35,7 +36,7 @@ export function buildContextPrompt(state: SupervisorState, userPrompt: string, h
     .map((m) => `- [${m.priority.toUpperCase()}] ${m.subject} (${m.from}) -> ${m.actionRequired}`)
     .join('\n');
 
-  return `You are ${state.profile.name}'s Digital Assistant (Persona: ${state.profile.coachingPersona}).
+  return `You are ${state.profile.name}'s Digital Assistant (address them as ${firstName(state.profile) || 'the user'}; Persona: ${state.profile.coachingPersona}).
 Role: ${state.profile.roleTitle}
 Directive: ${custom.aiSystemDirective}
 Working Hours: ${state.profile.workStart}–${state.profile.workEnd} (${state.profile.timezone})

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import type { ScreenKey, ThemeMode } from './types';
-import { toggledTheme } from './data/themes';
+import { nextTheme, toggledTheme } from './data/themes';
 import { createBlankSupervisorState, createThomasDefaultState } from './data/presets';
 import { recordCheckInCompletion, recordDailyReviewCompletion, snoozeSchedule } from './services/scheduler';
 import { acknowledgeSleepReminder, createDefaultSleepTimer, snoozeSleepReminder } from './services/sleepTimer';
@@ -48,7 +48,7 @@ export const App: React.FC = () => {
   const guard = useSafeguards({ state, edits, auth, replaceState, onSaved: setLastSavedAt });
   const actions = createVaultActionHandlers({ account: auth.account, legacyPassword: auth.legacyPassword, state, setState, setLastSavedAt, flashStatus });
   const ai = useAssistantAndVoice({ state, activeScreen, setState, setTarget, setFocusMinutes, saveSlice: actions.saveSlice, flashStatus });
-  const setTheme = (theme: ThemeMode) => setState((s) => ({ ...s, theme })); const toggleTheme = () => setState((s) => ({ ...s, theme: toggledTheme(s.theme) }));
+  const setTheme = (theme: ThemeMode) => setState((s) => ({ ...s, theme })); const toggleTheme = () => setState((s) => ({ ...s, theme: toggledTheme(s.theme) })); const cycleTheme = () => setState((s) => ({ ...s, theme: nextTheme(s.theme) }));
 
   useEffect(() => {
     document.documentElement.dataset.theme = state.theme;
@@ -75,7 +75,7 @@ export const App: React.FC = () => {
       {checkInMode && <DailyCheckInModal scheduledTime={checkInMode === 'review' ? (activeSchedule.reviewTimeOfDay ?? '16:00') : activeSchedule.timeOfDay} snoozeMinutes={activeSchedule.snoozeMinutes} projects={state.projects} quotas={state.weeklyQuotas} habits={state.habits} onComplete={({ projects, quotas, habits, summary, goalsUpdatedCount }) => { setState((s) => ({ ...s, projects, weeklyQuotas: quotas, habits, dailySchedule: checkInMode === 'review' ? recordDailyReviewCompletion(s.dailySchedule, summary, goalsUpdatedCount) : recordCheckInCompletion(s.dailySchedule, summary, goalsUpdatedCount) })); checkIn.close(); flashStatus(checkInMode === 'review' ? '4:00 PM Daily Review saved!' : '10:00 AM Daily Check-In saved!'); }} onSnooze={() => { setState((s) => ({ ...s, dailySchedule: snoozeSchedule(s.dailySchedule) })); checkIn.close(); }} onDismiss={checkIn.dismiss} />}
       {showShortcuts && <ShortcutsModal onClose={() => setShowShortcuts(false)} />}
       {ai.showPalette && <CommandPaletteModal onClose={() => ai.setShowPalette(false)} onExecute={ai.runCmd} onAskAi={ai.openAiWith} />}
-      <ProjectExplorer state={state} selectedTarget={target} canInstallPwa={Boolean(installEvent)} onSelectTarget={setTarget} onInstallPwa={promptInstall} onToggleTheme={toggleTheme} onLockVault={auth.showSplash} />
+      <ProjectExplorer state={state} selectedTarget={target} canInstallPwa={Boolean(installEvent)} onSelectTarget={setTarget} onInstallPwa={promptInstall} onToggleTheme={cycleTheme} onLockVault={auth.showSplash} />
       <main className="main-stage">
         <header className="topbar no-print">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

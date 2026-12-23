@@ -4,6 +4,7 @@ import type { ScreenKey, SupervisorState } from '../../types';
 import { createDefaultSleepTimer, isWithinSleepWindow } from '../../services/sleepTimer';
 import { TreeNodeCard } from '../common/TreeNodeCard';
 import { ProjectTreeCard } from './ProjectTreeCard';
+import { GreetingCard } from './GreetingCard';
 
 interface CommandDashboardProps {
   state: SupervisorState;
@@ -21,6 +22,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <GreetingCard profile={state.profile} />
       <TreeNodeCard level={1} defaultOpen={true} icon={<Target size={16} />} title="Anchor Projects & Deadlines" subtitle={`${state.projects.length} active pillars — expand any project for milestones & telemetry`} badge={`${state.projects.length} Pillars`} badgeTone="brass" actions={<button type="button" className="btn btn-sm" onClick={() => onNavigate('goals')}>Open Goals</button>}>
         {state.projects.map((proj, idx) => (
           <ProjectTreeCard key={proj.id} proj={proj} defaultOpen={idx === 0} onToggleMilestone={(msId) => onToggleMilestone(proj.id, msId)} />

@@ -1,5 +1,7 @@
 export type ThemeMode = 'light' | 'dark' | 'playful' | 'professional' | 'artistic' | 'techno';
 
+export type UiMode = 'basic' | 'advanced';
+
 export type FrequencyCadence =
   | 'once'
   | 'daily'
@@ -40,6 +42,12 @@ export interface UserProfile {
   presetId: PresetId;
   selectedPresetIds?: PresetId[];
   timezone: string;
+  /** Optional name to greet the user by; the first word of `name` is used when empty. */
+  preferredName?: string;
+  /** Basic hides expert controls inside screens; Advanced shows everything. */
+  uiMode?: UiMode;
+  /** Hover/focus help text; on unless set to false. */
+  showTooltips?: boolean;
   workStart: string;
   workEnd: string;
   coachingPersona: 'commander' | 'conductor' | 'strategist' | 'calm-coach';

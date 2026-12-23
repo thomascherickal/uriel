@@ -4,6 +4,7 @@ import { StandaloneBuilderCard } from '../StandaloneBuilderCard';
 import { EncryptedSyncCard } from '../sync/EncryptedSyncCard';
 import { AboutUrielCard } from './AboutUrielCard';
 import { YourDataCard } from './YourDataCard';
+import { TimezoneCard } from './TimezoneCard';
 
 interface SettingsViewProps {
   state: SupervisorState;
@@ -41,6 +42,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       <div className="grid-2">
         <AboutUrielCard />
         <YourDataCard state={state} />
+        <TimezoneCard timezone={state.profile.timezone} onChange={(timezone) => onChangeState((s) => ({ ...s, profile: { ...s.profile, timezone } }))} />
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <h2 style={{ fontSize: '1.15rem' }}>Dashboard Widget Customization</h2>
           {WIDGET_TOGGLES.map(([key, label]) => (
