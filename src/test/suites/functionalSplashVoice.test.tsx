@@ -41,7 +41,7 @@ describe('Functional Tests — Splash Screen, Plain Vault, Voice Guard & Cmd+K A
     const onCancel = vi.fn();
     render(
       <TopbarActions
-        theme="dark" aiProviders={state.aiProviders}
+        theme="dark" aiProviders={state.aiProviders} uiMode="basic" onToggleMode={vi.fn()}
         pendingVoiceAction={{ type: 'log-skips', amount: 150, preview: 'Log +150 skips' }}
         onOpenPalette={vi.fn()} onOpenAssistant={vi.fn()} onVoiceTranscript={vi.fn()}
         onVoiceError={vi.fn()} onConfirmVoice={onConfirm} onCancelVoice={onCancel} onToggleTheme={vi.fn()} onSetTheme={vi.fn()}

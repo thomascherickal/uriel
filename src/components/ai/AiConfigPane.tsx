@@ -2,6 +2,7 @@ import React from 'react';
 import { CheckCircle2, KeyRound, RefreshCw, ShieldCheck } from 'lucide-react';
 import type { AiProviderConfig } from '../../types';
 import { mergeModelOptions } from '../../lib/aiClient';
+import { AdvancedOnly } from '../common/UiMode';
 
 interface AiConfigPaneProps {
   selected: AiProviderConfig;
@@ -48,9 +49,11 @@ export const AiConfigPane: React.FC<AiConfigPaneProps> = ({
             ))}
           </select>
         </div>
-        <div className="field"><label>Endpoint URL</label><input className="input font-mono" value={selected.endpointUrl} onChange={(e) => onPatch({ endpointUrl: e.target.value })} /></div>
       </div>
-      <div className="field"><label>Supervisor System Directive</label><textarea className="textarea" value={selected.customSystemDirective} onChange={(e) => onPatch({ customSystemDirective: e.target.value })} /></div>
+      <AdvancedOnly title="endpoint and system directive">
+        <div className="field"><label>Endpoint URL</label><input className="input font-mono" value={selected.endpointUrl} onChange={(e) => onPatch({ endpointUrl: e.target.value })} /></div>
+        <div className="field"><label>Supervisor System Directive</label><textarea className="textarea" value={selected.customSystemDirective} onChange={(e) => onPatch({ customSystemDirective: e.target.value })} /></div>
+      </AdvancedOnly>
     </div>
   );
 };

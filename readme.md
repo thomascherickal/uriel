@@ -21,7 +21,11 @@ An installable, pure client-side Progressive Web App (PWA) featuring a wide 2-le
   - Real-world connectors across 8 categories (AI products, workspace, engineering, cloud & business, DevOps & infra, data & AI, comms & design, business ops), shown as collapsible category trees with nested connector tables.
   - Products of a connected AI vendor are authorized automatically; nothing is granted to an AI that is not connected.
   - Per-tool permission consent, granular CRUD toggles, API keys kept only on your device, local CRUD explorer, and downloadable `antigravity-mcp-bridge.json`.
+- **Easy to use**:
+  - Greets you by first name. **Basic** mode (default) folds expert controls behind "Show advanced options"; **Advanced** shows everything. Switch in the top bar or Settings. Hover or focus any control for a 30+ word tip; tips can be switched off in Settings.
+  - Timezone is filled in from your device. The bottom-left sidebar button steps through all six colour themes.
 - **AI Assistant**:
+  - Add an OpenRouter key in Settings (kept in your encrypted vault) and pick from every live OpenRouter model; the assistant then uses OpenRouter and knows your first name, date and local time.
   - Remembers the conversation (Clear chat erases it). Changes it proposes, or commands you type such as `focus 25`, wait for Approve or Dismiss. Where the browser offers it, Chrome's on-device AI can be chosen as the engine.
 - **AI Supervisor Hub (Opt-In, No Defaults)**:
   - Every provider starts disconnected. Explicit per-provider consent, keys kept on your device, model dropdowns auto-populated from live provider endpoints with a verified fallback catalog, plus an offline deterministic supervisor engine.

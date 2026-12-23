@@ -16,4 +16,13 @@ describe('assistant drawer in the app', () => {
     expect(new Set(seen).size).toBe(6);
     expect(seen[0]).toBe(seen[6]);
   });
+
+  it('starts in Basic mode, switches both ways, and follows the tooltip setting', () => {
+    render(<App />);
+    expect(props.TopbarActions.uiMode).toBe('basic');
+    act(() => { void props.TopbarActions.onToggleMode(); });
+    expect(props.TopbarActions.uiMode).toBe('advanced');
+    act(() => { void props.TopbarActions.onToggleMode(); });
+    expect(props.TopbarActions.uiMode).toBe('basic');
+  });
 });

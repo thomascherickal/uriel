@@ -6,6 +6,8 @@ import { AboutUrielCard } from './AboutUrielCard';
 import { YourDataCard } from './YourDataCard';
 import { TimezoneCard } from './TimezoneCard';
 import { OpenRouterCard } from './OpenRouterCard';
+import { InterfaceCard } from './InterfaceCard';
+import { AdvancedOnly } from '../common/UiMode';
 
 interface SettingsViewProps {
   state: SupervisorState;
@@ -32,6 +34,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const gistSync: GistSyncConfig = state.gistSync ?? { gistId: '', githubToken: '', lastSyncedAt: null };
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <InterfaceCard profile={state.profile} onChange={(patch) => onChangeState((s) => ({ ...s, profile: { ...s.profile, ...patch } }))} />
       <EncryptedSyncCard
         config={gistSync}
         onChangeConfig={(next) => onChangeState((s) => ({ ...s, gistSync: next }))}
@@ -39,7 +42,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         onPullAndMergeGist={onPullAndMergeGist}
         onMergeLocalDiskFile={onMergeLocalDiskFile}
       />
-      <StandaloneBuilderCard state={state} canInstallPwa={canInstallPwa} onTriggerPwaInstall={onTriggerPwaInstall} />
+      <AdvancedOnly title="standalone app builder"><StandaloneBuilderCard state={state} canInstallPwa={canInstallPwa} onTriggerPwaInstall={onTriggerPwaInstall} /></AdvancedOnly>
       <div className="grid-2">
         <AboutUrielCard />
         <YourDataCard state={state} />

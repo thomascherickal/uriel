@@ -1,6 +1,6 @@
 import React from 'react';
 import { Bot, Check, Command, Moon, Sun, X } from 'lucide-react';
-import type { AiProviderConfig, ThemeMode } from '../../types';
+import type { AiProviderConfig, ThemeMode, UiMode } from '../../types';
 import type { CommandAction } from '../../services/commandParser';
 import { getDefaultAiSummary } from '../../services/supervisorState';
 import { VoiceDictationButton } from '../voice/VoiceDictationButton';
@@ -18,12 +18,14 @@ interface TopbarActionsProps {
   onConfirmVoice: () => void;
   onCancelVoice: () => void;
   onToggleTheme: () => void;
+  uiMode: UiMode;
+  onToggleMode: () => void;
   onSetTheme: (theme: ThemeMode) => void;
 }
 
 export const TopbarActions: React.FC<TopbarActionsProps> = ({
   theme, aiProviders, pendingVoiceAction, onOpenPalette, onOpenAssistant,
-  onVoiceTranscript, onVoiceError, onConfirmVoice, onCancelVoice, onToggleTheme, onSetTheme,
+  onVoiceTranscript, onVoiceError, onConfirmVoice, onCancelVoice, onToggleTheme, uiMode, onToggleMode, onSetTheme,
 }) => (
   <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
     {pendingVoiceAction && (
@@ -41,6 +43,9 @@ export const TopbarActions: React.FC<TopbarActionsProps> = ({
       <Command size={14} /> Cmd+K
     </button>
     <span className="pill pill-brass font-mono">AI: {getDefaultAiSummary(aiProviders)}</span>
+    <button type="button" className="btn btn-sm" onClick={onToggleMode} aria-label={`${uiMode === 'basic' ? 'Basic' : 'Advanced'} mode. Switch to ${uiMode === 'basic' ? 'Advanced' : 'Basic'}`}>
+      {uiMode === 'basic' ? 'Basic' : 'Advanced'} mode
+    </button>
     <ThemePicker theme={theme} onSetTheme={onSetTheme} />
     <button type="button" className="btn btn-sm" onClick={onToggleTheme} aria-label="Toggle theme">
       {isDarkTheme(theme) ? <Sun size={15} /> : <Moon size={15} />}
