@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { applyPresetCustomization, createBlankSupervisorState } from '../data/presets';
+import { applyPresetCustomization, createBlankSupervisorState, ROLE_PRESETS } from '../data/presets';
 import { CustomizationStudio } from '../components/customization/CustomizationStudio';
 import { OverviewSingleCard } from '../components/explorer/OverviewSingleCard';
 import { SaturdayReport } from '../components/SaturdayReport';
@@ -10,8 +10,11 @@ import { InboxView } from '../components/views/InboxView';
 import { AiAssistantDrawer } from '../components/assistant/AiAssistantDrawer';
 import { resolveWorkspaceCustomization } from '../services/customization';
 
+const has = (text: string) => (name: string) => name.includes(text);
+const labelsOf = (id: string) => ROLE_PRESETS.find((r) => r.id === id)!.appCustomization.workspace;
+
 const LiveHarness: React.FC = () => {
-  const [state, setState] = useState(() => applyPresetCustomization(createBlankSupervisorState(), ['corporate-attorney']));
+  const [state, setState] = useState(() => applyPresetCustomization(createBlankSupervisorState(), ['cybersecurity-vciso-consultant']));
   const custom = resolveWorkspaceCustomization(state);
   return (
     <div>
@@ -29,16 +32,17 @@ describe('Role Customization Studio UI & Live App Reflection', () => {
     const user = userEvent.setup();
     render(<LiveHarness />);
 
-    // Initial Legal role customizations reflected live across Overview, Saturday, Inbox, and AI Drawer
-    expect(screen.getByRole('heading', { name: /Legal Docket Overview/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Saturday Matter Audit/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Court & Client Inbox/i })).toBeInTheDocument();
-    expect(screen.getByText('court')).toBeInTheDocument();
+    // Initial vCISO role customizations reflected live across Overview, Saturday, Inbox, and AI Drawer
+    const first = labelsOf('cybersecurity-vciso-consultant');
+    expect(screen.getByRole('heading', { name: has(first.labels.commandTitle) })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: has(first.labels.reviewLabel) })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: has(first.labels.inboxLabel) })).toBeInTheDocument();
+    expect(screen.getAllByText(first.inboxPriorityKeywords[0]).length).toBeGreaterThan(0);
 
     // Switch role via filter & dropdown to Freelance Full-Stack Developer
-    await user.type(screen.getByLabelText(/Filter 300 Role Presets/i), 'Freelance Full-Stack');
-    await user.selectOptions(screen.getByLabelText(/Apply Role Preset/i), 'freelance-fullstack-dev');
-    expect(screen.getByRole('heading', { name: /Freelance Studio Deck/i })).toBeInTheDocument();
+    await user.type(screen.getByLabelText(/Filter 200 Role Presets/i), 'Freelance Full-Stack');
+    await user.selectOptions(screen.getByLabelText(/Apply Role Preset/i), 'freelance-full-stack-developer');
+    expect(screen.getByRole('heading', { name: has(labelsOf('freelance-full-stack-developer').labels.commandTitle) })).toBeInTheDocument();
 
     // Tab 1: Theme & Labels live edits
     await user.selectOptions(screen.getByLabelText(/Theme Mode/i), 'light');
@@ -72,7 +76,7 @@ describe('Role Customization Studio UI & Live App Reflection', () => {
 
     // Reset back to role defaults
     await user.click(screen.getByRole('button', { name: /Reset to Role Defaults/i }));
-    expect(screen.getByRole('heading', { name: /Freelance Studio Deck/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: has(labelsOf('freelance-full-stack-developer').labels.commandTitle) })).toBeInTheDocument();
     expect(screen.queryByText('stripe')).not.toBeInTheDocument();
   });
 });

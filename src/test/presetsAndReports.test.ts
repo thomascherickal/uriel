@@ -41,14 +41,15 @@ describe('slices, reports, presets, and mcpCatalog', () => {
     expect(getDefaultAiSummary(toggleDefaultAiProvider(backToClaude, 'claude'))).toBe('None');
   });
 
-  it('ships 300 role presets across 25 categories, merges multi-select roles, and exports 108 MCP tools bridge JSON', () => {
-    expect(ROLE_PRESETS).toHaveLength(300);
+  it('ships 200 role presets across 10 categories, merges multi-select roles, and exports 108 MCP tools bridge JSON', () => {
+    expect(ROLE_PRESETS).toHaveLength(200);
     expect(mergeRolePresets([]).projects).toEqual([]);
     expect(mergeRolePresets(['custom']).projects).toEqual([]);
     expect(mergeRolePresets(['nonexistent' as never]).roleTitle).toBe('Personal Uriel');
-    expect(mergeRolePresets(['custom', 'cto']).roleTitle).toBe('Chief Technology Officer (CTO)');
-    const merged = mergeRolePresets(['cto', 'caio', 'youtuber', 'cto']);
-    expect(merged.projects.length).toBeGreaterThanOrEqual(3);
+    expect(mergeRolePresets(['custom', 'chief-technology-officer-cto']).roleTitle).toBe('Chief Technology Officer (CTO)');
+    const merged = mergeRolePresets(['chief-technology-officer-cto', 'chief-ai-officer-caio', 'youtuber-video-producer', 'chief-technology-officer-cto']);
+    expect(merged.projects).toHaveLength(6);
+    expect(merged.roleTitle.split(' · ')).toHaveLength(3);
 
     const tools = createDefaultMcpConnectors();
     expect(tools).toHaveLength(108);

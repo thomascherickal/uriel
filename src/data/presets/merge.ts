@@ -1,6 +1,6 @@
 import type { AnchorProject, DailyHabit, PresetId, TimeBlock, WeeklyQuota } from '../../types';
 import type { RolePresetTemplate } from './types';
-import { ALL_ROLE_PRESETS } from './catalog';
+import { ALL_ROLE_PRESETS } from './roles';
 
 export const ROLE_PRESETS: RolePresetTemplate[] = ALL_ROLE_PRESETS;
 
@@ -26,9 +26,7 @@ export function mergeRolePresets(presetIds: PresetId[]): {
   if (chosen.length === 0) {
     return { roleTitle: 'Personal Uriel', projects: [], weeklyQuotas: [], habits: [], timeBlocks: [] };
   }
-  const titles = Array.from(
-    new Set(chosen.filter((r) => r.id !== 'custom' || chosen.length === 1).map((r) => r.roleTitle))
-  );
+  const titles = Array.from(new Set(chosen.map((r) => r.roleTitle)));
   return {
     roleTitle: titles.join(' · '),
     projects: dedupeById(chosen.flatMap((r) => r.projects)),

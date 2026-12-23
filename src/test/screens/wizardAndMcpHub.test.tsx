@@ -17,8 +17,7 @@ describe('SetupWizard', () => {
     const onApply = vi.fn(); const onFinish = vi.fn();
     render(<SetupWizard state={state} onApplyWizard={onApply} onFinish={onFinish} />);
     fireEvent.change(screen.getByText('Timezone').nextElementSibling!, { target: { value: '' } });
-    fireEvent.click(preset(/Blank Custom Canvas/));
-    const other = preset(/^(?!Blank)/);
+    const other = preset(/./);
     fireEvent.click(other);
     expect(other).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(other);

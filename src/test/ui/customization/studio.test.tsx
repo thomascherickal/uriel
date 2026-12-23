@@ -43,10 +43,10 @@ describe('CustomizationStudio', () => {
 
   it('filters role presets by label and category and shows counts', () => {
     render(<Host />);
-    const filter = screen.getByLabelText(/Filter 300 Role Presets/);
+    const filter = screen.getByLabelText(/Filter 200 Role Presets/);
     fireEvent.change(filter, { target: { value: 'zzzz-none' } });
     expect(screen.getByText(/\(0 shown\)/)).toBeInTheDocument();
-    fireEvent.change(filter, { target: { value: 'legal' } });
+    fireEvent.change(filter, { target: { value: 'musicians' } });
     expect(screen.queryByText(/\(0 shown\)/)).toBeNull();
     fireEvent.change(filter, { target: { value: '   ' } });
     fireEvent.click(screen.getByRole('button', { name: /Reset to Role Defaults/ }));

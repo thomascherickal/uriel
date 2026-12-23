@@ -1,0 +1,73 @@
+/** The approved 10 categories × 20 roles (Thomas, 2026-12-23). The catalogue must match this list exactly. */
+export const APPROVED_ROLES: Record<string, string[]> = {
+  "Creators & Media": [
+    "Book Author & Publisher", "Technical Content Creator", "YouTuber & Video Producer", "Social Media Manager",
+    "Creator & Brand Partner", "Digital Illustrator & Animator", "Indie Game Designer", "Podcast Host & Producer",
+    "Newsletter Publisher", "Indie Film Director", "Video Essayist", "Live Streamer",
+    "Online Course Creator", "Blogger & Long-Form Writer", "Short-Form Video Creator", "Ghostwriter",
+    "Screenwriter", "Online Journalist & Reporter", "Online Community Builder", "Photo & Visual Storyteller",
+  ],
+  "Engineering & Security": [
+    "Software Engineer", "Cybersecurity Specialist", "DevOps & SRE Engineer", "Forward Deployed Engineer",
+    "AI / ML Engineer", "Rust Systems Engineer", "Frontend & Design Systems Architect", "Mobile App Engineer (iOS/Android)",
+    "Data & Analytics Engineer", "QA & Test Automation Lead", "Embedded Systems Engineer", "Bioinformatics Engineer",
+    "Backend & API Engineer", "Platform Engineer", "MLOps Engineer", "Cloud Security Engineer",
+    "Penetration Tester & Red Teamer", "Security Operations (SOC) Analyst", "Game Developer", "Open Source Maintainer",
+  ],
+  "Leadership & People": [
+    "Executive & VP Leader", "Chief Executive Officer (CEO)", "Chief Technology Officer (CTO)", "Chief Information Officer (CIO)",
+    "Chief AI Officer (CAIO)", "Chief Financial Officer (CFO)", "Chief Product Officer (CPO)", "Chief Marketing Officer (CMO)",
+    "Chief Operating Officer (COO)", "VP of Engineering", "Startup Founder", "Chief People Officer / VP HR",
+    "Senior Technical Recruiter", "People Operations Manager", "Compensation & Benefits Lead", "Employer Brand & Talent Lead",
+    "Strategic HR Business Partner", "Employee Onboarding Manager", "DEI & Workplace Culture Lead", "Learning & Development Partner",
+  ],
+  "Consultant": [
+    "Cybersecurity & vCISO Consultant", "ESG & Sustainability Consultant", "HR & Organizational Consultant", "Supply Chain & Logistics Consultant",
+    "Tax & Regulatory Consultant", "Brand & Crisis PR Consultant", "ERP & Digital Transformation Consultant", "Change Management Consultant",
+    "Strategy Consultant", "Data Analytics Consultant", "AI Strategy Consultant", "Generative AI Consultant",
+    "Management Consultant", "UX & Product Design Consultant", "Growth & Conversion Strategist", "Fractional CTO",
+    "Cloud Solutions Architect", "Operations Consultant", "Privacy & AI Compliance Consultant", "Fractional CMO",
+  ],
+  "Freelance": [
+    "Freelance Full-Stack Developer", "Freelance Direct-Response Copywriter", "Freelance Video & Post Editor", "Freelance Brand & Web Designer",
+    "Freelance Commercial Photographer", "Freelance Translator & Localizer", "Executive Virtual Assistant", "Freelance Bookkeeper & Payroll Pro",
+    "Freelance SEO & WordPress Specialist", "Freelance UX Writer", "Freelance Data Scientist", "Independent Freelancer",
+    "Indie Hacker & Solo Founder", "Boutique Agency Founder", "Freelance Mobile App Developer", "Freelance Shopify & E-commerce Developer",
+    "Freelance Technical Writer", "Freelance Social Media Manager", "Freelance No-Code & Automation Builder", "Freelance AI Agent Builder",
+  ],
+  "Academia & Students": [
+    "Research Scientist", "PhD Scholar", "High School Student", "Undergraduate Student",
+    "Postgraduate / Master’s Student", "Independent Research Scholar", "University Professor", "Postdoctoral Fellow",
+    "Research Lab Director", "Curriculum & Course Designer", "Thesis Writer", "Exam Prep Student",
+    "University Lecturer", "Academic & Test-Prep Tutor", "Research Data Scientist", "Intensive Language Learner",
+    "Computer Science Student", "Online & MOOC Learner", "Research Software Engineer", "Grant-Funded Principal Investigator",
+  ],
+  "Musicians": [
+    "Performing Musician", "Music Teacher & Mentor", "Classical Violinist", "Concert Pianist",
+    "Orchestral & Choir Conductor", "Film & Game Composer", "Music Producer & Mix Engineer", "Jazz & Session Improviser",
+    "Singer-Songwriter & Vocalist", "Acoustic & Electric Guitarist", "Cellist", "DJ & Electronic Producer",
+    "Instrument Luthier & Restorer", "Drummer & Percussionist", "Bass Player", "Woodwind & Brass Player",
+    "Band Leader & Touring Artist", "Beatmaker & Hip-Hop Producer", "Sound Designer", "Music Theory & Composition Student",
+  ],
+  "Design & Visual Arts": [
+    "UI / UX Product Designer", "Brand & Graphic Designer", "Motion & 3D Designer", "Commercial Photographer",
+    "Interior Designer", "Fashion & Apparel Designer", "User Experience Researcher", "Studio Fine Artist",
+    "3D Game Environment Artist", "Creative Director", "Brand Identity Designer", "Children’s Book Illustrator",
+    "Web Designer", "Design Systems Designer", "Interaction & Prototyping Designer", "Accessibility Designer",
+    "Data Visualization Designer", "Concept Artist", "VFX Artist", "AR / VR Experience Designer",
+  ],
+  "Product & Project Mgmt": [
+    "Senior Product Manager", "Technical Program Manager (TPM)", "Agile Coach & Scrum Master", "AI Product Manager",
+    "Construction Project Manager", "Product Operations Manager", "Growth Product Manager", "Chief of Staff",
+    "Enterprise PMO Director", "Video Game Producer", "Product Owner", "Platform Product Manager",
+    "Data Product Manager", "B2B SaaS Product Manager", "Mobile App Product Manager", "Developer Tools Product Manager",
+    "Product Analyst", "IT Project Manager", "Program Manager", "Digital Transformation Lead",
+  ],
+  "Sports & Performance": [
+    "Marathon & Trail Runner", "Triathlete (70.3 / Ironman)", "Powerlifter & Strength Athlete", "Martial Artist & BJJ Practitioner",
+    "Head Sports Coach", "Yoga & Pilates Teacher", "Competitive Esports Player", "Competitive Chess Player",
+    "Road & Gravel Cyclist", "Climber & Mountaineer", "Competitive Swimmer", "Golf Player",
+    "Strength & Conditioning Coach", "Football (Soccer) Player", "Basketball Player", "Tennis & Racket Sports Player",
+    "Cricketer", "Personal Trainer", "CrossFit & Functional Fitness Athlete", "Dancer",
+  ],
+};

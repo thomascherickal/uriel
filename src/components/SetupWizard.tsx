@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import type { PresetId, SupervisorState } from '../types';
-import { applyPresetCustomization, mergeRolePresets } from '../data/presets';
+import { applyPresetCustomization, mergeRolePresets, ROLE_PRESETS } from '../data/presets';
 import { createDefaultSleepTimer } from '../services/sleepTimer';
 import { detectSystemTimezone } from '../services/autoPopulate';
 import { applyAiSetup, initialAiSetup, type AiSetup } from '../services/aiSetup';
@@ -20,7 +20,7 @@ const PHASES = ['1. Identity & Preset', '2. Anchor Deadlines', '3. Weekly Quotas
 export const SetupWizard: React.FC<SetupWizardProps> = ({ state, onApplyWizard, onFinish }) => {
   const [step, setStep] = useState(0);
   const [profile, setProfile] = useState(() => ({ ...state.profile, timezone: state.profile.timezone || detectSystemTimezone() }));
-  const [selectedPresetIds, setSelectedPresetIds] = useState<PresetId[]>(state.profile.selectedPresetIds?.length ? state.profile.selectedPresetIds : [state.profile.presetId]);
+  const [selectedPresetIds, setSelectedPresetIds] = useState<PresetId[]>(() => (state.profile.selectedPresetIds?.length ? state.profile.selectedPresetIds : [state.profile.presetId]).filter((id) => ROLE_PRESETS.some((r) => r.id === id)));
   const [projects, setProjects] = useState(state.projects);
   const [quotas, setQuotas] = useState(state.weeklyQuotas);
   const [habits, setHabits] = useState(state.habits);
@@ -41,9 +41,7 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({ state, onApplyWizard, 
     setMcpIds(customized.mcpConnectors.filter((c) => c.connected).map((c) => c.id));
   };
   const togglePreset = (id: PresetId) => {
-    if (id === 'custom') { applySelection(['custom']); return; }
-    const base = selectedPresetIds.filter((x) => x !== 'custom');
-    applySelection(base.includes(id) ? base.filter((x) => x !== id) : [...base, id]);
+    applySelection(selectedPresetIds.includes(id) ? selectedPresetIds.filter((x) => x !== id) : [...selectedPresetIds, id]);
   };
   const handleComplete = () => {
     const base = applyPresetCustomization(state, selectedPresetIds);
