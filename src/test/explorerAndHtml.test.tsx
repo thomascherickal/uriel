@@ -69,7 +69,7 @@ describe('2-Level Project Explorer, Single-Card Detail Pane, and Modular HTML Pa
     const onSelect = vi.fn();
     render(
       <ProjectExplorer
-        state={state} selectedTarget={{ kind: 'overview' }} canInstallPwa={false}
+        startOpen state={state} selectedTarget={{ kind: 'overview' }} canInstallPwa={false}
         onSelectTarget={onSelect} onInstallPwa={vi.fn()} onToggleTheme={vi.fn()} onLockVault={vi.fn()}
       />
     );

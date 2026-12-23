@@ -64,14 +64,15 @@ describe('explorer single cards', () => {
   it('project explorer filters, collapses, selects and fires footer actions', async () => {
     const user = userEvent.setup();
     const props = { onSelectTarget: vi.fn(), onInstallPwa: vi.fn(), onToggleTheme: vi.fn(), onLockVault: vi.fn() };
-    const { container, rerender } = render(<ProjectExplorer state={state} selectedTarget={{ kind: 'overview' }} canInstallPwa {...props} />);
-    await clickEach(user, container.querySelectorAll('button'));
+    const { container, rerender } = render(<ProjectExplorer startOpen state={state} selectedTarget={{ kind: 'overview' }} canInstallPwa {...props} />);
+    await clickEach(user, container.querySelectorAll('button:not(.explorer-leaf):not([aria-label="Roll up the menu"])'));
     expect(props.onLockVault).toHaveBeenCalled();
-    await user.click(container.querySelector('.explorer-leaf') as Element);
-    expect(props.onSelectTarget).toHaveBeenCalled();
     await user.type(screen.getByLabelText(/Filter Project Explorer/i), 'zzz-nomatch');
-    rerender(<ProjectExplorer state={{ ...state, theme: 'light' }} selectedTarget={{ kind: 'overview' }} canInstallPwa={false} {...props} />);
+    rerender(<ProjectExplorer startOpen state={{ ...state, theme: 'light' }} selectedTarget={{ kind: 'overview' }} canInstallPwa={false} {...props} />);
     expect(screen.queryByText(/Install PWA/)).toBeNull();
     expect(screen.getByText(/Light → Dark/)).toBeInTheDocument();
+    await user.clear(screen.getByLabelText(/Filter Project Explorer/i));
+    await user.click(container.querySelector('.explorer-leaf') as Element);
+    expect(props.onSelectTarget).toHaveBeenCalled();
   });
 });

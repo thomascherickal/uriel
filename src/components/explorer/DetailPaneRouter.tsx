@@ -25,7 +25,7 @@ import { SaturdayReport } from '../SaturdayReport';
 import { SchedulerView } from '../SchedulerView';
 import { ManualDayBlocksCard } from '../ManualDayBlocksCard';
 import { SetupWizard } from '../SetupWizard';
-import { EncryptedSyncCard } from '../sync/EncryptedSyncCard';
+import { SettingsView } from '../views/SettingsView';
 import { StandaloneBuilderCard } from '../StandaloneBuilderCard';
 import { CustomizationStudio } from '../customization/CustomizationStudio';
 import { OverviewSingleCard } from './OverviewSingleCard';
@@ -75,6 +75,6 @@ export const DetailPaneRouter: React.FC<DetailPaneRouterProps> = (props) => {
     case 'wizard': return <SetupWizard state={state} onApplyWizard={(patch) => onChangeState((s) => ({ ...s, ...patch }))} onFinish={onWizardDone} />;
     case 'customization': return <CustomizationStudio state={state} onChangeState={(next) => onChangeState(next)} />;
     case 'standalone': return <StandaloneBuilderCard state={state} canInstallPwa={canInstallPwa} onTriggerPwaInstall={onInstallPwa} />;
-    case 'settings': return <EncryptedSyncCard config={state.gistSync ?? { gistId: '', githubToken: '', lastSyncedAt: null }} onChangeConfig={(gistSync) => onChangeState((s) => ({ ...s, gistSync }))} onPushGist={onPushGist} onPullAndMergeGist={onPullAndMergeGist} onMergeLocalDiskFile={onMergeLocalDiskFile} />;
+    case 'settings': return <SettingsView state={state} canInstallPwa={canInstallPwa} onTriggerPwaInstall={onInstallPwa} onChangeState={onChangeState} onPushGist={onPushGist} onPullAndMergeGist={onPullAndMergeGist} onMergeLocalDiskFile={onMergeLocalDiskFile} />;
   }
 };
