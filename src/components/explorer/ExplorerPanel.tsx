@@ -60,7 +60,7 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
         />
       </div>
 
-      {onlySection && onShowAll && <button type="button" className="btn btn-sm explorer-show-all" onClick={onShowAll}>Show the whole menu</button>}
+      {onlySection && onShowAll && <button type="button" className="btn btn-sm explorer-show-all" onClick={onShowAll}>Menu</button>}
       <nav className="nav-list explorer-tree" aria-label="Hierarchy labels">
         {sections.map((section) => {
           const isOpen = Boolean(query.trim()) || Boolean(onlySection) || !collapsed[section.id];
@@ -76,7 +76,7 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
               {isOpen && (
                 <div className="nav-group-items">
                   {section.items.map((item) => (
-                    <button key={item.id} type="button" className={`nav-item explorer-leaf ${selectedId === item.id ? 'active' : ''}`} onClick={() => { onSelectTarget(item.target); onCollapse(); }} title={item.label}>
+                    <button key={item.id} type="button" className={`nav-item explorer-leaf ${selectedId === item.id ? 'active' : ''}`} onClick={() => onSelectTarget(item.target)} title={item.label}>
                       <span className="explorer-leaf-label">{item.label}</span>
                       {item.badge && <span className="nav-badge font-mono">{item.badge}</span>}
                     </button>

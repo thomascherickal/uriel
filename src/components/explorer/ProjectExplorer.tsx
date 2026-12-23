@@ -5,7 +5,7 @@ import { ExplorerRail } from './ExplorerRail';
 
 type ProjectExplorerProps = Omit<ExplorerPanelProps, 'onCollapse'> & { startOpen?: boolean };
 
-/** Permanent left menu on every screen: rolled up to an icon rail, it opens into the full explorer when clicked. */
+/** Permanent left menu on every screen: rolled up to an icon rail, it opens into the full explorer when clicked and stays open after a choice until rolled up. */
 export const ProjectExplorer: React.FC<ProjectExplorerProps> = ({ startOpen = false, ...props }) => {
   const [open, setOpen] = useState(startOpen);
   const [only, setOnly] = useState<string | undefined>(undefined);
