@@ -4,29 +4,24 @@ import { buildContextPrompt, buildOfflineBriefing } from './prompt';
 import { askChromeAi } from './chromeAi';
 import type { AssistantMessage } from '../../types/chat';
 
-export type AssistantTarget = 'auto' | 'chrome' | 'cli:claude' | 'cli:gemini' | 'cli:codex' | AiProviderId;
+/** Engines the assistant can use. There is no subscription or logged-in CLI engine: only API keys the user brings, local servers, or on-device AI. */
+export type AssistantTarget = 'auto' | 'chrome' | AiProviderId | `openrouter:${string}`;
 
 export type { AssistantMessage };
 
+const OR_PREFIX = 'openrouter:';
+
+/** The engine "Auto" follows: whichever provider is on and chosen in Settings, with the model picked there. */
 export function pickAssistantProvider(providers: AiProviderConfig[], target: AssistantTarget): AiProviderConfig | null {
-  if (target !== 'auto' && !target.startsWith('cli:')) {
-    return providers.find((p) => p.id === target) ?? null;
+  if (target.startsWith(OR_PREFIX)) {
+    const router = providers.find((p) => p.id === 'openrouter');
+    return router ? { ...router, defaultModel: target.slice(OR_PREFIX.length) } : null;
   }
+  if (target !== 'auto') return providers.find((p) => p.id === target) ?? null;
   return providers.find((p) => p.permissionGranted && p.isDefault)
     ?? providers.find((p) => p.permissionGranted)
     ?? providers[0]
     ?? null;
-}
-
-export async function callLocalCliBridge(cli: 'claude' | 'gemini' | 'codex', prompt: string): Promise<{ providerName: string; summary: string }> {
-  const res = await fetch('/api/ai-cli', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ cli, prompt }),
-  });
-  const data = (await res.json()) as { providerName?: string; summary?: string; error?: string };
-  if (!res.ok) throw new Error(data.error || `CLI bridge returned HTTP ${res.status}`);
-  return { providerName: data.providerName || `${cli} CLI`, summary: data.summary || 'No response.' };
 }
 
 export async function askAiAssistant(
@@ -43,17 +38,6 @@ export async function askAiAssistant(
       return { providerName: 'Chrome built-in AI', summary };
     } catch {
       return { providerName: 'Chrome built-in AI (Offline Fallback)', summary: buildOfflineBriefing(state, contextualQuestion) };
-    }
-  }
-  if (target.startsWith('cli:')) {
-    const cli = target.slice(4) as 'claude' | 'gemini' | 'codex';
-    try {
-      return await callLocalCliBridge(cli, buildContextPrompt(state, contextualQuestion, history));
-    } catch {
-      return {
-        providerName: `${cli} CLI (Offline Fallback)`,
-        summary: buildOfflineBriefing(state, contextualQuestion),
-      };
     }
   }
   const provider = pickAssistantProvider(state.aiProviders, target);

@@ -28,6 +28,7 @@ An installable, pure client-side Progressive Web App (PWA) featuring a wide 2-le
   - Timezone is filled in from your device. The bottom-left sidebar button steps through all six colour themes.
 - **AI Assistant**:
   - Add an OpenRouter key in Settings (kept in your encrypted vault) and pick from every live OpenRouter model; the assistant then uses OpenRouter and knows your first name, date and local time.
+  - The assistant's engine list has Auto (follows the model chosen in Settings), every OpenRouter model for your key, and your other providers. All AI use is by API keys you bring (no subscription logins, no CLI bridge); without a key Uriel uses its built-in offline engine.
   - Remembers the conversation (Clear chat erases it). Changes it proposes, or commands you type such as `focus 25`, wait for Approve or Dismiss. Where the browser offers it, Chrome's on-device AI can be chosen as the engine.
 - **AI Supervisor Hub (Opt-In, No Defaults)**:
   - Every provider starts disconnected. Explicit per-provider consent, keys kept on your device, model dropdowns auto-populated from live provider endpoints with a verified fallback catalog, plus an offline deterministic supervisor engine.

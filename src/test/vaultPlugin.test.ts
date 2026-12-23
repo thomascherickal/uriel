@@ -81,8 +81,8 @@ describe('vite-vault-plugin', () => {
     const usePrev = vi.fn();
     (plugin.configureServer as (s: unknown) => void)({ config: { root: tmp }, middlewares: { use: useDev } });
     (plugin.configurePreviewServer as (s: unknown) => void)({ config: { root: tmp }, middlewares: { use: usePrev } });
-    expect(useDev).toHaveBeenCalledTimes(3);
-    expect(usePrev).toHaveBeenCalledTimes(3);
+    expect(useDev).toHaveBeenCalledTimes(2);
+    expect(usePrev).toHaveBeenCalledTimes(2);
     fs.rmSync(tmp, { recursive: true, force: true });
   });
 });

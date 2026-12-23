@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { askAiAssistant, callLocalCliBridge, pickAssistantProvider } from '../lib/ai/assistant';
+import { askAiAssistant, pickAssistantProvider } from '../lib/ai/assistant';
 import { createThomasDefaultState } from '../data/presets';
 import { routeVoiceTranscript } from '../services/voice/voiceRouter';
 import { isSpeechRecognitionSupported, startSpeechCapture, type SpeechWindowLike } from '../services/voice/speechRecognition';
@@ -16,17 +16,11 @@ describe('Local AI providers (llama.cpp, LM Studio, Unsloth Studio) & AI Assista
     expect(pickAssistantProvider(state.aiProviders, 'unsloth')?.endpointUrl).toContain('8888');
   });
 
-  it('routes CLI bridge calls and falls back gracefully on error', async () => {
-    const state = createThomasDefaultState();
-    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
-      new Response(JSON.stringify({ providerName: 'claude CLI (Local)', summary: 'All on track.' }), { status: 200 }),
-    );
-    const cliRes = await callLocalCliBridge('claude', 'status');
-    expect(cliRes.summary).toBe('All on track.');
-
-    vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('offline'));
-    const fallback = await askAiAssistant(state, 'Overview', 'What is slipping?', 'cli:gemini');
-    expect(fallback.providerName).toContain('Offline Fallback');
+  it('has no CLI engine: a cli target gets the offline helper and never touches the network', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    const reply = await askAiAssistant(createThomasDefaultState(), 'Overview', 'What is slipping?', 'cli:gemini' as never);
+    expect(reply.providerName).toBe('Uriel Offline Supervisor');
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
 
