@@ -5,7 +5,7 @@
 
 ## Context
 
-Because Uriel (`uriel-my-digital-assistant`) is a client-side PWA whose JavaScript executes in the user's browser, any purely client-side lockout (e.g., denying local Vault login after 30 days) can be bypassed via DevTools or local clock edits and erodes user trust in local data ownership.
+Because Uriel (`uriel`) is a client-side PWA whose JavaScript executes in the user's browser, any purely client-side lockout (e.g., denying local Vault login after 30 days) can be bypassed via DevTools or local clock edits and erodes user trust in local data ownership.
 
 ## Decision
 

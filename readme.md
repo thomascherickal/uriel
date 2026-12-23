@@ -1,4 +1,4 @@
-# Uriel — My Digital Assistant (`uriel-my-digital-assistant`)
+# Uriel — My Digital Assistant (`uriel`)
 
 **Uriel is a free, open-source (MIT), local-first personal assistant PWA for deadlines, habits, focus sessions and weekly reviews, with a local email and PIN sign-in, an encrypted vault that stays on your device, 16 opt-in AI providers (cloud and local) and 108 MCP connectors.**
 
