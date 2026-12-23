@@ -14,8 +14,9 @@ An installable, pure client-side Progressive Web App (PWA) featuring a wide 2-le
   - PINs stop casual access. Someone who copies your files could still try every 8-digit number with a script, so keep your computer's own login and disk encryption on.
 - **Encrypted Local Vault & Reload-With-Permission**:
   - Everything is stored encrypted (AES-256). Disk exports and sync files are encrypted too. After sign-in, Uriel asks before reloading saved data.
-- **6-Phase Universal Setup Wizard + 300 Role Presets**:
-  - Combines structured 6-phase onboarding with 300 searchable role preset templates across 25 categories (creators, engineering, leadership, academia, healthcare, finance, music, legal, nonprofit and more), with multi-role selection.
+- **6-Phase Universal Setup Wizard + 200 Role Presets**:
+  - Combines structured 6-phase onboarding with 200 searchable role presets in 10 categories (creators, engineering, leadership & people, consultants, freelancers, academia, musicians, design, product & projects, sports), with multi-role selection.
+  - Every role is customised by hand: two anchor projects with four milestones each, four weekly quotas, four timed daily habits, six time blocks, its own labels, accent and layout, six KPIs, five quick actions, five assistant prompts, a standing assistant instruction, daily rhythm and a wind-down checklist.
 - **108-Connector MCP Hub**:
   - Each connector is labelled **Manual** (records you type) or **Live**. GitHub is live: it turns a repository's open issues into milestones and ticks off closed ones. A connector given an `http(s)` address is an MCP server whose tools you can list and run; the server must allow requests from the app (CORS).
   - Real-world connectors across 8 categories (AI products, workspace, engineering, cloud & business, DevOps & infra, data & AI, comms & design, business ops), shown as collapsible category trees with nested connector tables.

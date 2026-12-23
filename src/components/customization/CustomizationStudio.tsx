@@ -41,8 +41,8 @@ export const CustomizationStudio: React.FC<CustomizationStudioProps> = ({ state,
 
       <div className="grid-2" style={{ alignItems: 'end', padding: 10, borderRadius: 10, background: 'var(--bg-canvas)', border: '1px solid var(--border-hairline)' }}>
         <div className="field">
-          <label htmlFor="studio-role-filter">Filter 300 Role Presets</label>
-          <input id="studio-role-filter" className="input" placeholder="Search role or category (e.g. Legal, Freelance, Consultant)..." value={roleSearch} onChange={(e) => setRoleSearch(e.target.value)} />
+          <label htmlFor="studio-role-filter">Filter {ROLE_PRESETS.length} Role Presets</label>
+          <input id="studio-role-filter" className="input" placeholder="Search role or category (e.g. Musicians, Freelance, Consultant)..." value={roleSearch} onChange={(e) => setRoleSearch(e.target.value)} />
         </div>
         <div className="field">
           <label htmlFor="studio-role-select">Apply Role Preset ({matchingRoles.length} shown)</label>

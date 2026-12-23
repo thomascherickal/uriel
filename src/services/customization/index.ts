@@ -1,5 +1,5 @@
-export { CATEGORY_PROFILES, type CategoryProfile } from './categoryProfiles';
-export { buildRoleWorkspaceCustomization, createFallbackCustomization, DEFAULT_ENABLED_MODULES } from './roleBuilder';
+export { CATEGORY_PROFILES, GENERAL_PROFILE, type CategoryProfile } from './categoryProfiles';
+export { createFallbackCustomization, DEFAULT_ENABLED_MODULES } from './roleBuilder';
 export {
   patchCustomization,
   patchWorkspaceLabels,

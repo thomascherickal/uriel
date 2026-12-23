@@ -4,8 +4,8 @@ import userEvent from '@testing-library/user-event';
 import { createBlankSupervisorState } from '../data/presets';
 import { PhaseIdentity } from '../components/wizard/PhaseIdentity';
 
-describe('Multi-Category Preset Selection & Musicians Category UI', () => {
-  it('filters across multiple selected categories simultaneously and resets via All', async () => {
+describe('Single-Category Filter, Multi-Role Selection & Musicians Category UI', () => {
+  it('shows one category at a time and resets via All', async () => {
     const user = userEvent.setup();
     const state = createBlankSupervisorState();
     const onToggle = vi.fn();
@@ -19,34 +19,38 @@ describe('Multi-Category Preset Selection & Musicians Category UI', () => {
       />
     );
 
-    expect(screen.getByText(/0 Selected · 300 Shown/i)).toBeInTheDocument();
+    expect(screen.getByText(/0 Selected · 200 Shown/i)).toBeInTheDocument();
 
-    const legalBtn = screen.getByRole('button', { name: /^Legal$/i });
+    const sportsBtn = screen.getByRole('button', { name: /^Sports & Performance$/i });
     const freelanceBtn = screen.getByRole('button', { name: /^Freelance$/i });
     const consultantBtn = screen.getByRole('button', { name: /^Consultant$/i });
     const musiciansBtn = screen.getByRole('button', { name: /^Musicians$/i });
 
-    await user.click(legalBtn);
-    expect(legalBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/0 Selected · 12 Shown/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Corporate & M&A Attorney/i })).toBeInTheDocument();
+    await user.click(sportsBtn);
+    expect(sportsBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/0 Selected · 20 Shown/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Cricketer/i })).toBeInTheDocument();
 
     await user.click(freelanceBtn);
-    await user.click(consultantBtn);
-    expect(screen.getByText(/0 Selected · 36 Shown/i)).toBeInTheDocument();
+    expect(sportsBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(freelanceBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/0 Selected · 20 Shown/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Freelance Full-Stack Developer/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Cybersecurity & vCISO Consultant/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Cricketer/i })).toBeNull();
 
+    await user.click(consultantBtn);
     await user.click(musiciansBtn);
     expect(musiciansBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/0 Selected · 48 Shown/i)).toBeInTheDocument();
+    expect(consultantBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByText(/0 Selected · 20 Shown/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Classical Violinist/i })).toBeInTheDocument();
 
-    await user.click(legalBtn);
-    expect(legalBtn).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.getByText(/0 Selected · 36 Shown/i)).toBeInTheDocument();
+    await user.click(musiciansBtn);
+    expect(musiciansBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByText(/0 Selected · 200 Shown/i)).toBeInTheDocument();
 
+    await user.click(sportsBtn);
     await user.click(screen.getByRole('button', { name: /^All$/i }));
-    expect(screen.getByText(/0 Selected · 300 Shown/i)).toBeInTheDocument();
+    expect(screen.getByText(/0 Selected · 200 Shown/i)).toBeInTheDocument();
   });
 });

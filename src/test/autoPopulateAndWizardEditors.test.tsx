@@ -8,7 +8,7 @@ import type { SupervisorState } from '../types';
 describe('Full Editability Across Setup Wizard Phases 2, 3, and 4', () => {
   it('edits every task, deadline, schedule, frequency, limit, quota, habit, and time block and persists on finish', async () => {
     const user = userEvent.setup();
-    const initial = applyPresetCustomization(createBlankSupervisorState(), ['corporate-attorney']);
+    const initial = applyPresetCustomization(createBlankSupervisorState(), ['cybersecurity-vciso-consultant']);
     let applied: Partial<SupervisorState> | null = null;
     render(<SetupWizard state={initial} onApplyWizard={(patch) => { applied = patch; }} onFinish={vi.fn()} />);
 
@@ -26,8 +26,8 @@ describe('Full Editability Across Setup Wizard Phases 2, 3, and 4', () => {
     fireEvent.change(screen.getByLabelText(`Milestone freq ${ms.id}`), { target: { value: 'weekly' } });
     fireEvent.change(screen.getByLabelText(`Milestone priority ${ms.id}`), { target: { value: 'medium' } });
     fireEvent.change(screen.getByLabelText(`Milestone limit ${ms.id}`), { target: { value: '45' } });
-    await user.type(screen.getByPlaceholderText(/New milestone task/i), 'Board Consent Sign-Off');
-    await user.click(screen.getByRole('button', { name: /Add Milestone/i }));
+    await user.type(screen.getAllByPlaceholderText(/New milestone task/i)[0], 'Board Consent Sign-Off');
+    await user.click(screen.getAllByRole('button', { name: /Add Milestone/i })[0]);
 
     // Phase 3: Edit quota name, unit, target, time, and add deliverable item
     await user.click(screen.getByRole('button', { name: /3\. Weekly Quotas/i }));

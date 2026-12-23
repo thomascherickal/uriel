@@ -6,7 +6,7 @@ export async function loadFacts() {
   try {
     const ai = await server.ssrLoadModule('/src/data/presets/aiDefaults.ts');
     const mcp = await server.ssrLoadModule('/src/data/mcpCatalog.ts');
-    const roles = await server.ssrLoadModule('/src/data/presets/catalog/index.ts');
+    const roles = await server.ssrLoadModule('/src/data/presets/roles/index.ts');
     const providers = ai.createDefaultAiProviders();
     const connectors = mcp.createDefaultMcpConnectors();
     return {

@@ -19,7 +19,7 @@ export const PhaseIdentity: React.FC<PhaseIdentityProps> = ({
   const [selectedCategories, setSelectedCategories] = useState<PresetCategory[]>([]);
 
   const toggleCategory = (cat: PresetCategory) => {
-    setSelectedCategories((prev) => (prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]));
+    setSelectedCategories((prev) => (prev.includes(cat) ? [] : [cat]));
   };
 
   const filtered = useMemo(() => {
@@ -35,7 +35,7 @@ export const PhaseIdentity: React.FC<PhaseIdentityProps> = ({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-        <div className="eyebrow">Select Roles &amp; Multiple Categories ({ROLE_PRESETS.length} Templates · {PRESET_CATEGORIES.length} Categories)</div>
+        <div className="eyebrow">Select One Category, Then Any Number of Roles ({ROLE_PRESETS.length} Templates · {PRESET_CATEGORIES.length} Categories)</div>
         <span className="pill pill-brass font-mono">{selectedPresetIds.length} Selected · {filtered.length} Shown</span>
       </div>
       {selectedPresetIds.length > 0 && (
