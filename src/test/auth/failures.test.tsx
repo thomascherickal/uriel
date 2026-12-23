@@ -82,7 +82,7 @@ describe('locking', () => {
     const held = { lock: none as () => void };
     function Probe() {
       held.lock = useVaultReload(none, none, none, none).showSplash;
-      return <ProjectExplorer state={createBlankSupervisorState()} selectedTarget={{ kind: 'overview' }} canInstallPwa={false} onSelectTarget={none} onInstallPwa={none} onToggleTheme={none} onLockVault={none} />;
+      return <ProjectExplorer startOpen state={createBlankSupervisorState()} selectedTarget={{ kind: 'overview' }} canInstallPwa={false} onSelectTarget={none} onInstallPwa={none} onToggleTheme={none} onLockVault={none} />;
     }
     render(<Probe />);
     expect(screen.getByRole('button', { name: /Lock \/ Switch User/ })).toBeInTheDocument();

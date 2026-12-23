@@ -1,0 +1,12 @@
+/* Permanent rolled-up menu: a 64px icon rail that opens into the full sidebar. */
+.app-shell { grid-template-columns: 64px minmax(0, 1fr) auto; }
+.app-shell:has(.sidebar.expanded) { grid-template-columns: 350px minmax(0, 1fr) auto; }
+.sidebar.rail { padding: 12px 8px; align-items: center; overflow: hidden; }
+.sidebar.expanded { z-index: 40; }
+.rail-menu { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.rail-btn {
+  width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer;
+  border-radius: 12px; color: var(--ink-primary); background: transparent;
+  border: 1px solid var(--border-hairline);
+}
+.rail-btn:hover { border-color: var(--accent-brass); background: var(--accent-brass-soft); }
