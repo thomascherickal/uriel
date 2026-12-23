@@ -32,7 +32,7 @@ describe('Basic and Advanced mode', () => {
 
   it('labels the top bar button with the current and the other mode', () => {
     const noop = vi.fn(); const onToggleMode = vi.fn();
-    const props = { theme: 'dark', aiProviders: [] as AiProviderConfig[], pendingVoiceAction: null, onOpenPalette: noop, onOpenAssistant: noop, onVoiceTranscript: noop, onVoiceError: noop, onConfirmVoice: noop, onCancelVoice: noop, onToggleTheme: noop, onSetTheme: noop, onToggleMode } as const;
+    const props = { theme: 'dark', aiProviders: [] as AiProviderConfig[], pendingVoiceAction: null, onOpenPalette: noop, onOpenAssistant: noop, onVoiceTranscript: noop, onVoiceError: noop, onConfirmVoice: noop, onCancelVoice: noop, onToggleTheme: noop, onSetTheme: noop, onToggleMode, showTooltips: true, onToggleTooltips: noop } as const;
     const { rerender } = render(<TopbarActions {...props} uiMode="basic" />);
     fireEvent.click(screen.getByLabelText('Basic mode. Switch to Advanced'));
     expect(onToggleMode).toHaveBeenCalled();

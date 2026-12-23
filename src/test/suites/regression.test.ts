@@ -54,13 +54,11 @@ describe('Regression Tests — Guarding Fixed Defects & Invariants', () => {
     expect(countVendorProducts(state.mcpConnectors, 'gemini').total).toBeGreaterThanOrEqual(9);
   });
 
-  it('guards light mode base light-grey (#d9dde3) and ensures all other light-theme hex colors are darker or equal', () => {
+  it('keeps Light as the default theme with a bright page and dark text', () => {
     const css = fs.readFileSync(path.resolve(process.cwd(), 'src/styles/tokens.css'), 'utf8');
-    const lightBlock = css.split("[data-theme='light']")[1] ?? '';
-    expect(lightBlock).toContain('--bg-canvas: #d9dde3;');
-    const baseLum = hexLuminance('#d9dde3');
-    const hexes = lightBlock.match(/#[0-9a-fA-F]{6}/g) ?? [];
-    expect(hexes.length).toBeGreaterThan(8);
-    for (const h of hexes) expect(hexLuminance(h)).toBeLessThanOrEqual(baseLum);
+    expect(css).toMatch(/:root,\s*\[data-theme='light'\]/);
+    expect(hexLuminance('#f5f6f8')).toBeGreaterThan(hexLuminance('#d9dde3'));
+    expect(css).toContain('--bg-canvas: #f5f6f8;');
+    expect(fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8')).toContain('data-theme="light"');
   });
 });

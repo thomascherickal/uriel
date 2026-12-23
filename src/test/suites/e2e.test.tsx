@@ -37,8 +37,10 @@ describe('E2E User Journey — Full App Lifecycle', () => {
     expect(screen.getByText(/No jump-rope habit found/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Toggle theme/i }));
-    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(document.documentElement.dataset.theme).toBe('dark');
     expect(iconLink.getAttribute('href')).toBe('/icons/icon.svg');
+    await user.click(screen.getByRole('button', { name: /Toggle theme/i }));
+    expect(document.documentElement.dataset.theme).toBe('light');
 
     await user.click(screen.getByRole('button', { name: 'Open the menu' }));
     await user.click(screen.getByRole('button', { name: /Show Splash Screen/i }));

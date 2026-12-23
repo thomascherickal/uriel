@@ -30,7 +30,7 @@ describe('useUndoableState', () => {
   });
   it('loads data without history and ignores an unchanged replace', () => {
     const { result } = renderHook(() => useUndoableState(createBlankSupervisorState));
-    act(() => result.current.setState({ ...result.current.state, theme: 'light' }));
+    act(() => result.current.setState({ ...result.current.state, theme: 'dark' }));
     act(() => result.current.replaceState((s) => s));
     expect(result.current.canUndo).toBe(true);
     act(() => result.current.replaceState(createBlankSupervisorState()));

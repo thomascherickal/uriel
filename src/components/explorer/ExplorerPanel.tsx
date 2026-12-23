@@ -14,10 +14,13 @@ export interface ExplorerPanelProps {
   onToggleTheme: () => void;
   onLockVault: () => void;
   onCollapse: () => void;
+  /** When set, only this section is listed (opened from its rail icon). */
+  onlySection?: string;
+  onShowAll?: () => void;
 }
 
 export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
-  state, selectedTarget, canInstallPwa, onSelectTarget, onInstallPwa, onToggleTheme, onLockVault, onCollapse,
+  state, selectedTarget, canInstallPwa, onSelectTarget, onInstallPwa, onToggleTheme, onLockVault, onCollapse, onlySection, onShowAll,
 }) => {
   const [query, setQuery] = useState('');
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({ ai: true, mcp: true });
@@ -30,8 +33,8 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
         ...sec,
         items: q ? sec.items.filter((i) => i.label.toLowerCase().includes(q) || sec.label.toLowerCase().includes(q)) : sec.items,
       }))
-      .filter((sec) => sec.items.length > 0);
-  }, [state, query]);
+      .filter((sec) => sec.items.length > 0 && (!onlySection || sec.id === onlySection));
+  }, [state, query, onlySection]);
 
   const toggleSection = (id: string) => setCollapsed((c) => ({ ...c, [id]: !c[id] }));
 
@@ -57,9 +60,10 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
         />
       </div>
 
+      {onlySection && onShowAll && <button type="button" className="btn btn-sm explorer-show-all" onClick={onShowAll}>Show the whole menu</button>}
       <nav className="nav-list explorer-tree" aria-label="Hierarchy labels">
         {sections.map((section) => {
-          const isOpen = Boolean(query.trim()) || !collapsed[section.id];
+          const isOpen = Boolean(query.trim()) || Boolean(onlySection) || !collapsed[section.id];
           return (
             <div key={section.id} className="nav-group">
               <button type="button" className="nav-group-btn" aria-expanded={isOpen} onClick={() => toggleSection(section.id)}>

@@ -15,14 +15,7 @@ describe('Permanent Auto-Population Engine', () => {
     expect(detectSystemTimezone()).toBe('UTC');
     spyThrow.mockRestore();
 
-    const origMatchMedia = window.matchMedia;
-    window.matchMedia = vi.fn().mockReturnValue({ matches: true }) as never;
     expect(detectPreferredTheme()).toBe('light');
-    window.matchMedia = vi.fn().mockReturnValue({ matches: false }) as never;
-    expect(detectPreferredTheme()).toBe('dark');
-    window.matchMedia = undefined as never;
-    expect(detectPreferredTheme()).toBe('dark');
-    window.matchMedia = origMatchMedia;
 
     const origNotif = globalThis.Notification;
     Object.defineProperty(globalThis, 'Notification', { value: { permission: 'granted' }, configurable: true });
