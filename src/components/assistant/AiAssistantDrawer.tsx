@@ -72,7 +72,7 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
             {custom.aiQuickPrompts.map((p) => <button key={p} type="button" className="btn btn-sm" style={{ textAlign: 'left', justifyContent: 'flex-start', whiteSpace: 'normal' }} onClick={() => submitQuestion(p)}>{p}</button>)}
           </div>
         )}
-        <AssistantMessageList messages={messages} onAnswer={answer} />
+        <AssistantMessageList messages={messages} onAnswer={answer} providers={state.aiProviders} onRetry={(q, t) => { setTarget(t); void ask(q, t); }} />
       </div>
       <form onSubmit={(e) => { e.preventDefault(); submitQuestion(input); }} style={{ display: 'flex', gap: 6 }}>
         <input className="input" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask AI Assistant about this view..." />

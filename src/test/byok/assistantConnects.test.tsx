@@ -28,7 +28,7 @@ describe('selecting an AI with its own API key connects it immediately', () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status: 401 }));
     const res = await askAiAssistant(withKey('sk-bad'), 'Home', 'hi', 'auto');
     expect(res.providerName).toContain('Offline Fallback');
-    expect(res.summary).toMatch(/Claude did not answer \(Claude API returned HTTP 401\)\. Check its API key/);
+    expect(res.summary).toMatch(/Claude rejected the API key \(HTTP 401\)\. Check the key in Settings/);
     vi.spyOn(globalThis, 'fetch').mockRejectedValue('boom');
     expect((await askAiAssistant(withKey('sk-bad'), 'Home', 'hi', 'auto')).summary).toContain('unknown error');
   });

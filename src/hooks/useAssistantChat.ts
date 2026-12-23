@@ -40,7 +40,7 @@ export function useAssistantChat({ state, activeLabel, onChangeState, onRunActio
     try {
       const reply = await askAiAssistant(state, activeLabel, q, target, messages);
       const { text, changes } = extractChanges(reply.summary);
-      add({ role: 'assistant', text, providerName: reply.providerName, ...(changes.length ? { changes } : {}) });
+      add({ role: 'assistant', text, providerName: reply.providerName, ...(changes.length ? { changes } : {}), ...(reply.rateLimited ? { retry: { question: q } } : {}) });
     } finally { setBusy(false); }
   };
 

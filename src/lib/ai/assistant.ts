@@ -2,6 +2,7 @@ import type { AiProviderConfig, AiProviderId, SupervisorState } from '../../type
 import { runSupervisorBriefing } from '../aiClient';
 import { buildContextPrompt, buildOfflineBriefing } from './prompt';
 import { isConnected } from './byok';
+import { explainFailure, statusOf } from './failure';
 import { askChromeAi } from './chromeAi';
 import type { AssistantMessage } from '../../types/chat';
 
@@ -11,6 +12,12 @@ export type AssistantTarget = 'auto' | 'chrome' | AiProviderId | `openrouter:${s
 export type { AssistantMessage };
 
 const OR_PREFIX = 'openrouter:';
+
+/** One automatic retry after a rate limit (HTTP 429); after that the user retries with a model they pick. */
+export const RETRY_WAITS_MS = [2000];
+const sleep = (ms: number) => new Promise<void>((resolve) => { setTimeout(resolve, ms); });
+
+export interface AssistantReply { providerName: string; summary: string; rateLimited?: boolean }
 
 /** The engine "Auto" follows: whichever provider is on and chosen in Settings, with the model picked there. */
 export function pickAssistantProvider(providers: AiProviderConfig[], target: AssistantTarget): AiProviderConfig | null {
@@ -30,8 +37,9 @@ export async function askAiAssistant(
   activeLabel: string,
   question: string,
   target: AssistantTarget = 'auto',
-  history: AssistantMessage[] = []
-): Promise<{ providerName: string; summary: string }> {
+  history: AssistantMessage[] = [],
+  wait: (ms: number) => Promise<void> = sleep
+): Promise<AssistantReply> {
   const contextualQuestion = `[Active View: ${activeLabel}] ${question.trim()}`;
   if (target === 'chrome') {
     try {
@@ -48,14 +56,22 @@ export async function askAiAssistant(
       summary: buildOfflineBriefing(state, contextualQuestion),
     };
   }
-  try {
-    const res = await runSupervisorBriefing(provider, state, contextualQuestion, history);
-    return { providerName: res.providerName, summary: res.summary };
-  } catch (error) {
-    const why = error instanceof Error ? error.message : 'unknown error';
-    return {
-      providerName: `${provider.name} (Offline Fallback)`,
-      summary: `${provider.name} did not answer (${why}). Check its API key, model and endpoint in Settings. Offline answer:\n\n${buildOfflineBriefing(state, contextualQuestion)}`,
-    };
-  }
+  const attempt = async (left: number): Promise<AssistantReply> => {
+    try {
+      const res = await runSupervisorBriefing(provider, state, contextualQuestion, history);
+      return { providerName: res.providerName, summary: res.summary };
+    } catch (error) {
+      const limited = statusOf(error) === 429;
+      if (limited && left > 0) {
+        await wait(RETRY_WAITS_MS[RETRY_WAITS_MS.length - left]);
+        return attempt(left - 1);
+      }
+      return {
+        providerName: `${provider.name} (Offline Fallback)`,
+        summary: `${explainFailure(provider.name, error)} Offline answer:\n\n${buildOfflineBriefing(state, contextualQuestion)}`,
+        ...(limited ? { rateLimited: true } : {}),
+      };
+    }
+  };
+  return attempt(RETRY_WAITS_MS.length);
 }
