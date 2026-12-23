@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { askAiAssistant } from '../../lib/ai/assistant';
+import { askAiAssistant, NO_AI_CONNECTED } from '../../lib/ai/assistant';
 import { runSupervisorBriefing } from '../../lib/aiClient';
 import { LOCAL_NO_KEY_PROVIDERS } from '../../lib/ai/byok';
 import { createThomasDefaultState } from '../../data/presets';
@@ -18,10 +18,9 @@ describe.each(state.aiProviders.map((p) => [p.id, p] as const))('%s', (id, base)
     await runSupervisorBriefing(on(base, { apiKey: '' }), state, 'hi');
     expect(fetchSpy).toHaveBeenCalledTimes(1);
   });
-  it.runIf(!local)('cloud providers need the user\'s own key, otherwise the offline engine answers', async () => {
-    const res = await runSupervisorBriefing(on(base, { apiKey: '' }), state, 'hi');
+  it.runIf(!local)('cloud providers need the user\'s own key, otherwise nothing is sent', async () => {
+    await expect(runSupervisorBriefing(on(base, { apiKey: '' }), state, 'hi')).rejects.toThrow(/has no API key/);
     expect(fetchSpy).not.toHaveBeenCalled();
-    expect(res.mode).toBe('local-engine');
   });
   it('uses only the key the user typed, sent to the provider\'s own address', async () => {
     await runSupervisorBriefing(on(base, { apiKey: 'sk-mine-123' }), state, 'hi');
@@ -46,9 +45,9 @@ describe('every provider is set up with an API key', () => {
 });
 
 describe('unknown engines', () => {
-  it.each(['cli:claude', 'cli:gemini', 'cli:codex', 'unknown-engine'])('%s gets the offline helper and no request', async (target) => {
+  it.each(['cli:claude', 'cli:gemini', 'cli:codex', 'unknown-engine'])('%s gets an error and no request', async (target) => {
     const reply = await askAiAssistant(state, 'Home', 'hi', target as never);
-    expect(reply.providerName).toBe('Uriel Offline Supervisor');
+    expect(reply.summary).toBe(NO_AI_CONNECTED);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

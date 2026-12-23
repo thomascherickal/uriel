@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createThomasDefaultState } from '../../data/presets';
-import { askAiAssistant } from '../../lib/ai/assistant';
+import { askAiAssistant, NO_AI_CONNECTED } from '../../lib/ai/assistant';
 import { AiConfigPane } from '../../components/ai/AiConfigPane';
 
 const base = createThomasDefaultState();
@@ -18,16 +18,16 @@ describe('selecting an AI with its own API key connects it immediately', () => {
     expect((await askAiAssistant(withKey('sk-mine'), 'Home', 'hi', 'claude')).providerName).toContain('Claude');
   });
 
-  it('with no key the assistant stays on the offline helper and sends nothing', async () => {
+  it('with no key the assistant says so and sends nothing', async () => {
     const spy = vi.spyOn(globalThis, 'fetch');
-    expect((await askAiAssistant(withKey(''), 'Home', 'hi', 'auto')).providerName).toBe('Uriel Offline Supervisor');
+    expect((await askAiAssistant(withKey(''), 'Home', 'hi', 'auto')).summary).toBe(NO_AI_CONNECTED);
     expect(spy).not.toHaveBeenCalled();
   });
 
-  it('when the provider fails, the answer says why instead of silently going offline', async () => {
+  it('when the provider fails, the answer says why and nothing else', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status: 401 }));
     const res = await askAiAssistant(withKey('sk-bad'), 'Home', 'hi', 'auto');
-    expect(res.providerName).toContain('Offline Fallback');
+    expect(res.providerName).toBe('Claude · error');
     expect(res.summary).toMatch(/Claude rejected the API key \(HTTP 401\)\. Check the key in Settings/);
     vi.spyOn(globalThis, 'fetch').mockRejectedValue('boom');
     expect((await askAiAssistant(withKey('sk-bad'), 'Home', 'hi', 'auto')).summary).toContain('unknown error');

@@ -1,6 +1,6 @@
 import type { AiProviderConfig, AiProviderId, SupervisorState } from '../../types';
 import { runSupervisorBriefing } from '../aiClient';
-import { buildContextPrompt, buildOfflineBriefing } from './prompt';
+import { buildContextPrompt } from './prompt';
 import { isConnected } from './byok';
 import { explainFailure, statusOf } from './failure';
 import { askChromeAi } from './chromeAi';
@@ -17,7 +17,10 @@ const OR_PREFIX = 'openrouter:';
 export const RETRY_WAITS_MS = [2000];
 const sleep = (ms: number) => new Promise<void>((resolve) => { setTimeout(resolve, ms); });
 
-export interface AssistantReply { providerName: string; summary: string; rateLimited?: boolean }
+export interface AssistantReply { providerName: string; summary: string; rateLimited?: boolean; error?: boolean }
+
+/** Shown when no AI is connected. Uriel never invents an answer in place of a real AI reply. */
+export const NO_AI_CONNECTED = 'No AI is connected, so there is no answer. Add your own API key in Settings (or a local model endpoint) and ask again.';
 
 /** The engine "Auto" follows: whichever provider is on and chosen in Settings, with the model picked there. */
 export function pickAssistantProvider(providers: AiProviderConfig[], target: AssistantTarget): AiProviderConfig | null {
@@ -45,16 +48,13 @@ export async function askAiAssistant(
     try {
       const summary = await askChromeAi('You are a concise personal assistant.', buildContextPrompt(state, contextualQuestion, history));
       return { providerName: 'Chrome built-in AI', summary };
-    } catch {
-      return { providerName: 'Chrome built-in AI (Offline Fallback)', summary: buildOfflineBriefing(state, contextualQuestion) };
+    } catch (error) {
+      return { providerName: 'Chrome built-in AI · error', summary: explainFailure('Chrome built-in AI', error), error: true };
     }
   }
   const provider = pickAssistantProvider(state.aiProviders, target);
   if (!provider || !isConnected(provider)) {
-    return {
-      providerName: 'Uriel Offline Supervisor',
-      summary: buildOfflineBriefing(state, contextualQuestion),
-    };
+    return { providerName: 'Uriel', summary: NO_AI_CONNECTED, error: true };
   }
   const attempt = async (left: number): Promise<AssistantReply> => {
     try {
@@ -67,8 +67,9 @@ export async function askAiAssistant(
         return attempt(left - 1);
       }
       return {
-        providerName: `${provider.name} (Offline Fallback)`,
-        summary: `${explainFailure(provider.name, error)} Offline answer:\n\n${buildOfflineBriefing(state, contextualQuestion)}`,
+        providerName: `${provider.name} · error`,
+        summary: explainFailure(provider.name, error),
+        error: true,
         ...(limited ? { rateLimited: true } : {}),
       };
     }

@@ -3,6 +3,7 @@ import type { AiProviderConfig } from '../../types';
 import type { AssistantMessage, ProposedChange } from '../../types/chat';
 import type { AssistantTarget } from '../../lib/ai/assistant';
 import { RetryWithModel } from './RetryWithModel';
+import { Markdown } from '../common/Markdown';
 
 const NO_PROVIDERS: AiProviderConfig[] = [];
 
@@ -16,9 +17,9 @@ interface AssistantMessageListProps {
 export const AssistantMessageList: React.FC<AssistantMessageListProps> = ({ messages, onAnswer, providers = NO_PROVIDERS, onRetry }) => (
   <>
     {messages.map((m) => (
-      <div key={m.id} style={{ padding: 10, borderRadius: 10, background: m.role === 'user' ? 'var(--bg-elevated)' : 'var(--bg-canvas)', border: '1px solid var(--border-hairline)', fontSize: '0.84rem', whiteSpace: 'pre-wrap' }}>
+      <div key={m.id} role={m.error ? 'alert' : undefined} className={m.error ? 'chat-error' : undefined} style={{ padding: 10, borderRadius: 10, background: m.role === 'user' ? 'var(--bg-elevated)' : m.error ? undefined : 'var(--bg-canvas)', border: '1px solid var(--border-hairline)', fontSize: '0.84rem' }}>
         <div className="eyebrow" style={{ marginBottom: 4 }}>{m.role === 'user' ? 'You' : (m.providerName ?? 'AI Assistant')}</div>
-        {m.text}
+        {m.role === 'user' || m.error ? <div style={{ whiteSpace: 'pre-wrap' }}>{m.text}</div> : <Markdown text={m.text} />}
         {m.changes?.map((c, i) => (
           <div key={c.command} style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap', marginTop: 8 }}>
             <span style={{ flex: 1, minWidth: 140 }}>{c.label}</span>

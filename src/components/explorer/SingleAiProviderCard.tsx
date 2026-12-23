@@ -1,3 +1,4 @@
+import { Markdown } from '../common/Markdown';
 import React, { useEffect, useRef, useState } from 'react';
 import { Bot, Send, Sparkles } from 'lucide-react';
 import type { AiProviderConfig, AiProviderId, SupervisorState } from '../../types';
@@ -71,7 +72,7 @@ export const SingleAiProviderCard: React.FC<SingleAiProviderCardProps> = ({
           <textarea className="textarea" value={prompt} onChange={(e) => setPrompt(e.target.value)} />
           <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void handleRun()}><Send size={14} /> {busy ? `Consulting ${selected.name}...` : `Run Briefing with ${selected.name}`}</button>
           {error && <div role="alert" style={{ padding: 10, borderRadius: 9, background: 'var(--accent-crimson-soft)', color: 'var(--accent-crimson)', fontSize: '0.82rem' }}>{error}</div>}
-          {result && <div style={{ padding: 12, borderRadius: 10, background: 'var(--bg-surface)', border: '1px solid var(--border-strong)', whiteSpace: 'pre-wrap', fontSize: '0.83rem', maxHeight: 300, overflowY: 'auto' }}>{result.summary}</div>}
+          {result && <div style={{ padding: 12, borderRadius: 10, background: 'var(--bg-surface)', border: '1px solid var(--border-strong)', fontSize: '0.83rem', maxHeight: 300, overflowY: 'auto' }}><Markdown text={result.summary} /></div>}
         </div>
       </div>
     </section>

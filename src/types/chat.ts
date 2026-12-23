@@ -16,4 +16,6 @@ export interface AssistantMessage {
   changes?: ProposedChange[];
   /** Set when the AI was rate limited: the question, so it can be asked again with another model. */
   retry?: { question: string };
+  /** The AI did not answer: the text is the error, never a made-up reply. */
+  error?: boolean;
 }

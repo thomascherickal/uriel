@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { askAiAssistant, pickAssistantProvider } from '../lib/ai/assistant';
+import { askAiAssistant, NO_AI_CONNECTED, pickAssistantProvider } from '../lib/ai/assistant';
 import { createThomasDefaultState } from '../data/presets';
 import { routeVoiceTranscript } from '../services/voice/voiceRouter';
 import { isSpeechRecognitionSupported, startSpeechCapture, type SpeechWindowLike } from '../services/voice/speechRecognition';
@@ -16,10 +16,10 @@ describe('Local AI providers (llama.cpp, LM Studio, Unsloth Studio) & AI Assista
     expect(pickAssistantProvider(state.aiProviders, 'unsloth')?.endpointUrl).toContain('8888');
   });
 
-  it('has no CLI engine: a cli target gets the offline helper and never touches the network', async () => {
+  it('has no CLI engine: a cli target gets an error and never touches the network', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
     const reply = await askAiAssistant(createThomasDefaultState(), 'Overview', 'What is slipping?', 'cli:gemini' as never);
-    expect(reply.providerName).toBe('Uriel Offline Supervisor');
+    expect(reply.summary).toBe(NO_AI_CONNECTED);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
