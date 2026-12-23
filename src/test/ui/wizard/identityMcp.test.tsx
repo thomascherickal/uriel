@@ -45,22 +45,26 @@ describe('PhaseIdentity', () => {
 });
 
 describe('PhaseMcpAndAi', () => {
-  const common = { connectors: state.mcpConnectors.slice(0, 3), mcpIds: [state.mcpConnectors[0].id], aiProviders: state.aiProviders.slice(0, 3), defaultAiIds: [state.aiProviders[0].id], aiPermissions: { [state.aiProviders[0].id]: true }, profile: state.profile };
+  const common = { connectors: state.mcpConnectors.slice(0, 3), mcpIds: [state.mcpConnectors[0].id], aiProviders: state.aiProviders.slice(0, 3), aiSetup: {} as Record<string, string>, profile: state.profile };
 
   it('toggles MCP tools on step 4', async () => {
     const user = userEvent.setup(); const onToggleMcp = vi.fn();
-    render(<PhaseMcpAndAi {...common} step={4} onToggleMcp={onToggleMcp} onToggleDefaultAi={vi.fn()} onToggleAiPerm={vi.fn()} onChangePersona={vi.fn()} />);
+    render(<PhaseMcpAndAi {...common} step={4} onToggleMcp={onToggleMcp} onChangeAi={vi.fn()} onChangePersona={vi.fn()} />);
     await clickEach(user, screen.getAllByRole('button'));
     expect(onToggleMcp).toHaveBeenCalledTimes(3);
   });
 
-  it('toggles default AI, permissions and persona on step 5', async () => {
-    const user = userEvent.setup(); const d = vi.fn(); const p = vi.fn(); const c = vi.fn();
-    render(<PhaseMcpAndAi {...common} step={5} onToggleMcp={vi.fn()} onToggleDefaultAi={d} onToggleAiPerm={p} onChangePersona={c} />);
-    await clickEach(user, screen.getAllByRole('button'));
-    await clickEach(user, screen.getAllByRole('checkbox'));
+  it('asks for an API key per cloud AI, an endpoint per local model, and sets the persona on step 5', async () => {
+    const user = userEvent.setup(); const k = vi.fn(); const c = vi.fn();
+    const aiProviders = [state.aiProviders.find((p) => p.id === 'claude')!, state.aiProviders.find((p) => p.id === 'ollama')!];
+    render(<PhaseMcpAndAi {...common} aiProviders={aiProviders} aiSetup={{ claude: 'sk-x' }} step={5} onToggleMcp={vi.fn()} onChangeAi={k} onChangePersona={c} />);
+    expect(screen.queryAllByRole('checkbox')).toHaveLength(0);
+    expect(screen.getByLabelText('Claude API key')).toHaveValue('sk-x');
+    await user.type(screen.getByLabelText('Claude API key'), 'y');
+    await user.type(screen.getByLabelText('Ollama (Local) endpoint'), 'h');
+    expect(k.mock.calls).toEqual([['claude', 'sk-xy'], ['ollama', 'h']]);
     await user.selectOptions(screen.getByRole('combobox'), 'commander');
-    expect([d.mock.calls.length, p.mock.calls.length, c.mock.calls[0][0]]).toEqual([3, 3, 'commander']);
+    expect(c).toHaveBeenCalledWith('commander');
   });
 });
 

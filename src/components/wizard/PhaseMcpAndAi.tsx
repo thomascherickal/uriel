@@ -1,6 +1,8 @@
 import React from 'react';
-import { CheckCircle2, Cpu, Wrench } from 'lucide-react';
-import type { AiProviderConfig, AiProviderId, McpConnector, UserProfile } from '../../types';
+import { Wrench } from 'lucide-react';
+import type { AiProviderConfig, McpConnector, UserProfile } from '../../types';
+import type { AiSetup } from '../../services/aiSetup';
+import { AiKeyFields } from './AiKeyFields';
 
 interface PhaseMcpAndAiProps {
   step: 4 | 5;
@@ -8,17 +10,15 @@ interface PhaseMcpAndAiProps {
   mcpIds: string[];
   onToggleMcp: (id: string) => void;
   aiProviders: AiProviderConfig[];
-  defaultAiIds: AiProviderId[];
-  aiPermissions: Record<string, boolean>;
+  aiSetup: AiSetup;
   profile: UserProfile;
-  onToggleDefaultAi: (id: AiProviderId) => void;
-  onToggleAiPerm: (id: string, val: boolean) => void;
+  onChangeAi: (id: string, value: string) => void;
   onChangePersona: (p: UserProfile['coachingPersona']) => void;
 }
 
 export const PhaseMcpAndAi: React.FC<PhaseMcpAndAiProps> = ({
-  step, connectors, mcpIds, onToggleMcp, aiProviders, defaultAiIds, aiPermissions, profile,
-  onToggleDefaultAi, onToggleAiPerm, onChangePersona,
+  step, connectors, mcpIds, onToggleMcp, aiProviders, aiSetup, profile,
+  onChangeAi, onChangePersona,
 }) => {
   if (step === 4) {
     return (
@@ -45,19 +45,6 @@ export const PhaseMcpAndAi: React.FC<PhaseMcpAndAiProps> = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div className="grid-2">
         <div className="field">
-          <label>Default AI Engines (Opt-In — None Pre-Selected)</label>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-            {aiProviders.map((p) => {
-              const active = defaultAiIds.includes(p.id);
-              return (
-                <button key={p.id} type="button" className={`btn btn-sm ${active ? 'btn-primary' : ''}`} onClick={() => onToggleDefaultAi(p.id)}>
-                  {active && <CheckCircle2 size={13} />} {p.name}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-        <div className="field">
           <label>Coaching Persona</label>
           <select className="select" value={profile.coachingPersona} onChange={(e) => onChangePersona(e.target.value as UserProfile['coachingPersona'])}>
             <option value="conductor">Conductor — Rhythmic, protects creative &amp; physical blocks</option>
@@ -67,14 +54,7 @@ export const PhaseMcpAndAi: React.FC<PhaseMcpAndAiProps> = ({
           </select>
         </div>
       </div>
-      <div className="grid-3">
-        {aiProviders.map((ai) => (
-          <label key={ai.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 10, borderRadius: 10, background: aiPermissions[ai.id] ? 'var(--accent-cobalt-soft)' : 'var(--bg-canvas)', border: '1px solid var(--border-hairline)', cursor: 'pointer' }}>
-            <input type="checkbox" checked={Boolean(aiPermissions[ai.id])} onChange={(e) => onToggleAiPerm(ai.id, e.target.checked)} />
-            <div><div style={{ fontWeight: 700, fontSize: '0.84rem', display: 'flex', alignItems: 'center', gap: 5 }}><Cpu size={13} /> {ai.name}</div><div style={{ fontSize: '0.7rem', color: 'var(--ink-secondary)' }}>{ai.defaultModel}</div></div>
-          </label>
-        ))}
-      </div>
+      <AiKeyFields providers={aiProviders} setup={aiSetup} onChange={onChangeAi} />
     </div>
   );
 };

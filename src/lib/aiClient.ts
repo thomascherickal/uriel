@@ -1,6 +1,6 @@
 import type { AiProviderConfig, SupervisorState } from '../types';
 import type { AssistantMessage } from '../types/chat';
-import { LOCAL_NO_KEY_PROVIDERS } from './ai/byok';
+import { isConnected, LOCAL_NO_KEY_PROVIDERS } from './ai/byok';
 import { buildContextPrompt, buildOfflineBriefing } from './ai/prompt';
 import {
   callClaudeProvider,
@@ -24,9 +24,9 @@ export async function runSupervisorBriefing(
   userPrompt: string,
   history: AssistantMessage[] = []
 ): Promise<SupervisorBriefingResult> {
-  if (!provider.permissionGranted) {
+  if (!isConnected(provider)) {
     throw new Error(
-      `Permission not granted for ${provider.name}. Enable permission consent in AI Hub first.`
+      `${provider.name} is not connected. Add its API key in AI Hub first.`
     );
   }
   const prompt = buildContextPrompt(state, userPrompt, history);

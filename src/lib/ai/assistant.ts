@@ -1,6 +1,7 @@
 import type { AiProviderConfig, AiProviderId, SupervisorState } from '../../types';
 import { runSupervisorBriefing } from '../aiClient';
 import { buildContextPrompt, buildOfflineBriefing } from './prompt';
+import { isConnected } from './byok';
 import { askChromeAi } from './chromeAi';
 import type { AssistantMessage } from '../../types/chat';
 
@@ -18,8 +19,8 @@ export function pickAssistantProvider(providers: AiProviderConfig[], target: Ass
     return router ? { ...router, defaultModel: target.slice(OR_PREFIX.length) } : null;
   }
   if (target !== 'auto') return providers.find((p) => p.id === target) ?? null;
-  return providers.find((p) => p.permissionGranted && p.isDefault)
-    ?? providers.find((p) => p.permissionGranted)
+  return providers.find((p) => isConnected(p) && p.isDefault)
+    ?? providers.find(isConnected)
     ?? providers[0]
     ?? null;
 }
@@ -41,7 +42,7 @@ export async function askAiAssistant(
     }
   }
   const provider = pickAssistantProvider(state.aiProviders, target);
-  if (!provider || !provider.permissionGranted) {
+  if (!provider || !isConnected(provider)) {
     return {
       providerName: 'Uriel Offline Supervisor',
       summary: buildOfflineBriefing(state, contextualQuestion),
@@ -50,10 +51,11 @@ export async function askAiAssistant(
   try {
     const res = await runSupervisorBriefing(provider, state, contextualQuestion, history);
     return { providerName: res.providerName, summary: res.summary };
-  } catch {
+  } catch (error) {
+    const why = error instanceof Error ? error.message : 'unknown error';
     return {
       providerName: `${provider.name} (Offline Fallback)`,
-      summary: buildOfflineBriefing(state, contextualQuestion),
+      summary: `${provider.name} did not answer (${why}). Check its API key, model and endpoint in Settings. Offline answer:\n\n${buildOfflineBriefing(state, contextualQuestion)}`,
     };
   }
 }

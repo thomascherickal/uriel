@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
-import type { AiProviderId, PresetId, SupervisorState } from '../types';
+import type { PresetId, SupervisorState } from '../types';
 import { applyPresetCustomization, mergeRolePresets } from '../data/presets';
 import { createDefaultSleepTimer } from '../services/sleepTimer';
 import { detectSystemTimezone } from '../services/autoPopulate';
+import { applyAiSetup, initialAiSetup, type AiSetup } from '../services/aiSetup';
 import { PhaseIdentity } from './wizard/PhaseIdentity';
 import { PhaseGoalsQuotasHabits } from './wizard/PhaseGoalsQuotasHabits';
 import { PhaseMcpAndAi } from './wizard/PhaseMcpAndAi';
@@ -27,8 +28,7 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({ state, onApplyWizard, 
   const [dailySchedule, setDailySchedule] = useState(state.dailySchedule);
   const [sleepTimer, setSleepTimer] = useState(() => state.sleepTimer ?? createDefaultSleepTimer());
   const [mcpIds, setMcpIds] = useState<string[]>(state.mcpConnectors.filter((c) => c.connected).map((c) => c.id));
-  const [defaultAiIds, setDefaultAiIds] = useState<AiProviderId[]>(() => state.aiProviders.filter((a) => a.isDefault).map((a) => a.id));
-  const [aiPermissions, setAiPermissions] = useState<Record<string, boolean>>(() => Object.fromEntries(state.aiProviders.map((a) => [a.id, a.permissionGranted])));
+  const [aiSetup, setAiSetup] = useState<AiSetup>(() => initialAiSetup(state.aiProviders));
 
   const applySelection = (nextIds: PresetId[]) => {
     setSelectedPresetIds(nextIds);
@@ -38,7 +38,6 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({ state, onApplyWizard, 
     setProjects(merged.projects); setQuotas(merged.weeklyQuotas); setHabits(merged.habits); setTimeBlocks(merged.timeBlocks);
     setDailySchedule(customized.dailySchedule);
     if (customized.sleepTimer) setSleepTimer(customized.sleepTimer);
-    setDefaultAiIds(customized.aiProviders.filter((a) => a.isDefault).map((a) => a.id));
     setMcpIds(customized.mcpConnectors.filter((c) => c.connected).map((c) => c.id));
   };
   const togglePreset = (id: PresetId) => {
@@ -53,7 +52,7 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({ state, onApplyWizard, 
       profile: { ...profile, timezone: profile.timezone || detectSystemTimezone(), presetId: selectedPresetIds[0] ?? 'custom', selectedPresetIds, setupCompleted: true },
       projects, weeklyQuotas: quotas, habits, timeBlocks,
       mcpConnectors: state.mcpConnectors.map((c) => ({ ...c, connected: mcpIds.includes(c.id), permissionGranted: mcpIds.includes(c.id) })),
-      aiProviders: state.aiProviders.map((a) => ({ ...a, isDefault: defaultAiIds.includes(a.id), permissionGranted: Boolean(aiPermissions[a.id]) || defaultAiIds.includes(a.id) })),
+      aiProviders: applyAiSetup(state.aiProviders, aiSetup),
     });
     onFinish();
   };
@@ -65,7 +64,7 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({ state, onApplyWizard, 
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 6 }}>
         {PHASES.map((label, idx) => (
-          <button key={label} type="button" onClick={() => setStep(idx)} className="btn btn-sm" style={{ justifyContent: 'flex-start', background: idx === step ? 'var(--accent-brass)' : idx < step ? 'var(--accent-emerald-soft)' : 'var(--bg-canvas)', color: idx === step ? '#0b0f17' : idx < step ? 'var(--accent-emerald)' : 'var(--ink-secondary)' }}>
+          <button key={label} type="button" onClick={() => setStep(idx)} className="btn btn-sm" style={{ justifyContent: 'flex-start', background: idx === step ? 'var(--accent-brass)' : idx < step ? 'var(--accent-emerald-soft)' : 'var(--bg-canvas)', color: idx === step ? 'var(--btn-primary-ink)' : idx < step ? 'var(--accent-emerald)' : 'var(--ink-secondary)' }}>
             {idx < step && <CheckCircle2 size={12} />} {label}
           </button>
         ))}
@@ -75,7 +74,7 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({ state, onApplyWizard, 
         <PhaseGoalsQuotasHabits step={step} projects={projects} quotas={quotas} habits={habits} timeBlocks={timeBlocks} workStart={profile.workStart} dailySchedule={dailySchedule} sleepTimer={sleepTimer} onProjects={setProjects} onQuotas={setQuotas} onHabits={setHabits} onTimeBlocks={setTimeBlocks} onDailySchedule={setDailySchedule} onSleepTimer={setSleepTimer} />
       )}
       {(step === 4 || step === 5) && (
-        <PhaseMcpAndAi step={step} connectors={state.mcpConnectors} mcpIds={mcpIds} onToggleMcp={(id) => setMcpIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))} aiProviders={state.aiProviders} defaultAiIds={defaultAiIds} aiPermissions={aiPermissions} profile={profile} onToggleDefaultAi={(id) => setDefaultAiIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))} onToggleAiPerm={(id, val) => setAiPermissions((prev) => ({ ...prev, [id]: val }))} onChangePersona={(coachingPersona) => setProfile({ ...profile, coachingPersona })} />
+        <PhaseMcpAndAi step={step} connectors={state.mcpConnectors} mcpIds={mcpIds} onToggleMcp={(id) => setMcpIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))} aiProviders={state.aiProviders} aiSetup={aiSetup} profile={profile} onChangeAi={(id, value) => setAiSetup((prev) => ({ ...prev, [id]: value }))} onChangePersona={(coachingPersona) => setProfile({ ...profile, coachingPersona })} />
       )}
       <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: 12, borderTop: '1px solid var(--border-hairline)' }}>
         <button type="button" className="btn" disabled={step === 0} onClick={() => setStep((s) => Math.max(0, s - 1))}><ArrowLeft size={15} /> Previous</button>
