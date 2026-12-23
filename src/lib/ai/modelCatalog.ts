@@ -24,7 +24,8 @@ export function parseModelsResponse(providerId: string, payload: unknown): strin
       }
     }
   }
-  return Array.from(new Set(list)).slice(0, 60);
+  // OpenRouter lists hundreds of models and Thomas wants them all in the dropdown.
+  return Array.from(new Set(list)).slice(0, providerId === 'openrouter' ? 1000 : 60);
 }
 
 export function mergeModelOptions(primary: string, live: string[], curated: string[] = []): string[] {
