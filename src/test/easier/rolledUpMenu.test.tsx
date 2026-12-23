@@ -16,7 +16,7 @@ describe('permanent rolled-up menu', () => {
     expect(screen.getByLabelText('Filter Project Explorer')).toBeTruthy();
   });
 
-  it('opens from any section icon, rolls up again with the button and after a choice', () => {
+  it('opens from any section icon, stays open after a choice and rolls up only with its button', () => {
     const p = props();
     const { container } = render(<ProjectExplorer {...p} />);
     fireEvent.click(screen.getByLabelText('AI Engines'));
@@ -26,6 +26,11 @@ describe('permanent rolled-up menu', () => {
     fireEvent.click(screen.getByLabelText('Command & Focus'));
     fireEvent.click(screen.getByText('Focus Cockpit'));
     expect(p.onSelectTarget).toHaveBeenCalledWith({ kind: 'focus' });
+    expect(container.querySelector('.sidebar.expanded')).toBeTruthy();
+    fireEvent.click(screen.getByText('Daily Command Rail'));
+    expect(p.onSelectTarget).toHaveBeenLastCalledWith({ kind: 'rail' });
+    expect(screen.getByLabelText('Filter Project Explorer')).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Roll up the menu'));
     expect(container.querySelector('.sidebar.rail')).toBeTruthy();
   });
 });

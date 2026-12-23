@@ -25,8 +25,7 @@ describe('E2E User Journey — Full App Lifecycle', () => {
     await user.click(screen.getByRole('button', { name: 'Open the menu' }));
     await user.click(screen.getByRole('button', { name: /Sleep Timer/i }));
     expect(screen.getByText(/Sleep Timer & Gentle Reminders/i)).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Open the menu' }));
+    expect(screen.queryByRole('button', { name: 'Open the menu' })).toBeNull();
     await user.click(screen.getByRole('button', { name: /Daily Scheduler/i }));
     expect(screen.getByText(/Daily Check-In \(10:00 AM\) & Review \(4:00 PM\)/i)).toBeInTheDocument();
 
@@ -42,7 +41,6 @@ describe('E2E User Journey — Full App Lifecycle', () => {
     await user.click(screen.getByRole('button', { name: /Toggle theme/i }));
     expect(document.documentElement.dataset.theme).toBe('light');
 
-    await user.click(screen.getByRole('button', { name: 'Open the menu' }));
     await user.click(screen.getByRole('button', { name: /Show Splash Screen/i }));
     expect(screen.getByAltText(/dawn sky/i)).toBeInTheDocument();
     iconLink.remove();

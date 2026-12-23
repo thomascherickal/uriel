@@ -12,16 +12,16 @@ describe('one rail icon per category', () => {
     fireEvent.click(screen.getByLabelText('AI Engines'));
     expect(groups(container)).toEqual(['AI Engines']);
     expect(container.querySelector('.nav-group-items')).toBeTruthy();
-    fireEvent.click(screen.getByText('Show the whole menu'));
+    fireEvent.click(screen.getByText('Menu'));
     expect(groups(container).length).toBeGreaterThan(5);
-    expect(screen.queryByText('Show the whole menu')).toBeNull();
+    expect(screen.queryByText('Menu')).toBeNull();
   });
 
   it('keeps one logo icon that opens every category', () => {
     const { container } = render(<ProjectExplorer {...props()} />);
     fireEvent.click(screen.getByLabelText('Open the menu'));
     expect(groups(container).length).toBeGreaterThan(5);
-    expect(screen.queryByText('Show the whole menu')).toBeNull();
+    expect(screen.queryByText('Menu')).toBeNull();
   });
 
   it('forgets the single category after rolling up', () => {
