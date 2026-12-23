@@ -1,12 +1,19 @@
 import React from 'react';
+import type { AiProviderConfig } from '../../types';
 import type { AssistantMessage, ProposedChange } from '../../types/chat';
+import type { AssistantTarget } from '../../lib/ai/assistant';
+import { RetryWithModel } from './RetryWithModel';
+
+const NO_PROVIDERS: AiProviderConfig[] = [];
 
 interface AssistantMessageListProps {
   messages: AssistantMessage[];
   onAnswer: (id: string, index: number, status: ProposedChange['status']) => void;
+  providers?: AiProviderConfig[];
+  onRetry?: (question: string, target: AssistantTarget) => void;
 }
 
-export const AssistantMessageList: React.FC<AssistantMessageListProps> = ({ messages, onAnswer }) => (
+export const AssistantMessageList: React.FC<AssistantMessageListProps> = ({ messages, onAnswer, providers = NO_PROVIDERS, onRetry }) => (
   <>
     {messages.map((m) => (
       <div key={m.id} style={{ padding: 10, borderRadius: 10, background: m.role === 'user' ? 'var(--bg-elevated)' : 'var(--bg-canvas)', border: '1px solid var(--border-hairline)', fontSize: '0.84rem', whiteSpace: 'pre-wrap' }}>
@@ -23,6 +30,7 @@ export const AssistantMessageList: React.FC<AssistantMessageListProps> = ({ mess
             ) : <span className="pill">{c.status === 'approved' ? (c.outcome ?? 'Approved') : 'Dismissed'}</span>}
           </div>
         ))}
+        {m.retry && onRetry && <RetryWithModel question={m.retry.question} providers={providers} onRetry={onRetry} />}
       </div>
     ))}
   </>
