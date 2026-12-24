@@ -64,7 +64,7 @@ This document codifies all mandatory engineering, architecture, security, UX, an
 
 ## 8. UI Hierarchy, App Icon & Decluttering
 - **One App Icon Everywhere**:
-  - The glass "Midnight Compass" icon `public/icons/icon.svg` is the only app icon, in both themes. PNG copies (`icon-180.png`, `icon-192.png`, `icon-512.png`) serve Apple touch and PWA installs, and `src-tauri/icons/` holds the Windows, macOS and Linux copies.
+  - The gold glass clock-dial icon (one uniform gold hue: frosted dial, light progress arc and check badge) `public/icons/icon.svg` is the only app icon, in both themes. PNG copies (`icon-180.png`, `icon-192.png`, `icon-512.png`) serve Apple touch and PWA installs, and `src-tauri/icons/` holds the Windows, macOS and Linux copies.
   - Use it for the favicon, Apple touch icon, PWA manifest, installers and every in-app brand mark (`BrandIcon.tsx`).
 - **Decluttered Tree Hierarchy**:
   - Group sidebar navigation under collapsible parent sections (`src/components/shell/navHierarchy.tsx`).
