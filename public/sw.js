@@ -1,4 +1,4 @@
-const CACHE_NAME = 'uriel-v6';
+const CACHE_NAME = 'uriel-v7';
 // The app may live under a sub-path (GitHub Pages), so every path starts at the worker's own scope.
 const BASE = new URL(self.registration.scope).pathname;
 const INDEX = BASE + 'index.html';
