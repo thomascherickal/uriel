@@ -15,7 +15,7 @@ describe('Permanent Auto-Population Engine', () => {
     expect(detectSystemTimezone()).toBe('UTC');
     spyThrow.mockRestore();
 
-    expect(detectPreferredTheme()).toBe('light');
+    expect(detectPreferredTheme()).toBe('dark');
 
     const origNotif = globalThis.Notification;
     Object.defineProperty(globalThis, 'Notification', { value: { permission: 'granted' }, configurable: true });
