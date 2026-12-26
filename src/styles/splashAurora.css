@@ -1,0 +1,29 @@
+/* Splash polish: each theme gets its own aurora wash, spinning light ring and shimmering title. */
+.splash-screen { isolation: isolate; }
+.splash-art { opacity: 0.8; }
+.splash-vignette::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background:
+    conic-gradient(from 210deg at 50% 45%, color-mix(in srgb, var(--aurora-a) 26%, transparent), color-mix(in srgb, var(--aurora-b) 24%, transparent), color-mix(in srgb, var(--aurora-c) 22%, transparent), color-mix(in srgb, var(--aurora-a) 26%, transparent));
+  filter: blur(70px);
+  animation: splash-spin 40s linear infinite;
+  opacity: 0.85;
+}
+.splash-content { border: 1px solid transparent; background:
+  linear-gradient(color-mix(in srgb, var(--bg-surface) 88%, transparent), color-mix(in srgb, var(--bg-surface) 88%, transparent)) padding-box,
+  var(--aurora) border-box; }
+.splash-content h1 {
+  background: linear-gradient(100deg, var(--ink-primary) 0%, var(--accent-brass) 45%, var(--accent-cobalt) 70%, var(--ink-primary) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: splash-shine 5s ease-in-out infinite alternate;
+}
+.splash-progress span { background: var(--aurora); }
+.splash-dot.active { background: var(--aurora-b); box-shadow: 0 0 10px var(--aurora-b); }
+.splash-emblem-halo { background: conic-gradient(from 0deg, var(--aurora-a), var(--aurora-b), var(--aurora-c), var(--aurora-a)); opacity: 0.6; }
+@keyframes splash-shine { to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .splash-vignette::before, .splash-content h1 { animation: none; } }

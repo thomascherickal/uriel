@@ -1,0 +1,47 @@
+/* Signature aurora colours per theme: decorative only, text and surface tokens stay untouched (themeContrast.test.ts). */
+:root, [data-theme='light'] { --aurora-a: #b45309; --aurora-b: #1d4ed8; --aurora-c: #0f766e; }
+[data-theme='dark'] { --aurora-a: #f0b45f; --aurora-b: #6aa8f5; --aurora-c: #4fd1b5; }
+[data-theme='playful'] { --aurora-a: #be185d; --aurora-b: #6d28d9; --aurora-c: #ea580c; }
+[data-theme='professional'] { --aurora-a: #1e40af; --aurora-b: #0e7490; --aurora-c: #4f46e5; }
+[data-theme='artistic'] { --aurora-a: #fbbf24; --aurora-b: #f472b6; --aurora-c: #a78bfa; }
+[data-theme='techno'] { --aurora-a: #34f58a; --aurora-b: #22d3ee; --aurora-c: #a3e635; }
+:root { --aurora: linear-gradient(120deg, var(--aurora-a), var(--aurora-b) 55%, var(--aurora-c)); }
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 38% at 78% 6%, color-mix(in srgb, var(--aurora-b) 17%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 34% at 4% 88%, color-mix(in srgb, var(--aurora-c) 15%, transparent), transparent 70%);
+}
+#root { position: relative; z-index: 1; }
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 18px auto 18px;
+  height: 2px;
+  border-radius: 0 0 4px 4px;
+  background: var(--aurora);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.card:hover::before { opacity: 1; }
+.card-title, .brand-title {
+  background: linear-gradient(100deg, var(--ink-primary) 0%, var(--ink-primary) 55%, var(--accent-brass) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.topbar { border-image: var(--aurora) 1; border-image-slice: 0 0 1 0; border-bottom-width: 2px; }
+.brand-dial { box-shadow: 0 6px 18px color-mix(in srgb, var(--aurora-a) 38%, transparent), 0 0 0 1px var(--border-strong); }
+.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [role='button']:focus-visible {
+  outline: 2px solid var(--aurora-b);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--aurora-b) 22%, transparent);
+}
+.pill { background-image: linear-gradient(135deg, var(--accent-brass-soft), var(--accent-cobalt-soft)); }
+html { scrollbar-color: color-mix(in srgb, var(--aurora-a) 70%, var(--bg-canvas)) transparent; }
