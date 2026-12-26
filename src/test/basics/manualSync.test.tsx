@@ -35,7 +35,7 @@ describe('manual sync', () => {
 
   it('stamps the time of each edit', () => {
     const { result } = renderHook(() => useUndoableState(() => state({ updatedAt: '2000-01-01T00:00:00.000Z' })));
-    act(() => result.current.setState((s) => ({ ...s, theme: 'dark' })));
+    act(() => result.current.setState((s) => ({ ...s, theme: 'light' })));
     expect(result.current.state.updatedAt > '2000-01-01T00:00:00.000Z').toBe(true);
   });
 });
