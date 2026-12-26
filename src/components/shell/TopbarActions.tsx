@@ -6,7 +6,7 @@ import { getDefaultAiSummary } from '../../services/supervisorState';
 import { VoiceDictationButton } from '../voice/VoiceDictationButton';
 import { ThemePicker } from './ThemePicker';
 import { ModeControls } from './ModeControls';
-import { isDarkTheme } from '../../data/themes';
+import { isDarkTheme, nextTheme, themeLabel } from '../../data/themes';
 
 interface TopbarActionsProps {
   theme: ThemeMode;
@@ -24,11 +24,12 @@ interface TopbarActionsProps {
   showTooltips: boolean;
   onToggleTooltips: () => void;
   onSetTheme: (theme: ThemeMode) => void;
+  onCycleTheme?: () => void;
 }
 
 export const TopbarActions: React.FC<TopbarActionsProps> = ({
   theme, aiProviders, pendingVoiceAction, onOpenPalette, onOpenAssistant,
-  onVoiceTranscript, onVoiceError, onConfirmVoice, onCancelVoice, onToggleTheme, uiMode, onToggleMode, showTooltips, onToggleTooltips, onSetTheme,
+  onVoiceTranscript, onVoiceError, onConfirmVoice, onCancelVoice, onToggleTheme, uiMode, onToggleMode, showTooltips, onToggleTooltips, onSetTheme, onCycleTheme,
 }) => (
   <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
     {pendingVoiceAction && (
@@ -48,6 +49,12 @@ export const TopbarActions: React.FC<TopbarActionsProps> = ({
     <span className="pill pill-brass font-mono">AI: {getDefaultAiSummary(aiProviders)}</span>
     <ModeControls uiMode={uiMode} showTooltips={showTooltips} onToggleMode={onToggleMode} onToggleTooltips={onToggleTooltips} />
     <ThemePicker theme={theme} onSetTheme={onSetTheme} />
+    {onCycleTheme && (
+      <button type="button" className="btn btn-sm" onClick={onCycleTheme} aria-label="Cycle theme" title={`Switch from ${themeLabel(theme)} to ${themeLabel(nextTheme(theme))}`}>
+        <span className="theme-cycle-swatch" aria-hidden="true" />
+        <span>{themeLabel(theme)} → {themeLabel(nextTheme(theme))}</span>
+      </button>
+    )}
     <button type="button" className="btn btn-sm" onClick={onToggleTheme} aria-label="Toggle theme">
       {isDarkTheme(theme) ? <Sun size={15} /> : <Moon size={15} />}
     </button>

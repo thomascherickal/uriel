@@ -1,22 +1,22 @@
-/* Role accent palettes for the light themes (darker, so white button text stays readable) */
+/* Role accent palettes for the 30%-darker light themes (deep jewel tones for AA contrast on calm slate/rose/blue) */
 [data-theme='light'][data-accent='cobalt'],
 [data-theme='playful'][data-accent='cobalt'],
-[data-theme='professional'][data-accent='cobalt'] { --accent-brass: #1e40af; --accent-brass-soft: rgba(30, 64, 175, 0.14); --border-strong: rgba(30, 64, 175, 0.72); }
+[data-theme='professional'][data-accent='cobalt'] { --accent-brass: #0f276e; --accent-brass-soft: rgba(15, 39, 110, 0.14); --border-strong: rgba(15, 39, 110, 0.78); --grad-accent: linear-gradient(135deg, #17368c 0%, #0b1e57 100%); }
 [data-theme='light'][data-accent='emerald'],
 [data-theme='playful'][data-accent='emerald'],
-[data-theme='professional'][data-accent='emerald'] { --accent-brass: #046049; --accent-brass-soft: rgba(4, 96, 73, 0.14); --border-strong: rgba(4, 96, 73, 0.72); }
+[data-theme='professional'][data-accent='emerald'] { --accent-brass: #023b2c; --accent-brass-soft: rgba(2, 59, 44, 0.14); --border-strong: rgba(2, 59, 44, 0.78); --grad-accent: linear-gradient(135deg, #044f3b 0%, #012b20 100%); }
 [data-theme='light'][data-accent='crimson'],
 [data-theme='playful'][data-accent='crimson'],
-[data-theme='professional'][data-accent='crimson'] { --accent-brass: #a31528; --accent-brass-soft: rgba(163, 21, 40, 0.14); --border-strong: rgba(163, 21, 40, 0.72); }
+[data-theme='professional'][data-accent='crimson'] { --accent-brass: #660b18; --accent-brass-soft: rgba(102, 11, 24, 0.14); --border-strong: rgba(102, 11, 24, 0.78); --grad-accent: linear-gradient(135deg, #7d1120 0%, #4d0711 100%); }
 [data-theme='light'][data-accent='violet'],
 [data-theme='playful'][data-accent='violet'],
-[data-theme='professional'][data-accent='violet'] { --accent-brass: #5b21b6; --accent-brass-soft: rgba(91, 33, 182, 0.14); --border-strong: rgba(91, 33, 182, 0.72); }
+[data-theme='professional'][data-accent='violet'] { --accent-brass: #351075; --accent-brass-soft: rgba(53, 16, 117, 0.14); --border-strong: rgba(53, 16, 117, 0.78); --grad-accent: linear-gradient(135deg, #451894 0%, #260a59 100%); }
 [data-theme='light'][data-accent='amber'],
 [data-theme='playful'][data-accent='amber'],
-[data-theme='professional'][data-accent='amber'] { --accent-brass: #7c4208; --accent-brass-soft: rgba(124, 66, 8, 0.14); --border-strong: rgba(124, 66, 8, 0.72); }
+[data-theme='professional'][data-accent='amber'] { --accent-brass: #4d2504; --accent-brass-soft: rgba(77, 37, 4, 0.14); --border-strong: rgba(77, 37, 4, 0.78); --grad-accent: linear-gradient(135deg, #633107 0%, #381a02 100%); }
 [data-theme='light'][data-accent='slate'],
 [data-theme='playful'][data-accent='slate'],
-[data-theme='professional'][data-accent='slate'] { --accent-brass: #334155; --accent-brass-soft: rgba(51, 65, 85, 0.14); --border-strong: rgba(51, 65, 85, 0.72); }
+[data-theme='professional'][data-accent='slate'] { --accent-brass: #192434; --accent-brass-soft: rgba(25, 36, 52, 0.14); --border-strong: rgba(25, 36, 52, 0.78); --grad-accent: linear-gradient(135deg, #25334a 0%, #111926 100%); }
 [data-theme='light'][data-accent='rose'],
 [data-theme='playful'][data-accent='rose'],
-[data-theme='professional'][data-accent='rose'] { --accent-brass: #9d174d; --accent-brass-soft: rgba(157, 23, 77, 0.14); --border-strong: rgba(157, 23, 77, 0.72); }
+[data-theme='professional'][data-accent='rose'] { --accent-brass: #61082d; --accent-brass-soft: rgba(97, 8, 45, 0.14); --border-strong: rgba(97, 8, 45, 0.78); --grad-accent: linear-gradient(135deg, #780d3a 0%, #470520 100%); }

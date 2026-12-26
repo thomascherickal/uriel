@@ -8,8 +8,11 @@
   position: sticky;
   top: 0;
   height: 100dvh;
-  background: var(--bg-surface);
+  background:
+    radial-gradient(ellipse 90% 35% at 0% 0%, var(--accent-brass-soft), transparent 65%),
+    var(--grad-sidebar);
   border-right: 1px solid var(--border-hairline);
+  box-shadow: inset -1px 0 0 var(--surface-sheen);
   padding: 20px 14px;
   display: flex;
   flex-direction: column;
@@ -29,15 +32,15 @@
 .brand-dial {
   width: 38px;
   height: 38px;
-  border-radius: 10px;
+  border-radius: 11px;
   overflow: hidden;
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--border-strong);
 }
 
 .brand-dial-img { width: 100%; height: 100%; display: block; }
-
 .brand-title { font-size: 0.98rem; font-weight: 700; line-height: 1.15; }
 .brand-sub { font-size: 0.72rem; color: var(--ink-secondary); }
 .nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
@@ -56,13 +59,18 @@
   text-align: left;
   font-size: 0.88rem;
   font-weight: 500;
-  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.nav-item:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+.nav-item:hover {
+  background: linear-gradient(135deg, var(--bg-subtle), transparent 120%);
+  color: var(--ink-primary);
+}
+
 .nav-item.active {
-  background: var(--accent-brass-soft);
+  background: linear-gradient(135deg, var(--accent-brass-soft), color-mix(in srgb, var(--accent-cobalt-soft) 50%, transparent) 120%);
   border-color: var(--border-strong);
+  box-shadow: inset 3px 0 0 var(--accent-brass), inset 0 1px 0 var(--surface-sheen);
   color: var(--ink-primary);
   font-weight: 600;
 }
@@ -76,7 +84,7 @@
   color: var(--ink-secondary);
 }
 
-.nav-item.active .nav-badge { background: var(--accent-brass); color: var(--btn-primary-ink); font-weight: 700; }
+.nav-item.active .nav-badge { background: var(--grad-accent); color: var(--btn-primary-ink); font-weight: 700; }
 
 .sidebar-footer {
   border-top: 1px solid var(--border-hairline);

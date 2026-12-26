@@ -1,10 +1,13 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { act, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../App';
+import { SPLASH_THEME_CYCLE_MS } from '../../components/SplashScreen';
 import { createThomasDefaultState } from '../../data/presets';
+import { THEMES } from '../../data/themes';
 
 describe('Smoke Tests — Critical Boot & Default Invariants', () => {
+  afterEach(() => vi.useRealTimers());
+
   it('boots default state with 16 opt-in AI providers, 108 MCP connectors, 10am/4pm schedule, and sleep timer', () => {
     const state = createThomasDefaultState();
     expect(state.theme).toBe('dark');
@@ -17,15 +20,17 @@ describe('Smoke Tests — Critical Boot & Default Invariants', () => {
     expect(state.sleepTimer?.bedtimeEnd).toBe('06:30');
   });
 
-  it('mounts App on the splash screen with dark art and app icon by default and toggles theme cleanly', async () => {
-    const user = userEvent.setup();
-    render(<App />);
+  it('mounts App on the splash screen without a mode selector and auto-cycles all six themes', () => {
+    vi.useFakeTimers();
+    const { container } = render(<App />);
     expect(screen.getByRole('heading', { name: 'URIEL' })).toBeInTheDocument();
     expect(screen.getByAltText(/starry sky/i)).toBeInTheDocument();
     expect(screen.getByAltText(/Uriel icon/i)).toHaveAttribute('src', '/icons/icon.svg');
+    expect(screen.queryByRole('button', { name: /Toggle light and dark theme/i })).toBeNull();
 
-    await user.click(screen.getByRole('button', { name: /Toggle light and dark theme/i }));
-    expect(document.documentElement.dataset.theme).toBe('light');
-    expect(screen.getByAltText(/Uriel icon/i)).toHaveAttribute('src', '/icons/icon.svg');
+    const splash = container.querySelector('.splash-screen');
+    expect(splash).toHaveAttribute('data-theme', 'dark');
+    act(() => { vi.advanceTimersByTime(SPLASH_THEME_CYCLE_MS); });
+    expect(splash).toHaveAttribute('data-theme', THEMES[2].id);
   });
 });

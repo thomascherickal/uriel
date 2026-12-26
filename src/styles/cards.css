@@ -9,9 +9,10 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 24px;
-  background: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
-  backdrop-filter: blur(12px);
+  background: linear-gradient(180deg, var(--glass-topbar) 0%, color-mix(in srgb, var(--glass-topbar) 88%, var(--accent-brass-soft)) 100%);
+  backdrop-filter: blur(18px) saturate(145%);
   border-bottom: 1px solid var(--border-hairline);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
 }
 
 .stage-body {
@@ -25,11 +26,20 @@
 }
 
 .card {
-  background: var(--bg-surface);
+  position: relative;
+  background:
+    radial-gradient(ellipse 65% 45% at 0% 0%, var(--accent-brass-soft), transparent 62%),
+    var(--grad-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 18px;
   box-shadow: var(--shadow-card);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--border-strong) 62%, var(--border-hairline));
+  box-shadow: var(--shadow-elevated);
 }
 
 .card-header {
@@ -38,6 +48,8 @@
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-hairline) 75%, transparent);
 }
 
 .card-title { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
@@ -57,21 +69,23 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 600;
-  background: var(--bg-subtle);
+  background: linear-gradient(135deg, var(--bg-subtle), color-mix(in srgb, var(--bg-elevated) 80%, transparent));
+  border: 1px solid var(--border-hairline);
   color: var(--ink-secondary);
+  box-shadow: inset 0 1px 0 var(--surface-sheen);
 }
 
-.pill-brass { background: var(--accent-brass-soft); color: var(--accent-brass); }
-.pill-emerald { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
-.pill-crimson { background: var(--accent-crimson-soft); color: var(--accent-crimson); }
-.pill-cobalt { background: var(--accent-cobalt-soft); color: var(--accent-cobalt); }
+.pill-brass { background: var(--accent-brass-soft); border-color: color-mix(in srgb, var(--accent-brass) 38%, transparent); color: var(--accent-brass); }
+.pill-emerald { background: var(--accent-emerald-soft); border-color: color-mix(in srgb, var(--accent-emerald) 38%, transparent); color: var(--accent-emerald); }
+.pill-crimson { background: var(--accent-crimson-soft); border-color: color-mix(in srgb, var(--accent-crimson) 38%, transparent); color: var(--accent-crimson); }
+.pill-cobalt { background: var(--accent-cobalt-soft); border-color: color-mix(in srgb, var(--accent-cobalt) 38%, transparent); color: var(--accent-cobalt); }
 
-.progress-track { width: 100%; height: 8px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; }
-.progress-fill { height: 100%; border-radius: 999px; background: var(--accent-brass); transition: width 220ms ease; }
-.progress-fill.emerald { background: var(--accent-emerald); }
-.progress-fill.cobalt { background: var(--accent-cobalt); }
-.progress-fill.crimson { background: var(--accent-crimson); }
+.progress-track { width: 100%; height: 9px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.22); }
+.progress-fill { height: 100%; border-radius: 999px; background: var(--grad-accent); box-shadow: 0 0 12px var(--accent-brass-soft); transition: width 260ms ease; }
+.progress-fill.emerald { background: linear-gradient(90deg, var(--accent-emerald), color-mix(in srgb, var(--accent-emerald) 72%, var(--accent-cobalt))); }
+.progress-fill.cobalt { background: var(--grad-cobalt); }
+.progress-fill.crimson { background: linear-gradient(90deg, var(--accent-crimson), color-mix(in srgb, var(--accent-crimson) 75%, var(--accent-brass))); }

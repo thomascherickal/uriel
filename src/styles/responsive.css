@@ -1,56 +1,83 @@
 .mobile-nav { display: none; }
 
+.ai-drawer {
+  width: min(360px, 100vw);
+  flex-shrink: 0;
+  border-left: 1px solid var(--border-hairline);
+  background: var(--grad-sidebar);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+}
+
+@media (max-width: 1180px) {
+  .app-shell:has(.sidebar.expanded) { grid-template-columns: 276px minmax(0, 1fr) auto; }
+  .topbar { padding: 11px 18px; }
+  .stage-body { padding: 16px 18px 28px; }
+}
+
+@media (max-width: 1100px) {
+  .ai-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 55;
+    width: min(390px, 100vw);
+    height: 100dvh;
+    padding-top: calc(14px + env(safe-area-inset-top));
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    box-shadow: var(--shadow-elevated);
+  }
+}
+
 @media (max-width: 1024px) {
-  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 840px) {
   .app-shell, .app-shell:has(.sidebar.expanded) { grid-template-columns: 64px minmax(0, 1fr); }
-  .sidebar.expanded { width: min(350px, 90vw); box-shadow: 8px 0 28px rgba(0, 0, 0, 0.4); }
+  .sidebar.expanded { width: min(330px, 88vw); box-shadow: 8px 0 32px rgba(0, 0, 0, 0.42); }
+  .main-stage { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  .stage-body { padding: 14px 14px 28px; }
-  .topbar { padding: 10px 14px; }
+  .stage-body { padding: 14px calc(12px + env(safe-area-inset-right)) 24px 12px; gap: 14px; }
+  .topbar { padding: calc(10px + env(safe-area-inset-top)) 12px 10px; flex-wrap: wrap; gap: 8px; }
+  .topbar h1 { font-size: 1rem !important; }
+  .card { padding: 14px; border-radius: 14px; }
+  .card-header { flex-wrap: wrap; }
   .mobile-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 30;
-    display: flex;
-    overflow-x: auto;
-    gap: 4px;
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-    background: var(--bg-surface);
-    border-top: 1px solid var(--border-hairline);
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+    display: flex; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+    gap: 4px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: var(--glass-topbar); backdrop-filter: blur(16px) saturate(140%);
+    border-top: 1px solid var(--border-hairline); box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.16);
   }
   .mobile-nav button {
-    flex: 1 0 auto;
-    min-width: 66px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    padding: 6px 8px;
-    border-radius: 8px;
-    border: none;
-    background: transparent;
-    color: var(--ink-secondary);
-    font-size: 0.68rem;
-    font-weight: 600;
+    flex: 1 0 auto; min-width: 68px; min-height: 44px; scroll-snap-align: start;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    padding: 6px 8px; border-radius: 10px; border: 1px solid transparent; background: transparent;
+    color: var(--ink-secondary); font-size: 0.68rem; font-weight: 600;
   }
-  .mobile-nav button.active { background: var(--accent-brass-soft); color: var(--accent-brass); }
+  .mobile-nav button.active { background: var(--accent-brass-soft); border-color: var(--border-strong); color: var(--accent-brass); }
+}
+
+@media (max-width: 600px) {
+  .splash-content { margin-top: 22vh; padding: 18px 20px; width: min(92vw, 360px); }
+  .modal-backdrop { padding: 10px; align-items: end; }
+  .modal-panel { border-radius: 18px 18px 14px 14px; padding: 18px; max-height: 86dvh; }
+  .input, .select, .textarea { font-size: 16px; min-height: 44px; }
+  .btn { min-height: 40px; }
+  .btn-sm { min-height: 36px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
 @media print {
-  .sidebar, .topbar, .persistence-bar, .mobile-nav, .no-print { display: none !important; }
+  .sidebar, .topbar, .persistence-bar, .mobile-nav, .ai-drawer, .no-print { display: none !important; }
   .app-shell { display: block; }
   .card { box-shadow: none; break-inside: avoid; }
 }

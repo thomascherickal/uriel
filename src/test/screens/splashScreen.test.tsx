@@ -1,18 +1,22 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
-import { SplashScreen } from '../../components/SplashScreen';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { SPLASH_THEME_CYCLE_MS, SplashScreen } from '../../components/SplashScreen';
+import { THEMES } from '../../data/themes';
 
 describe('SplashScreen', () => {
   afterEach(() => vi.useRealTimers());
 
-  it('continues on tap, Enter or Space, but not on other keys or the theme button', () => {
-    const onContinue = vi.fn(); const onToggle = vi.fn();
-    render(<SplashScreen theme="dark" onToggleTheme={onToggle} onContinue={onContinue} autoAdvanceMs={0} />);
+  it('continues on tap, Enter or Space, renders without a mode selector, and cycles all six themes', () => {
+    vi.useFakeTimers();
+    const onContinue = vi.fn();
+    const { container } = render(<SplashScreen theme="dark" onContinue={onContinue} autoAdvanceMs={0} />);
     expect(screen.getByAltText(/starry sky/i)).toBeInTheDocument();
     expect(document.querySelector('.splash-progress')).toBeNull();
-    fireEvent.click(screen.getByLabelText('Toggle light and dark theme'));
-    expect(onToggle).toHaveBeenCalled();
-    expect(onContinue).not.toHaveBeenCalled();
+    expect(screen.queryByLabelText(/toggle light and dark/i)).toBeNull();
+    const splash = container.querySelector('.splash-screen');
+    expect(splash).toHaveAttribute('data-theme', 'dark');
+    for (let i = 0; i < THEMES.length; i++) act(() => { vi.advanceTimersByTime(SPLASH_THEME_CYCLE_MS); });
+    expect(splash).toHaveAttribute('data-theme', 'dark');
     fireEvent.keyDown(window, { key: 'a' });
     expect(onContinue).not.toHaveBeenCalled();
     fireEvent.keyDown(window, { key: 'Enter' });
@@ -24,9 +28,8 @@ describe('SplashScreen', () => {
   it('shows dawn art and a progress bar in the light theme, and stops its timer when closed', () => {
     vi.useFakeTimers();
     const onContinue = vi.fn();
-    const view = render(<SplashScreen theme="light" onToggleTheme={vi.fn()} onContinue={onContinue} autoAdvanceMs={500} />);
+    const view = render(<SplashScreen theme="light" onContinue={onContinue} autoAdvanceMs={500} />);
     expect(screen.getByAltText(/dawn sky/i)).toBeInTheDocument();
-    expect(screen.getByLabelText('Toggle light and dark theme')).toHaveTextContent('Dark');
     expect(document.querySelector('.splash-progress')).not.toBeNull();
     view.unmount();
     vi.advanceTimersByTime(1000);

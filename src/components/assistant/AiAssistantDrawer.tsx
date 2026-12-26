@@ -30,23 +30,7 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
   };
 
   return (
-    <aside
-      className="no-print"
-      aria-label="AI Assistant"
-      style={{
-        width: 'min(360px, 100vw)',
-        flexShrink: 0,
-        borderLeft: '1px solid var(--border-hairline)',
-        background: 'var(--bg-surface)',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 12,
-        padding: 14,
-        height: '100vh',
-        position: 'sticky',
-        top: 0,
-      }}
-    >
+    <aside className="ai-drawer no-print" aria-label="AI Assistant">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <Bot size={18} style={{ color: 'var(--accent-brass)' }} />

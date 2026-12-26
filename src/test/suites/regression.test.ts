@@ -54,11 +54,11 @@ describe('Regression Tests — Guarding Fixed Defects & Invariants', () => {
     expect(countVendorProducts(state.mcpConnectors, 'gemini').total).toBeGreaterThanOrEqual(9);
   });
 
-  it('keeps Light as the default theme with a bright page and dark text', () => {
+  it('keeps Light as the default theme with a 30%-darker calm slate canvas and medium-contrast ink', () => {
     const css = fs.readFileSync(path.resolve(process.cwd(), 'src/styles/tokens.css'), 'utf8');
     expect(css).toMatch(/:root,\s*\[data-theme='light'\]/);
-    expect(hexLuminance('#f5f6f8')).toBeGreaterThan(hexLuminance('#d9dde3'));
-    expect(css).toContain('--bg-canvas: #f5f6f8;');
+    expect(hexLuminance('#bcc1ca')).toBeLessThan(hexLuminance('#f5f6f8'));
+    expect(css).toContain('--bg-canvas: #bcc1ca;');
     expect(fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8')).toContain('data-theme="light"');
   });
 });

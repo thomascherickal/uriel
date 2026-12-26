@@ -1,11 +1,11 @@
 /* Role accent palettes for the dark themes, and layout density overrides */
-[data-accent='cobalt'] { --accent-brass: #82b6f6; --accent-brass-soft: rgba(130, 182, 246, 0.14); --border-strong: rgba(130, 182, 246, 0.62); }
-[data-accent='emerald'] { --accent-brass: #5ed3bd; --accent-brass-soft: rgba(94, 211, 189, 0.14); --border-strong: rgba(94, 211, 189, 0.62); }
-[data-accent='crimson'] { --accent-brass: #f58d9c; --accent-brass-soft: rgba(245, 141, 156, 0.14); --border-strong: rgba(245, 141, 156, 0.62); }
-[data-accent='violet'] { --accent-brass: #c4a1fb; --accent-brass-soft: rgba(196, 161, 251, 0.14); --border-strong: rgba(196, 161, 251, 0.62); }
-[data-accent='amber'] { --accent-brass: #f5b13d; --accent-brass-soft: rgba(245, 177, 61, 0.14); --border-strong: rgba(245, 177, 61, 0.62); }
-[data-accent='slate'] { --accent-brass: #aebbd0; --accent-brass-soft: rgba(174, 187, 208, 0.14); --border-strong: rgba(174, 187, 208, 0.62); }
-[data-accent='rose'] { --accent-brass: #f48cbd; --accent-brass-soft: rgba(244, 140, 189, 0.14); --border-strong: rgba(244, 140, 189, 0.62); }
+[data-accent='cobalt'] { --accent-brass: #82b6f6; --accent-brass-soft: rgba(130, 182, 246, 0.14); --border-strong: rgba(130, 182, 246, 0.62); --grad-accent: linear-gradient(135deg, #91c0f8 0%, #5e94df 100%); }
+[data-accent='emerald'] { --accent-brass: #5ed3bd; --accent-brass-soft: rgba(94, 211, 189, 0.14); --border-strong: rgba(94, 211, 189, 0.62); --grad-accent: linear-gradient(135deg, #6fdcc8 0%, #3cb59e 100%); }
+[data-accent='crimson'] { --accent-brass: #f58d9c; --accent-brass-soft: rgba(245, 141, 156, 0.14); --border-strong: rgba(245, 141, 156, 0.62); --grad-accent: linear-gradient(135deg, #f89eab 0%, #db6b7c 100%); }
+[data-accent='violet'] { --accent-brass: #c4a1fb; --accent-brass-soft: rgba(196, 161, 251, 0.14); --border-strong: rgba(196, 161, 251, 0.62); --grad-accent: linear-gradient(135deg, #cfb0fc 0%, #9f7be0 100%); }
+[data-accent='amber'] { --accent-brass: #f5b13d; --accent-brass-soft: rgba(245, 177, 61, 0.14); --border-strong: rgba(245, 177, 61, 0.62); --grad-accent: linear-gradient(135deg, #f8be57 0%, #d49222 100%); }
+[data-accent='slate'] { --accent-brass: #aebbd0; --accent-brass-soft: rgba(174, 187, 208, 0.14); --border-strong: rgba(174, 187, 208, 0.62); --grad-accent: linear-gradient(135deg, #bec9dc 0%, #8c9bb3 100%); }
+[data-accent='rose'] { --accent-brass: #f48cbd; --accent-brass-soft: rgba(244, 140, 189, 0.14); --border-strong: rgba(244, 140, 189, 0.62); --grad-accent: linear-gradient(135deg, #f79dc7 0%, #d86ca0 100%); }
 
 [data-density='compact'] .card { padding: 12px; gap: 10px; }
 [data-density='compact'] .stage-body { gap: 10px; padding: 12px; }

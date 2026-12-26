@@ -5,7 +5,7 @@ import { mergeVaultStates } from '../services/vaultMerge';
 describe('vaultMerge (ADR-0001 monotonic union merge)', () => {
   it('preserves completed milestones, higher habit/quota counts, and unions reviews & focus sessions', () => {
     const local = createThomasDefaultState();
-    local.updatedAt = '2026-12-01T18:00:00Z';
+    local.updatedAt = '2026-12-01T10:00:00Z';
     local.projects[0].milestones[0].done = true;
     local.habits[0].currentValue = 450;
     local.weeklyQuotas[0].completedThisWeek = 2;
@@ -14,7 +14,7 @@ describe('vaultMerge (ADR-0001 monotonic union merge)', () => {
     ];
 
     const remote = createThomasDefaultState();
-    remote.updatedAt = '2026-12-01T19:00:00Z';
+    remote.updatedAt = '2026-12-01T11:00:00Z';
     remote.projects[0].milestones[1].done = true;
     remote.habits[0].currentValue = 300;
     remote.habits[2].currentValue = 90;

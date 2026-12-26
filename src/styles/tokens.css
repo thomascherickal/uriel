@@ -1,42 +1,65 @@
-/* Light is the default theme. Dark is soft, never pure black. Every pair is checked by src/test/themes/themeContrast.test.ts. */
+/* Light is the default theme (30% darker calm slate). Dark is soft, never pure black. Checked by themeContrast.test.ts. */
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --bg-canvas: #f5f6f8;
-  --bg-surface: #ffffff;
-  --bg-elevated: #eceff4;
-  --bg-subtle: #dfe4ec;
-  --border-hairline: rgba(17, 24, 39, 0.16);
-  --border-control: #7a8494;
-  --border-strong: rgba(138, 74, 10, 0.72);
-  --ink-primary: #111827;
-  --ink-secondary: #374151;
-  --ink-muted: #4b5565;
-  --accent-brass: #8a4a0a;
-  --accent-brass-soft: rgba(138, 74, 10, 0.14);
-  --accent-cobalt: #1e40af;
-  --accent-cobalt-soft: rgba(30, 64, 175, 0.14);
-  --accent-emerald: #046049;
-  --accent-emerald-soft: rgba(4, 96, 73, 0.14);
-  --accent-crimson: #a31528;
-  --accent-crimson-soft: rgba(163, 21, 40, 0.14);
-  --btn-primary-ink: #ffffff;
-  --btn-cobalt-ink: #ffffff;
-  --shadow-card: 0 8px 24px rgba(17, 24, 39, 0.10);
+  --bg-canvas: #bcc1ca;
+  --bg-surface: #c4c9d1;
+  --bg-elevated: #b6bcc6;
+  --bg-subtle: #aeb4bf;
+  --grad-window:
+    radial-gradient(ellipse 72% 54% at 10% 2%, rgba(77, 36, 4, 0.14), transparent 60%),
+    radial-gradient(ellipse 62% 52% at 92% 94%, rgba(15, 39, 110, 0.14), transparent 58%),
+    linear-gradient(160deg, #c0c5ce 0%, #b8bec8 54%, #b0b6c1 100%);
+  --grad-sidebar: linear-gradient(180deg, #c2c7d0 0%, #b8bec8 58%, #b0b6c0 100%);
+  --grad-surface: linear-gradient(152deg, rgba(200, 205, 213, 0.94) 0%, rgba(186, 192, 202, 0.97) 100%);
+  --grad-elevated: linear-gradient(135deg, rgba(195, 200, 209, 0.95) 0%, rgba(178, 184, 194, 0.98) 100%);
+  --grad-accent: linear-gradient(135deg, #613007 0%, #452103 100%);
+  --grad-cobalt: linear-gradient(135deg, #17368c 0%, #0d2261 100%);
+  --surface-sheen: rgba(255, 255, 255, 0.34);
+  --glass-topbar: rgba(188, 193, 202, 0.88);
+  --border-hairline: rgba(17, 24, 39, 0.19);
+  --border-control: #4a5363;
+  --border-strong: rgba(77, 36, 4, 0.78);
+  --ink-primary: #161d29;
+  --ink-secondary: #263142;
+  --ink-muted: #323e52;
+  --accent-brass: #4d2504;
+  --accent-brass-soft: rgba(77, 37, 4, 0.14);
+  --accent-cobalt: #0f276e;
+  --accent-cobalt-soft: rgba(15, 39, 110, 0.14);
+  --accent-emerald: #023b2c;
+  --accent-emerald-soft: rgba(2, 59, 44, 0.14);
+  --accent-crimson: #660b18;
+  --accent-crimson-soft: rgba(102, 11, 24, 0.14);
+  --btn-primary-ink: #e2e7f0;
+  --btn-cobalt-ink: #e2e7f0;
+  --shadow-card: 0 10px 26px rgba(17, 24, 39, 0.16), inset 0 1px 0 var(--surface-sheen);
+  --shadow-elevated: 0 16px 36px rgba(17, 24, 39, 0.22), inset 0 1px 0 var(--surface-sheen);
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg-canvas: #171c26;
-  --bg-surface: #1e2431;
-  --bg-elevated: #262d3d;
-  --bg-subtle: #2e3748;
-  --border-hairline: rgba(232, 236, 242, 0.16);
-  --border-control: #7d8aa0;
-  --border-strong: rgba(224, 172, 106, 0.62);
-  --ink-primary: #e8ecf2;
-  --ink-secondary: #b4bece;
-  --ink-muted: #9aa6ba;
+  --bg-canvas: #151b26;
+  --bg-surface: #1c2332;
+  --bg-elevated: #232b3d;
+  --bg-subtle: #2a3448;
+  --grad-window:
+    radial-gradient(ellipse 72% 54% at 8% 0%, rgba(224, 172, 106, 0.16), transparent 60%),
+    radial-gradient(ellipse 62% 52% at 94% 92%, rgba(130, 182, 246, 0.16), transparent 58%),
+    linear-gradient(162deg, #121722 0%, #171e2d 52%, #141925 100%);
+  --grad-sidebar: linear-gradient(180deg, #1f2738 0%, #181f2e 58%, #151b28 100%);
+  --grad-surface: linear-gradient(152deg, rgba(35, 44, 64, 0.9) 0%, rgba(25, 32, 47, 0.96) 100%);
+  --grad-elevated: linear-gradient(135deg, rgba(42, 52, 74, 0.94) 0%, rgba(29, 37, 54, 0.97) 100%);
+  --grad-accent: linear-gradient(135deg, #e5b578 0%, #c68c48 100%);
+  --grad-cobalt: linear-gradient(135deg, #8ec0f9 0%, #5b93df 100%);
+  --surface-sheen: rgba(255, 255, 255, 0.08);
+  --glass-topbar: rgba(21, 27, 38, 0.85);
+  --border-hairline: rgba(216, 224, 236, 0.16);
+  --border-control: #8391a8;
+  --border-strong: rgba(224, 172, 106, 0.66);
+  --ink-primary: #c2ccd9;
+  --ink-secondary: #a8b5c7;
+  --ink-muted: #98a6bb;
   --accent-brass: #e0ac6a;
   --accent-brass-soft: rgba(224, 172, 106, 0.14);
   --accent-cobalt: #82b6f6;
@@ -47,5 +70,6 @@
   --accent-crimson-soft: rgba(245, 141, 156, 0.14);
   --btn-primary-ink: #151a23;
   --btn-cobalt-ink: #151a23;
-  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 12px 32px rgba(4, 7, 14, 0.36), inset 0 1px 0 var(--surface-sheen);
+  --shadow-elevated: 0 18px 44px rgba(4, 7, 14, 0.48), inset 0 1px 0 var(--surface-sheen);
 }

@@ -7,6 +7,7 @@ import { htmlPartialsPlugin } from './vite-html-partials.ts';
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   plugins: [react(), htmlPartialsPlugin(), vaultStorePlugin()],
+  server: { open: true },
   build: {
     target: 'es2022',
     sourcemap: false,
